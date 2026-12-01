@@ -1136,6 +1136,15 @@ function render(keep){
   window.__tab = tab;
   var on0 = $('.lbar .lens.on'); if(on0){ var sc = on0.parentNode; sc.scrollLeft = on0.offsetLeft - 60; }
 }
+
+/* ---------- haptics (iOS 17.4+ switch tick, Android vibrate) ---------- */
+var hxL = document.createElement('label');
+hxL.setAttribute('aria-hidden','true'); hxL.style.cssText = 'position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';
+hxL.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(hxL);
+function tap(){ try{ if(navigator.vibrate && navigator.vibrate(8)) return; hxL.click(); }catch(e){} }
+document.addEventListener('click', function(e){
+  if(e.target.closest('.thead, #tabs a, #tabs button, .chip, .btn, .ibtn, .gr, a.card, .lk, .rnav a')) tap();
+}, true);
 window.addEventListener('hashchange', function(){ render(); });
 render();
 })();
