@@ -969,3 +969,5 @@ body.sl-r #app{animation:slR .28s ease-out}
 html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
 body{touch-action:pan-y}
 #app{overflow-x:clip}
+
+body.restored .pg,body.restored .ico.pop circle{animation:none!important}

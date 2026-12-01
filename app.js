@@ -1309,7 +1309,7 @@ function render(keep){
   var pageKey = h.split('.')[0], samePage = (pageKey === window.__pk) && keep!==true;
   window.__pk = pageKey;
   var want = h==='home' ? 'home' : (h==='glossary' && !window.__open ? 'glossary' : '');
-  if(VIEW && keep!==true && VIEW!==want){ var f0 = document.createDocumentFragment(); while(app.firstChild) f0.appendChild(app.firstChild); STASH[VIEW] = {f:f0, click:app.onclick, y:y}; }
+  if(VIEW && keep!==true && VIEW!==want){ var f0 = document.createDocumentFragment(); while(app.firstChild) f0.appendChild(app.firstChild); [].forEach.call(f0.querySelectorAll('.pg,.pop'), function(e){ e.classList.remove('pg'); e.classList.remove('pop'); }); STASH[VIEW] = {f:f0, click:app.onclick, y:y}; }
   VIEW = '';
   var restored = false, ry = 0;
   if(want && keep!==true && STASH[want]){ var sv = STASH[want]; STASH[want] = null; app.innerHTML = ''; app.appendChild(sv.f); app.onclick = sv.click; ry = sv.y; restored = true; VIEW = want; }
