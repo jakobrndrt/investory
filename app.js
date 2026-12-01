@@ -1016,6 +1016,9 @@ function viewGlossary(){
   var openSlug = window.__open; window.__open = '';
   draw();
   $('#gfb').addEventListener('click', openFilter);
+  (function(){ var tb = document.getElementById('tbar'); if(!tb) return;
+    function chk(){ var t = document.getElementById('tbar'); if(!t){ window.removeEventListener('scroll', chk); return; } t.classList.toggle('stuck', t.getBoundingClientRect().top <= 1 && window.scrollY > 40); }
+    window.addEventListener('scroll', chk, {passive:true}); chk(); })();
   $('#gmode').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; gmode = b.dataset.m; store.set('gmode', gmode); draw(); window.scrollTo(0,0); });
   if(openSlug){ if(!document.getElementById('t-'+openSlug)){ tf.sel = []; tf.ctx = false; draw(); } openTerm(openSlug, true); }
   app.onclick = function(e){

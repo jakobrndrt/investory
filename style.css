@@ -719,3 +719,12 @@ body.searching{overflow:hidden;overscroll-behavior:none}
 .tfb{appearance:none;border:0;cursor:pointer;width:44px;height:44px;border-radius:14px;background:rgba(18,38,42,.05);color:var(--ink);display:flex;align-items:center;justify-content:center;position:relative;flex:none}
 .tfb.pri{background:var(--accent);color:#fff}
 @media(min-width:900px){.gmode{width:auto}.tbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+
+/* v17 fix: bar is invisible at rest, frosted only when stuck; calmer navbar shadow */
+.tbar{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .2s ease}
+.tbar.stuck{background:rgba(246,241,231,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.gmode{background:rgba(18,38,42,.06)}
+.tfb{background:rgba(18,38,42,.06)}
+.tfb.pri{background:var(--accent);color:#fff}
+#tabs{box-shadow:0 0 0 1px rgba(18,38,42,.05),0 6px 18px rgba(18,38,42,.08)}
+.tdesc{margin:0 0 4px;padding-bottom:12px}
