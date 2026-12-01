@@ -731,3 +731,11 @@ body.searching{overflow:hidden;overscroll-behavior:none}
 
 .ddw{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
 .ddw .dd.good{background:var(--card)}
+
+/* v18 ways to explain */
+.say{margin-top:18px;padding-top:16px;border-top:1px solid var(--sand)}
+.say .lab{font:400 .72rem var(--px);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);-webkit-text-stroke:.3px currentColor;margin-bottom:6px}
+.sayr{padding:10px 0;border-top:1px solid var(--sand)}
+.sayr:first-of-type{border-top:0}
+.sayr b{display:block;font:600 .8rem var(--sans);color:var(--accent);margin-bottom:2px}
+.sayr p{margin:0;color:var(--ink);font-size:.98rem;line-height:1.5}

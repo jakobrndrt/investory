@@ -914,11 +914,13 @@ function termBody(g){
   }
   var rows = '';
   if(v.dont && v.do) h += '<div class="ddw"><div class="dd bad"><b class="dm">'+ico('close',14)+'</b><div><div class="lab">Don’t</div><p>'+esc(v.dont)+'</p></div></div><div class="dd good"><b class="dm">'+ico('check',14)+'</b><div><div class="lab">Do</div><p>'+esc(v.do)+'</p></div></div></div>';
-  if(j){
-    var cur = state.seg.exp, L = [['never','Never invested',2],['beginner','Beginner',3],['intermediate','Intermediate',4],['advanced','Advanced',5]];
-    rows += arow('Say it to the person', L.map(function(l){ return '<div class="lv'+(cur===l[0]?' me':'')+'"><div class="sg-h">'+l[1]+(cur===l[0]?' · your segment':'')+'</div><p>'+esc(j[l[2]])+'</p></div>'; }).join(''), false);
+  var sy = (window.TERMSAY||{})[key];
+  if(sy){
+    h += '<div class="say"><div class="lab">Ways to explain it</div>'
+      + '<div class="sayr"><b>In plain words</b><p>'+esc(sy[0])+'</p></div>'
+      + '<div class="sayr"><b>As a metaphor</b><p>'+esc(sy[1])+'</p></div>'
+      + '<div class="sayr"><b>From '+esc(sy[2].toLowerCase())+'</b><p>'+esc(sy[3].charAt(0).toUpperCase()+sy[3].slice(1))+'</p></div></div>';
   }
-  if(rows) h += '<div class="arows grp">'+rows+'</div>';
   return h;
 }
 document.addEventListener('keydown', function(e){ /* hkeys */
