@@ -943,3 +943,7 @@ body.sl-r #app{animation:slR .28s ease-out}
 
 #ghost,#ghost .gin{will-change:transform,filter,opacity}
 #app{transform-origin:50% 40%}
+
+#ghost .gh-home #today{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+#ghost .gh-home #today .today{margin:auto 0}
+#ghost .gh-home .tick{position:relative}

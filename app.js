@@ -2,6 +2,7 @@
 'use strict';
 var MODS = window.MODULES || [], GLOSS = window.GLOSSARY || [], TOPICS = window.TOPICS || [], SEGS = window.SEGMENTS || [], RULES = window.RULES || [], FEATS = window.FEATURES || [], REGS = window.REGIONS || [], SRC = window.SRC || {}, JARGON = window.JARGON || [];
 var app = document.getElementById('app');
+var STASH = {}, VIEW = '';
 function $(s, r){ return (r||document).querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
 
@@ -952,13 +953,13 @@ function marketWidget(el){
     var one = ks.map(function(k){ var i = j.items[k];
       return '<button class="ti" data-k="'+k+'"><span>'+esc(TICK_NAME[k])+'</span><b>'+tickVal(k,i)+'</b>'+tickChg(i)+'</button>'; }).join('');
     el.innerHTML = '<div class="tk" id="tk"><div class="tt">'+one+one+'</div></div>';
-    var tk = document.getElementById('tk'), tt = tk.firstChild, paused = 0, rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, pos = 0, last = 0, hold = 0;
+    var old = window.__tk; if(old) old.__dead = 1; var tk = document.getElementById('tk'); window.__tk = tk; var tt = tk.firstChild, paused = 0, rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, pos = 0, last = 0, hold = 0;
     function half(){ return tt.scrollWidth/2; }
     function hit(){ paused = 1; clearTimeout(hold); hold = setTimeout(function(){ paused = 0; pos = tk.scrollLeft; }, 2200); }
     ['touchstart','wheel','mousedown'].forEach(function(ev){ tk.addEventListener(ev, hit, {passive:true}); });
     tk.addEventListener('scroll', function(){ var h = half(); if(h && tk.scrollLeft >= h){ tk.scrollLeft -= h; pos = tk.scrollLeft; } else if(tk.scrollLeft <= 0 && paused){ tk.scrollLeft += h; } }, {passive:true});
     function step(t){
-      if(!document.body.contains(tk)) return;
+      if(tk.__dead) return; if(!tk.isConnected){ last = 0; requestAnimationFrame(step); return; }
       var dt = last ? Math.min(50, t-last) : 16; last = t;
       if(!paused && !rm){ pos += dt*0.045; var h = half(); if(h && pos >= h) pos -= h; tk.scrollLeft = pos; }
       requestAnimationFrame(step);
@@ -1099,7 +1100,7 @@ function viewGlossary(){
   draw();
   $('#gfb').addEventListener('click', openFilter);
   (function(){ var tb = document.getElementById('tbar'); if(!tb) return;
-    function chk(){ var t = document.getElementById('tbar'); if(!t){ window.removeEventListener('scroll', chk); return; } t.classList.toggle('stuck', t.getBoundingClientRect().top <= 1 && window.scrollY > 40); }
+    function chk(){ var t = document.getElementById('tbar'); if(!t) return; t.classList.toggle('stuck', t.getBoundingClientRect().top <= 1 && window.scrollY > 40); }
     window.addEventListener('scroll', chk, {passive:true}); chk(); })();
   $('#gmode').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; gmode = b.dataset.m; store.set('gmode', gmode); draw(); window.scrollTo(0,0); });
   if(openSlug){ if(!document.getElementById('t-'+openSlug)){ tf.sel = []; tf.ctx = false; draw(); } openTerm(openSlug, true); }
@@ -1307,10 +1308,16 @@ function render(keep){
   if(keep!==true){ var sh0 = document.getElementById('sheet'); if(sh0) sh0.remove(); var gs0 = document.getElementById('gs2'); if(gs0){ gs0.remove(); document.body.classList.remove('searching'); } }
   var pageKey = h.split('.')[0], samePage = (pageKey === window.__pk) && keep!==true;
   window.__pk = pageKey;
-  app.onclick = null;
+  var want = h==='home' ? 'home' : (h==='glossary' && !window.__open ? 'glossary' : '');
+  if(VIEW && keep!==true && VIEW!==want){ var f0 = document.createDocumentFragment(); while(app.firstChild) f0.appendChild(app.firstChild); STASH[VIEW] = {f:f0, click:app.onclick, y:y}; }
+  VIEW = '';
+  var restored = false, ry = 0;
+  if(want && keep!==true && STASH[want]){ var sv = STASH[want]; STASH[want] = null; app.innerHTML = ''; app.appendChild(sv.f); app.onclick = sv.click; ry = sv.y; restored = true; VIEW = want; }
+  else app.onclick = null;
   delete document.body.dataset.lens;
   var tab = 'home';
-  if(h==='home') viewHome();
+  if(restored){ tab = want; }
+  else if(h==='home') viewHome();
   else if(h==='learn'){ tab='learn'; viewLearn(); }
   else if(h.indexOf('tp-')===0){ tab='learn'; viewTopic(h.slice(3)); }
   else if(h.indexOf('m-')===0){ tab='learn'; viewModule(h.slice(2)); }
@@ -1320,6 +1327,7 @@ function render(keep){
   else if(h.indexOf('term-')===0){ tab='glossary'; viewTerm(h.slice(5)); }
   else if(h==='sources'){ viewSources(); }
   else viewHome();
+  VIEW = document.getElementById('today') ? 'home' : (document.getElementById('gl') ? 'glossary' : ''); if(VIEW) STASH[VIEW] = null;
   document.body.classList.toggle('is-home', !!document.getElementById('today'));
   $$('#tabs a').forEach(function(a){ a.classList.toggle('on', a.dataset.tab===tab); });
   var nbk = $('#navback'), bk = '';
@@ -1342,14 +1350,15 @@ function render(keep){
     window.scrollTo(0, Math.min(y, tgt));
     var lb0 = $('.lens-body'); if(lb0) dissolve(lb0);
   } else {
-    window.scrollTo(0, keep===true ? y : 0);
-    if(keep!==true){
+    window.scrollTo(0, restored ? ry : (keep===true ? y : 0));
+    if(keep!==true && !restored){
       enter(); if(!window.__swiped) typeIn($('#app h1'));
       if(tab!==window.__tab) popIcons();
       var lb = $('.lens-body'); if(lb) dissolve(lb);
     }
   }
   window.__tab = tab;
+  if(window.__afterRender){ var af = window.__afterRender; window.__afterRender = null; af(); }
   var on0 = $('.lbar .lens.on'); if(on0){ var sc = on0.parentNode; sc.scrollLeft = on0.offsetLeft - 60; }
 }
 
@@ -1365,7 +1374,8 @@ window.addEventListener('hashchange', function(){ render(); });
 render();
 /* interactive swipe between Home and Terms, with a live neighbour page */
 (function(){
-  var x0=0,y0=0,lastX=0,lastT=0,vel=0,st=0,el=null,gh=null,gin=null,gdir=0;
+  var x0=0,y0=0,lastX=0,lastT=0,vel=0,st=0,el=null,gh=null,gin=null,gdir=0,gTo='',gLive=false;
+  function giveBack(){ if(gLive && gin && STASH[gTo]){ while(gin.firstChild) STASH[gTo].f.appendChild(gin.firstChild); } gLive = false; }
   function route(){ var h = (location.hash||'#home').slice(1); return (h===''||h==='home') ? 'home' : (h==='glossary' ? 'glossary' : ''); }
   function W(){ return window.innerWidth; }
   function ghostHtml(to){
@@ -1376,10 +1386,11 @@ render();
   function mkGhost(dir){
     var to = route()==='home' ? 'glossary' : 'home';
     gh = document.createElement('div'); gh.id = 'ghost'; gh.className = dir>0 ? 'gr' : 'gl';
-    gin = document.createElement('div'); gin.className = 'gin '+(to==='home' ? 'gh-home' : 'gh-terms'); gin.innerHTML = ghostHtml(to);
+    gin = document.createElement('div'); gin.className = 'gin '+(to==='home' ? 'gh-home' : 'gh-terms'); gTo = to;
+    if(STASH[to]){ gin.appendChild(STASH[to].f); gLive = true; if(to==='glossary') gin.style.marginTop = (-STASH[to].y)+'px'; } else { gin.innerHTML = ghostHtml(to); gLive = false; }
     gh.appendChild(gin); document.body.appendChild(gh); gdir = dir;
   }
-  function kill(){ if(gh){ gh.remove(); gh = null; gin = null; } if(el){ el.style.filter = ''; el.style.opacity = ''; } }
+  function kill(){ giveBack(); if(gh){ gh.remove(); gh = null; gin = null; } if(el){ el.style.filter = ''; el.style.opacity = ''; } }
   function pos(dx, anim){
     var p = Math.min(1, Math.abs(dx)/W()), tr = anim ? 'transform '+anim+', filter '+anim+', opacity '+anim : 'none';
     el.style.transition = tr; el.style.transform = dx ? 'translate3d('+dx+'px,0,0)' : '';
@@ -1414,12 +1425,15 @@ render();
     var dir = dx<0 ? -1 : 1;
     pos(dir*W(), '.28s cubic-bezier(.25,.9,.35,1)');
     setTimeout(function(){
-      window.__swiped = 1; var g0 = gh; gh = null;
+      window.__swiped = 1; var g0 = gh, live = gLive; giveBack(); gh = null;
+      window.__afterRender = function(){
+        var e2 = document.getElementById('app') || el; e2.style.transition = 'none'; e2.style.transform = ''; e2.style.filter = ''; e2.style.opacity = '';
+        if(g0 && live){ g0.remove(); window.__swiped = 0; }
+        else if(g0){ g0.style.transition = 'opacity .22s ease'; requestAnimationFrame(function(){ g0.style.opacity = '0'; }); setTimeout(function(){ g0.remove(); window.__swiped = 0; }, 260); }
+        else window.__swiped = 0;
+        setTimeout(function(){ e2.style.transition = ''; }, 30);
+      };
       location.hash = dir<0 ? '#glossary' : '#home';
-      var e2 = document.getElementById('app') || el; e2.style.transition = 'none'; e2.style.transform = ''; e2.style.filter = ''; e2.style.opacity = '';
-      window.scrollTo(0,0);
-      if(g0){ g0.style.transition = 'opacity .22s ease'; requestAnimationFrame(function(){ g0.style.opacity = '0'; }); setTimeout(function(){ g0.remove(); window.__swiped = 0; }, 260); }
-      setTimeout(function(){ e2.style.transition = ''; }, 30);
     }, 285);
   }
   document.addEventListener('touchend', end, {passive:true});
