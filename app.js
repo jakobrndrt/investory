@@ -362,77 +362,23 @@ function pick3(){
   store.set('seen', seen.concat(pick)); window.__hset = pick;
   return pick;
 }
+function todayIdx(pool){ var n = new Date(), k = n.getFullYear()*372+n.getMonth()*31+n.getDate(), h = 0; for(var i=0;i<String(k).length;i++) h = (h*31 + k*7 + i)|0; return Math.abs(k*2654435761 % pool.length); }
 function viewHome(){
-  var AT = window.ASSET_TYPES || [], DEP = window.TERMDEPTH || {};
-  var set = window.__hset || pick3();
-  var total = allTerms().filter(function(g){ return DEP[g[0].toLowerCase()]; }).length;
-  var seenN = Math.min(store.get('seen', []).length, total);
-  function tagTxt(g){
-    var x = g[3].filter(function(t){ return t!=='g'; }).map(function(t){ var a = AT.filter(function(y){ return y.k===t; })[0]; return a?a.l:''; }).filter(Boolean).slice(0,2).join(' · ');
-    return x || 'Core idea';
+  var DEP = window.TERMDEPTH || {}, SAY = window.TERMSAY || {};
+  var pool = allTerms().filter(function(g){ return DEP[g[0].toLowerCase()] && SAY[g[0].toLowerCase()]; });
+  var off = window.__homeOff || 0;
+  function card(){
+    var g = pool[(todayIdx(pool)+off) % pool.length], key = g[0].toLowerCase(), sy = SAY[key], v = (window.TERMVIS||{})[key] || {};
+    var one = v.one || g[1];
+    return '<article class="today"><div class="tlab">'+(off? 'Another term' : 'Term of the day')+'</div><h1 class="tti">'+esc(g[0])+'</h1><p class="tone">'+esc(one)+'</p>'
+      + '<div class="tsay"><div class="lab">In plain words</div><p>'+esc(sy[0])+'</p><div class="lab">Like this</div><p>'+esc(sy[1])+'</p></div>'
+      + '<a class="btn tgo" href="#glossary/'+tslug(g[0])+'">Open the full term'+ico('arrow-right',22)+'</a>'
+      + '<button class="tmore" type="button">Show me another</button></article>';
   }
-  var cards = set.map(function(sl){
-    var g = findTerm(sl); if(!g) return '';
-    return '<article class="card hcard" data-s="'+sl+'"><div class="hk">'+esc(tagTxt(g))+'</div><h2 class="ht">'+esc(g[0])+'</h2><p class="hdef">'+esc(g[1])+'</p>'
-      + '<button class="deeper" aria-expanded="false"><span>Go deeper</span>'+ico('chevron-down',22)+'</button>'
-      + '<div class="tbody"><div><div class="tin"></div></div></div></article>';
-  }).join('');
-  app.innerHTML = '<div class="tick" id="mkt"></div><div class="hero"><div class="eyebrow">Investory</div><h1>One term at a <mark>time</mark>.</h1><p>Read the short version, or go deeper.</p></div><button class="hsearch" id="hsearch" type="button">'+ico('search',24)+'<span>Search terms, topics, tools</span></button>'
-   + '<div class="hcar"><div class="htrack" id="htrack">'+cards+'<article class="card hcard hmore"><div class="hk">'+seenN+' of '+total+' terms seen</div><h2 class="ht">Want more?</h2><p class="hdef">Three fresh terms, picked from the ones you have not seen yet.</p><button class="deeper shufb" data-act="shuf"><span>Show 3 new terms</span>'+ico('arrow-right',22)+'</button></article></div></div>'
-  ;
+  app.innerHTML = '<div class="tick" id="mkt"></div><button class="hsearch" id="hsearch" type="button">'+ico('search',24)+'<span>Search terms, topics, tools</span></button><div id="today">'+card()+'</div>';
   marketWidget(document.getElementById('mkt'));
-  var hs = document.getElementById('hsearch'); if(hs) hs.onclick = openSearch;
-  if(!window.__autoSearch){ window.__autoSearch = 1; setTimeout(openSearch, 60); }
-  var track = document.getElementById('htrack'), cur = 0, raf = 0;
-  function cards$(){ return Array.prototype.slice.call(track.querySelectorAll('.hcard')); }
-  function goTo(i, smooth){
-    var cs = cards$(); if(!cs.length) return; i = Math.max(0, Math.min(cs.length-1, i));
-    var c = cs[i], left = c.offsetLeft - (track.clientWidth - c.offsetWidth)/2;
-    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.scrollTo({left:left, behavior:(smooth===false||rm)?'auto':'smooth'});
-  }
-  function upd(){
-    raf = 0;
-    var cs = cards$(), mid = track.scrollLeft + track.clientWidth/2, best = 0, bd = 1e9;
-    cs.forEach(function(c, i){
-      var cm = c.offsetLeft + c.offsetWidth/2, dist = Math.abs(cm - mid), d = Math.min(1, dist / (c.offsetWidth*0.9));
-      c.style.setProperty('--d', d.toFixed(3));
-      c.classList.toggle('focus', d < 0.25);
-      if(dist < bd){ bd = dist; best = i; }
-    });
-    cur = best;
-    cs.forEach(function(c, i){ if(i!==best && c.classList.contains('open') && Math.abs(c.offsetLeft + c.offsetWidth/2 - mid) > c.offsetWidth*0.6){ c.classList.remove('open'); var dp = c.querySelector('.deeper'); if(dp){ dp.setAttribute('aria-expanded','false'); var sp = dp.querySelector('span'); if(sp) sp.textContent = 'Go deeper'; } } });
-  }
-  track.addEventListener('scroll', function(){ if(!raf) raf = requestAnimationFrame(upd); }, {passive:true});
-  window.__hgo = function(dir){ goTo(cur+dir); };
-  upd();
-  track.addEventListener('click', function(e){
-    var c = e.target.closest('.hcard'); if(!c || c.classList.contains('focus')) return;
-    e.preventDefault(); e.stopPropagation(); goTo(cards$().indexOf(c));
-  }, true);
-  app.onclick = function(e){
-    var go = e.target.closest('[data-go]'); if(go){ goTo(parseInt(go.getAttribute('data-go'),10)); return; }
-    if(e.target.closest('[data-act="cprev"]')){ goTo(cur-1); return; }
-    if(e.target.closest('[data-act="cnext"]')){ goTo(cur+1); return; }
-    if(e.target.closest('[data-act="shuf"]')){ pick3(); viewHome(); window.scrollTo(0,0); return; }
-    var d = e.target.closest('.deeper');
-    if(d){
-      var el = d.parentNode, open = el.classList.contains('open');
-      $$('.hcard.open').forEach(function(o){ o.classList.remove('open'); o.querySelector('.deeper').setAttribute('aria-expanded','false'); o.querySelector('.deeper span').textContent = 'Go deeper'; });
-      if(!open){
-        if(el.getAttribute('data-ready')!=='1'){
-          var g = findTerm(el.getAttribute('data-s'));
-          el.querySelector('.tin').innerHTML = termBody(g)+'<a class="more" href="#glossary" data-t="'+el.getAttribute('data-s')+'">See it in Terms '+ico('chevron-right',16)+'</a>';
-          el.setAttribute('data-ready','1');
-        }
-        el.classList.add('open'); d.setAttribute('aria-expanded','true'); d.querySelector('span').textContent = 'Show less';
-      }
-      return;
-    }
-    var o = e.target.closest('[data-open]');
-    if(o){ window.__open = o.getAttribute('data-open'); location.hash = '#glossary'; return; }
-    var m = e.target.closest('a[data-t]'); if(m) window.__open = m.getAttribute('data-t');
-  };
+  document.getElementById('hsearch').onclick = openSearch;
+  document.getElementById('today').onclick = function(e){ if(e.target.closest && e.target.closest('.tmore')){ window.__homeOff = (window.__homeOff||0)+1; off = window.__homeOff; this.innerHTML = card(); } };
 }
 
 function viewLearn(){

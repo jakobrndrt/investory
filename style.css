@@ -837,3 +837,22 @@ em.up{color:var(--good)} em.dn{color:var(--bad)}
 .hsearch{display:flex;align-items:center;gap:12px;width:100%;height:56px;border:0;border-radius:22px;background:var(--card);padding:0 20px;margin:18px 0 6px;font:inherit;font-size:1rem;color:var(--muted);text-align:left;box-shadow:0 0 0 1.5px var(--mint)}
 .hsearch span{flex:1}
 @media(min-width:900px){.hsearch{max-width:720px}}
+
+/* v25 plain ticker + today card */
+.ti{background:none;box-shadow:none;border-radius:0;padding:6px 14px 6px 0;font-size:12.5px;gap:6px}
+.ti span{color:var(--muted)}
+.ti em{font-size:11.5px}
+.tt{gap:0}
+.tick{min-height:34px;background:linear-gradient(var(--bg) 75%,rgba(246,241,231,0))}
+.tk{padding:6px 22px 4px}
+.hsearch{margin:6px 0 18px;box-shadow:0 0 0 1px var(--line);height:52px;border-radius:18px}
+.today{position:relative;background:linear-gradient(165deg,var(--wash) 0%,var(--card) 55%);border-radius:28px;padding:26px 22px 22px;box-shadow:0 0 0 1px var(--line)}
+.tlab{font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.today h1.tti{font-family:var(--px);font-weight:500;font-size:clamp(2rem,9vw,2.8rem);line-height:1.06;margin:12px 0 12px;color:var(--ink)}
+.tone{font-size:1.1rem;line-height:1.5;margin:0 0 20px;color:var(--ink)}
+.tsay{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:16px;margin-bottom:22px}
+.tsay .lab{margin-top:10px}
+.tsay p{margin:2px 0 0;color:var(--muted);line-height:1.5}
+.tgo{width:100%}
+.tmore{display:block;margin:14px auto 0;border:0;background:none;color:var(--accent);font:600 .95rem var(--sans);padding:8px 12px}
+@media(min-width:900px){.today,.hsearch{max-width:640px}}
