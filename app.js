@@ -1135,16 +1135,13 @@ function openSearch(){
   var ex = document.getElementById('gs2'); if(ex){ ex.querySelector('input').focus(); return; }
   if(!SIDX) SIDX = searchIndex();
   var el = document.createElement('div'); el.id = 'gs2'; el.className = 'gsrch';
-  el.innerHTML = '<div class="gs-top"><label class="sbox">'+ico('search',24)+'<input type="search" placeholder="Search topics, terms, tools" autocomplete="off" aria-label="Search"></label><button class="ibtn big" data-x="1" aria-label="Close">'+ico('close',24)+'</button></div><div class="gs-body"></div>';
+  el.innerHTML = '<div class="gs-body" aria-live="polite"></div><div class="gs-bar"><label class="sbox">'+ico('search',24)+'<input type="search" placeholder="Search topics, terms, tools" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Search"><button class="xbtn" type="button" data-x="1" aria-label="Close search">'+ico('close',22)+'</button></label></div>';
   document.body.appendChild(el); document.body.classList.add('searching');
   var inp = el.querySelector('input'), bd = el.querySelector('.gs-body'); inp.focus();
   function rank(x, q){ var t = x.t.toLowerCase(); return t.indexOf(q)===0 ? 0 : t.indexOf(q)>-1 ? 1 : 2; }
   function show(){
     var q = inp.value.toLowerCase().trim();
-    if(q.length<2){
-      bd.innerHTML = '<div class="gs-hint">Try</div><div class="chips">'+['ETF','Fees','Risk','Dividend','KID','Tax','Crypto','Diversification'].map(function(w){ return '<button class="chip" data-q="'+w+'">'+w+'</button>'; }).join('')+'</div>';
-      return;
-    }
+    if(q.length<1){ bd.innerHTML = ''; el.classList.remove('has'); return; }
     var G = {Terms:[], Topics:[], Tools:[]};
     SIDX.forEach(function(x){
       if(x.t.toLowerCase().indexOf(q)>-1 || x.d.toLowerCase().indexOf(q)>-1){
@@ -1159,16 +1156,26 @@ function openSearch(){
         var d = x.s || x.d;
         return '<a class="gr" href="'+x.h+'"'+(x.q?' data-t="'+esc(x.q)+'"':'')+'><span class="grow"><b>'+esc(x.t)+'</b><small>'+esc(d.length>110?d.slice(0,108)+'…':d)+'</small></span>'+ico('chevron-right',20)+'</a>';
       }).join('')+'</div>';
-    }).join('') : '<p class="muted" style="margin-top:18px">No match for “'+esc(inp.value.trim())+'”.</p>';
+    }).join('') : '<div class="card list gs-none"><p class="muted">No match for “'+esc(inp.value.trim())+'”.</p></div>';
+    el.classList.add('has');
   }
-  function close(){ el.remove(); document.body.classList.remove('searching'); }
+  var tabsEl = document.getElementById('tabs'), vv = window.visualViewport;
+  function place(){
+    var kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+    var base = window.innerHeight - tabsEl.getBoundingClientRect().top + 10;
+    el.style.setProperty('--bb', (kb > 80 ? kb + 10 : base) + 'px');
+  }
+  place();
+  window.addEventListener('resize', place);
+  if(vv){ vv.addEventListener('resize', place); vv.addEventListener('scroll', place); }
+  function close(){ window.removeEventListener('resize', place); if(vv){ vv.removeEventListener('resize', place); vv.removeEventListener('scroll', place); } el.remove(); document.body.classList.remove('searching'); }
   inp.addEventListener('input', show);
   inp.addEventListener('keydown', function(e){
     if(e.key==='Enter'){ var a = bd.querySelector('a.gr'); if(a) a.click(); }
   });
   el.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
   el.addEventListener('click', function(e){
-    if(e.target.closest('[data-x]')){ close(); return; }
+    if(e.target.closest('[data-x]') || e.target === el){ close(); return; }
     var c = e.target.closest('[data-q]'); if(c){ inp.value = c.dataset.q; show(); inp.focus(); return; }
     var a = e.target.closest('a.gr'); if(!a) return;
     var t = a.getAttribute('data-t'); if(t) window.__open = t;
@@ -1178,7 +1185,7 @@ function openSearch(){
   });
   show();
 }
-function goSearch(){ openSearch(); }
+function goSearch(){ var ex = document.getElementById('gs2'); if(ex){ ex.querySelector('[data-x]').click(); return; } openSearch(); }
 function goSearchOld(){ window.__focusSearch = true; if((location.hash||'#home')==='#home' || !location.hash) render(true); else location.hash = '#home'; }
 document.addEventListener('click', function(e){
   if(e.target.closest('[data-act="navtog"]')){ state.nav = !state.nav; store.set('nav', state.nav); applyNav(); render(true); return; }
