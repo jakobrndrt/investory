@@ -9,7 +9,7 @@ const SERIES = {
   dfr: { path: 'FM/B.U2.EUR.4F.KR.DFR.LEV', src: 'ECB' },
   mro: { path: 'FM/B.U2.EUR.4F.KR.MRR_FR.LEV', src: 'ECB' },
   // The old ICP dataset was discontinued on 4 Feb 2026; the ECB replaced it with the HICP dataset.
-  hicp: { path: 'HICP/M.U2.N.000000.4.ANR', src: 'ECB / Eurostat' },
+  hicp: { path: 'HICP/M.U2.N.000000.4D0.ANR', src: 'ECB / Eurostat' },
   euribor3m: { path: 'FM/M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA', src: 'ECB (monthly average)' },
 };
 
