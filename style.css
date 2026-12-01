@@ -926,3 +926,17 @@ body.sl-r #app{animation:slR .28s ease-out}
 #swhint.r{right:14px}#swhint.l{left:14px}
 #swhint.go{background:var(--accent);color:var(--accent-ink)}
 @media(prefers-color-scheme:dark){#swhint{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 8px 22px rgba(0,0,0,.4)}}
+
+/* v33 live neighbour page while swiping */
+#ghost{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none;background:var(--bg) linear-gradient(180deg,var(--wash) 0,rgba(var(--washrgb),.45) 140px,transparent 320px) no-repeat}
+#ghost .ch{visibility:visible!important}
+#ghost .gin{position:relative}
+#ghost .gh-home{height:100svh;box-sizing:border-box;display:flex;flex-direction:column;max-width:720px;margin:0 auto;padding:env(safe-area-inset-top) 22px calc(96px + env(safe-area-inset-bottom));overflow:hidden}
+#ghost .gh-home .tick{position:relative}
+#ghost .gh-home [data-g=today]{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+#ghost .gh-home .today{margin:auto 0}
+#ghost .gh-terms{max-width:720px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 22px 120px}
+#ghost::before{content:"";position:absolute;top:0;bottom:0;width:26px;pointer-events:none;z-index:3}
+#ghost.gr::before{left:0;background:linear-gradient(90deg,rgba(18,38,42,.14),transparent)}
+#ghost.gl::before{right:0;background:linear-gradient(270deg,rgba(18,38,42,.14),transparent)}
+#swhint{display:none!important}

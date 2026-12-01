@@ -375,6 +375,7 @@ function viewHome(){
       + '<a class="btn tgo" href="#glossary/'+tslug(g[0])+'">Open the full term'+ico('arrow-right',22)+'</a>'
       + '<button class="tmore" type="button">Show me another</button></article>';
   }
+  window.__todayHtml = card;
   app.innerHTML = '<div class="tick" id="mkt"></div><div id="today">'+card()+'</div>';
   marketWidget(document.getElementById('mkt'));
   document.getElementById('today').onclick = function(e){ if(e.target.closest && e.target.closest('.tmore')){ window.__homeOff = (window.__homeOff||0)+1; off = window.__homeOff; this.innerHTML = card(); } };
@@ -1320,6 +1321,7 @@ function render(keep){
   else if(h==='sources'){ viewSources(); }
   else viewHome();
   document.body.classList.toggle('is-home', !!document.getElementById('today'));
+  (function(){ var r = !!document.getElementById('today') ? 'home' : (document.getElementById('gl') ? 'glossary' : ''); if(r){ setTimeout(function(){ var a = document.getElementById('app'); if(a && ((r==='home') === !!document.getElementById('today'))) window.__snap = window.__snap||{}, window.__snap[r] = a.innerHTML.replace(/ id="today"/,' data-g="today"').replace(/ id="[^"]*"/g,''); }, r==='home' ? 700 : 1600); } })();
   $$('#tabs a').forEach(function(a){ a.classList.toggle('on', a.dataset.tab===tab); });
   var nbk = $('#navback'), bk = '';
   if(!$('.reader')){
@@ -1362,23 +1364,34 @@ document.addEventListener('click', function(e){
 }, true);
 window.addEventListener('hashchange', function(){ render(); });
 render();
-/* interactive swipe between Home and Terms */
+/* interactive swipe between Home and Terms, with a live neighbour page */
 (function(){
-  var x0=0,y0=0,t0=0,lastX=0,lastT=0,vel=0,st=0,el=null,hint=null;
+  var x0=0,y0=0,lastX=0,lastT=0,vel=0,st=0,el=null,gh=null,gin=null,gdir=0;
   function route(){ var h = (location.hash||'#home').slice(1); return (h===''||h==='home') ? 'home' : (h==='glossary' ? 'glossary' : ''); }
   function W(){ return window.innerWidth; }
-  function set(dx, anim){ el.style.transition = anim || 'none'; el.style.transform = dx ? 'translate3d('+dx+'px,0,0)' : ''; el.style.opacity = dx ? String(1 - Math.min(.55, Math.abs(dx)/W()*.9)) : ''; }
-  function showHint(dx){
-    if(!hint){ hint = document.createElement('div'); hint.id = 'swhint'; document.body.appendChild(hint); }
-    var to = route()==='home' ? 'Terms' : 'Home', p = Math.min(1, Math.abs(dx)/(W()*.4));
-    hint.className = dx<0 ? 'r' : 'l'; hint.innerHTML = '<span>'+to+'</span>'; hint.style.opacity = p; hint.style.transform = 'scale('+(.85+.15*p)+')'; hint.classList.toggle('go', p>=1);
+  function ghostHtml(to){
+    var sn = (window.__snap||{})[to]; if(sn) return sn;
+    if(to==='home') return '<div class="tick"></div><div data-g="today">'+(window.__todayHtml ? window.__todayHtml() : '')+'</div>';
+    var tp = (window.TERMTOPICS||[])[0], g = tp ? tp.t.slice(0,6).map(function(n){ var t = allTerms().filter(function(x){ return x[0].toLowerCase()===n.toLowerCase(); })[0]; return t ? '<div class="tacc"><div class="thead"><span class="tx"><span class="tt">'+esc(t[0])+'</span><span class="tp">'+esc(t[1])+'</span></span></div></div>' : ''; }).join('') : '';
+    return '<div class="eyebrow">Reference</div><h1>Terms</h1><div class="tbar"><div class="fcount">'+allTerms().length+' terms</div></div><div class="tlist"><div class="card list"><div class="letter tpc">'+esc(tp?tp.l:'')+'</div>'+(tp?'<p class="tdesc">'+esc(tp.d)+'</p>':'')+g+'</div></div>';
   }
-  function hideHint(){ if(hint){ hint.remove(); hint = null; } }
+  function mkGhost(dir){
+    var to = route()==='home' ? 'glossary' : 'home';
+    gh = document.createElement('div'); gh.id = 'ghost'; gh.className = dir>0 ? 'gr' : 'gl';
+    gin = document.createElement('div'); gin.className = 'gin '+(to==='home' ? 'gh-home' : 'gh-terms'); gin.innerHTML = ghostHtml(to);
+    gh.appendChild(gin); document.body.appendChild(gh); gdir = dir;
+  }
+  function kill(){ if(gh){ gh.remove(); gh = null; gin = null; } }
+  function pos(dx, anim){
+    var tr = anim ? 'transform '+anim : 'none';
+    el.style.transition = tr; el.style.transform = dx ? 'translate3d('+dx+'px,0,0)' : '';
+    if(gh){ gh.style.transition = tr; gh.style.transform = 'translate3d('+(dx + gdir*W())+'px,0,0)'; }
+  }
   document.addEventListener('touchstart', function(e){
     st = 0; el = document.getElementById('app');
     if(e.touches.length!==1 || !route() || !el || document.getElementById('gs2') || document.getElementById('msheet')) return;
     if(e.target.closest && e.target.closest('.tk, .mtabs, input, textarea, #tabs, .tbar')) return;
-    var t = e.touches[0]; x0 = lastX = t.clientX; y0 = t.clientY; t0 = lastT = Date.now(); vel = 0; st = 1;
+    var t = e.touches[0]; x0 = lastX = t.clientX; y0 = t.clientY; lastT = Date.now(); vel = 0; st = 1; kill();
   }, {passive:true});
   document.addEventListener('touchmove', function(e){
     if(!st) return;
@@ -1388,29 +1401,27 @@ render();
       if(Math.abs(dx) > Math.abs(dy)*1.3){ st = 2; } else { st = 0; return; }
     }
     var r = route(), ok = (r==='home' && dx<0) || (r==='glossary' && dx>0);
-    var d = ok ? dx : dx*0.25;               /* rubber band on the wrong direction */
     var n = Date.now(); vel = (t.clientX - lastX)/Math.max(1, n-lastT); lastX = t.clientX; lastT = n;
     if(e.cancelable) e.preventDefault();
-    set(d); if(ok) showHint(dx); else hideHint();
+    if(ok){ if(!gh) mkGhost(dx<0 ? 1 : -1); pos(dx); }
+    else { kill(); pos(dx*0.25); }
   }, {passive:false});
   function end(e){
     if(st!==2){ st = 0; return; } st = 0;
     var t = (e.changedTouches||[])[0], dx = t ? t.clientX - x0 : 0, r = route();
     var ok = (r==='home' && dx<0) || (r==='glossary' && dx>0);
-    var commit = ok && (Math.abs(dx) > W()*.33 || (Math.abs(vel) > .5 && Math.abs(dx) > 40 && (vel<0) === (dx<0)));
-    hideHint();
-    if(!commit){ set(0, 'transform .38s cubic-bezier(.2,1.3,.4,1), opacity .25s'); return; }
+    var commit = ok && gh && (Math.abs(dx) > W()*.33 || (Math.abs(vel) > .5 && Math.abs(dx) > 40 && (vel<0) === (dx<0)));
+    if(!commit){ pos(0, '.4s cubic-bezier(.2,1.25,.4,1)'); setTimeout(kill, 420); return; }
     var dir = dx<0 ? -1 : 1;
-    set(dir*W()*.5, 'transform .14s ease-in, opacity .14s');
+    pos(dir*W(), '.26s cubic-bezier(.25,.9,.35,1)');
     setTimeout(function(){
       location.hash = dir<0 ? '#glossary' : '#home';
-      var e2 = document.getElementById('app'); if(!e2) return; el = e2;
-      el.style.transition = 'none'; el.style.transform = 'translate3d('+(-dir*W()*.35)+'px,0,0)'; el.style.opacity = '.3'; void el.offsetWidth;
-      el.style.transition = 'transform .42s cubic-bezier(.2,1.1,.3,1), opacity .25s'; el.style.transform = ''; el.style.opacity = '';
-      setTimeout(function(){ el.style.transition = ''; }, 450);
-    }, 140);
+      var e2 = document.getElementById('app') || el; e2.style.transition = 'none'; e2.style.transform = '';
+      kill(); window.scrollTo(0,0);
+      setTimeout(function(){ e2.style.transition = ''; }, 30);
+    }, 265);
   }
   document.addEventListener('touchend', end, {passive:true});
-  document.addEventListener('touchcancel', function(){ if(st===2){ st = 0; hideHint(); set(0, 'transform .3s ease, opacity .2s'); } st = 0; }, {passive:true});
+  document.addEventListener('touchcancel', function(){ if(st===2){ st = 0; pos(0, '.3s ease'); setTimeout(kill, 320); } st = 0; }, {passive:true});
 })();
 })();
