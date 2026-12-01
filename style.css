@@ -678,3 +678,4 @@ body.searching{overflow:visible}
 body.searching #tabs,body.searching #navback,body.searching #segfloat{display:none!important}
 .gsrch{--bb:calc(16px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.gsrch{--bb:32px}}
+body.searching{overflow:hidden;overscroll-behavior:none}

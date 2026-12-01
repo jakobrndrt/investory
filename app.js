@@ -1160,10 +1160,15 @@ function openSearch(){
   }
   var tabsEl = document.getElementById('tabs'), vv = window.visualViewport;
   function place(){
-    var kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
-    if(kb > 80) el.style.setProperty('--bb', (kb + 10) + 'px'); else el.style.removeProperty('--bb');
+    /* Follow the visual viewport: iOS pans the page and shrinks the visual viewport when the keyboard opens. */
+    if(vv){
+      var kbOpen = document.activeElement === inp && vv.height < ((window.screen && window.screen.height) || window.innerHeight) - 150;
+      el.style.top = vv.offsetTop + 'px'; el.style.height = vv.height + 'px'; el.style.bottom = 'auto';
+      if(kbOpen) el.style.setProperty('--bb', '12px'); else el.style.removeProperty('--bb');
+    }
   }
-  place();
+  place(); [120,300,600].forEach(function(t){ setTimeout(place, t); });
+  inp.addEventListener('focus', function(){ place(); setTimeout(place, 250); });
   window.addEventListener('resize', place);
   if(vv){ vv.addEventListener('resize', place); vv.addEventListener('scroll', place); }
   function close(){ window.removeEventListener('resize', place); if(vv){ vv.removeEventListener('resize', place); vv.removeEventListener('scroll', place); } el.remove(); document.body.classList.remove('searching'); }
