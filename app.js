@@ -1064,7 +1064,7 @@ function viewSources(){
 /* ---------- motion ---------- */
 var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var typeTimer = null;
-function typeIn(h1){
+function typeIn(h1){ return; /* typewriter and cursor removed */
   if(!h1 || REDUCED) return;
   var chars = [];
   (function walk(n){
