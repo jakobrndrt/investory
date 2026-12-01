@@ -377,10 +377,12 @@ function viewHome(){
       + '<button class="deeper" aria-expanded="false"><span>Go deeper</span>'+ico('chevron-down',22)+'</button>'
       + '<div class="tbody"><div><div class="tin"></div></div></div></article>';
   }).join('');
-  app.innerHTML = '<div class="tick" id="mkt"></div><div class="hero"><div class="heromas">'+mascot('idle',52)+'</div><div class="eyebrow">Investory</div><h1>One term at a <mark>time</mark>.</h1><p>Read the short version, or go deeper.</p></div>'
-   + '<div class="hcar"><div class="htrack" id="htrack">'+cards+'<article class="card hcard hmore"><div class="hk">'+seenN+' of '+total+' terms seen</div><div class="hmas">'+mascot('happy',64)+'</div><h2 class="ht">Want more?</h2><p class="hdef">Three fresh terms, picked from the ones you have not seen yet.</p><button class="deeper shufb" data-act="shuf"><span>Show 3 new terms</span>'+ico('arrow-right',22)+'</button></article></div></div>'
-   + '<div class="hwid"><section class="tod" id="tod"></section><section class="more2"><div class="lab">More</div><a href="#learn"><span>Topics</span>'+ico('chevron-right',20)+'</a><a href="#tools"><span>Tools</span>'+ico('chevron-right',20)+'</a><a href="#sources"><span>Sources</span>'+ico('chevron-right',20)+'</a></section></div>';
-  marketWidget(document.getElementById('mkt')); todWidget(document.getElementById('tod'));
+  app.innerHTML = '<div class="tick" id="mkt"></div><div class="hero"><div class="eyebrow">Investory</div><h1>One term at a <mark>time</mark>.</h1><p>Read the short version, or go deeper.</p></div><button class="hsearch" id="hsearch" type="button">'+ico('search',24)+'<span>Search terms, topics, tools</span></button>'
+   + '<div class="hcar"><div class="htrack" id="htrack">'+cards+'<article class="card hcard hmore"><div class="hk">'+seenN+' of '+total+' terms seen</div><h2 class="ht">Want more?</h2><p class="hdef">Three fresh terms, picked from the ones you have not seen yet.</p><button class="deeper shufb" data-act="shuf"><span>Show 3 new terms</span>'+ico('arrow-right',22)+'</button></article></div></div>'
+  ;
+  marketWidget(document.getElementById('mkt'));
+  var hs = document.getElementById('hsearch'); if(hs) hs.onclick = openSearch;
+  if(!window.__autoSearch){ window.__autoSearch = 1; setTimeout(openSearch, 60); }
   var track = document.getElementById('htrack'), cur = 0, raf = 0;
   function cards$(){ return Array.prototype.slice.call(track.querySelectorAll('.hcard')); }
   function goTo(i, smooth){
@@ -1001,8 +1003,20 @@ function marketWidget(el){
     MKT = j;
     var ks = TICK_ORDER.filter(function(k){ return j.items[k]; });
     var one = ks.map(function(k){ var i = j.items[k];
-      return '<button class="ti" data-k="'+k+'"><span>'+esc(TICK_NAME[k])+'</span><b>'+tickVal(k,i)+'</b>'+tickChg(i)+'</button>'; }).join('<i class="td"></i>');
-    el.innerHTML = '<div class="tk"><div class="tt">'+one+'<i class="td"></i>'+one+'<i class="td"></i></div></div>';
+      return '<button class="ti" data-k="'+k+'"><span>'+esc(TICK_NAME[k])+'</span><b>'+tickVal(k,i)+'</b>'+tickChg(i)+'</button>'; }).join('');
+    el.innerHTML = '<div class="tk" id="tk"><div class="tt">'+one+one+'</div></div>';
+    var tk = document.getElementById('tk'), tt = tk.firstChild, paused = 0, rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, pos = 0, last = 0, hold = 0;
+    function half(){ return tt.scrollWidth/2; }
+    function hit(){ paused = 1; clearTimeout(hold); hold = setTimeout(function(){ paused = 0; pos = tk.scrollLeft; }, 2200); }
+    ['touchstart','wheel','mousedown'].forEach(function(ev){ tk.addEventListener(ev, hit, {passive:true}); });
+    tk.addEventListener('scroll', function(){ var h = half(); if(h && tk.scrollLeft >= h){ tk.scrollLeft -= h; pos = tk.scrollLeft; } else if(tk.scrollLeft <= 0 && paused){ tk.scrollLeft += h; } }, {passive:true});
+    function step(t){
+      if(!document.body.contains(tk)) return;
+      var dt = last ? Math.min(50, t-last) : 16; last = t;
+      if(!paused && !rm){ pos += dt*0.045; var h = half(); if(h && pos >= h) pos -= h; tk.scrollLeft = pos; }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
     el.onclick = function(e){ var b = e.target.closest ? e.target.closest('.ti') : null; if(b) openSheet(j, b.getAttribute('data-k')); };
   });
 }
