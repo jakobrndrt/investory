@@ -314,7 +314,8 @@ function stamp(d){ return '<span class="stamp">Verified '+esc(d)+'</span>'; }
 function row(href, num, title, desc, meta){
   return '<a class="card link'+(!desc&&!meta?' compact':'')+'" href="'+href+'"><div class="row">'+(num?'<div class="num">'+num+'</div>':'')+'<div class="grow"><h3>'+esc(title)+'</h3>'+(desc?'<p>'+esc(desc)+'</p>':'')+(meta?'<p class="meta">'+meta+'</p>':'')+'</div>'+ico('chevron-right',22)+'</div></a>';
 }
-function backBtn(href, txt){ return '<a class="back" href="'+href+'">'+ico('chevron-left',20)+txt+'</a>'; }
+function backBtn(href, txt){ return ''; }
+function backBtnOld(href, txt){ return '<a class="back" href="'+href+'">'+ico('chevron-left',20)+txt+'</a>'; }
 function linkBtn(href, txt){ return '<a class="btn ghost" href="'+href+'">'+txt+'</a>'; }
 
 /* ---------- views ---------- */
@@ -584,11 +585,8 @@ function lensMeta(t, k){
 function topicSummary(t, ti){
   var r = keyRule(t), p = keyPit(t), id = t.id, nx = TOPICS[ti+1];
   var rest = LENSES.filter(function(l){ return l[0]!=='overview'; });
-  app.innerHTML = '<div class="tbar">'+backBtn('#learn','Topics').replace('class="back"','class="back" style="margin:0"')+'</div>'
-   + '<div class="eyebrow">Topic '+('0'+(ti+1)).slice(-2)+'/'+('0'+TOPICS.length).slice(-2)+'</div><h1>'+esc(t.title)+'</h1>'+stamp(t.verified)
+  app.innerHTML = '<h1>'+esc(t.title)+'</h1>'
    + '<p class="lead">'+esc(t.summary)+'</p>'
-   + '<a class="btn" href="#tp-'+id+'.overview.1">Start reading '+ico('arrow-right',22)+'</a>'
-   + segBar()
    + '<div class="sech"><h2>At a glance</h2></div>'
    + '<div class="glance">'
    + (r ? '<div class="card'+(r.must?' must':'')+'"><div class="sg-h" style="color:'+(r.must?'var(--warm)':'var(--accent)')+'">Key rule</div><h3 style="margin-top:8px;line-height:1.45">'+esc(r.x)+'</h3>'+(r.w?'<p>'+esc(r.w)+'</p>':'')+'<a class="more" href="#tp-'+id+'.patterns.1">All patterns and rules '+ico('chevron-right',16)+'</a></div>' : '')
@@ -599,7 +597,7 @@ function topicSummary(t, ti){
        var info = LENSINFO[l[0]], m = lensMeta(t, l[0]);
        return '<a class="card link tile" href="#tp-'+id+'.'+l[0]+'.1"><span class="tic">'+ico(info[0],26)+'</span><h3>'+l[1]+'</h3><p>'+info[1]+'</p>'+(m?'<span class="sg-h">'+m+'</span>':'')+'</a>';
      }).join('')+'</div>'
-   + (nx ? '<div class="sech"><h2>Next topic</h2></div>'+row('#tp-'+nx.id, ('0'+(ti+2)).slice(-2), nx.title, '', '') : '');
+   ;
 }
 document.addEventListener('click', function(e){
   var b = e.target.closest('[data-brief]'); if(!b) return;
@@ -1114,6 +1112,14 @@ function render(keep){
   else if(h==='sources'){ viewSources(); }
   else viewHome();
   $$('#tabs a').forEach(function(a){ a.classList.toggle('on', a.dataset.tab===tab); });
+  var nbk = $('#navback'), bk = '';
+  if(!$('.reader')){
+    if(h.indexOf('tp-')===0 || h.indexOf('m-')===0) bk = '#learn';
+    else if(h.indexOf('t-')===0) bk = '#tools';
+    else if(h==='sources') bk = '#home';
+  }
+  if(nbk){ nbk.setAttribute('href', bk||'#home'); nbk.innerHTML = ico('chevron-left',26); }
+  document.body.classList.toggle('has-back', !!bk);
   buildSide(tab, h);
   segFloat.innerHTML = ''; segFloat.classList.remove('show');
   var nb = $('#tabs .nb'), nn = segSel().length; if(nb){ nb.textContent = nn||''; nb.style.display = nn?'grid':'none'; }
@@ -1143,7 +1149,7 @@ hxL.setAttribute('aria-hidden','true'); hxL.style.cssText = 'position:fixed;left
 hxL.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(hxL);
 function tap(){ try{ if(navigator.vibrate && navigator.vibrate(8)) return; hxL.click(); }catch(e){} }
 document.addEventListener('click', function(e){
-  if(e.target.closest('.thead, #tabs a, #tabs button, .chip, .btn, .ibtn, .gr, a.card, .lk, .rnav a')) tap();
+  if(e.target.closest('.thead, #tabs a, #tabs button, .chip, .btn, .ibtn, .gr, a.card, .lk, .rnav a, #navback')) tap();
 }, true);
 window.addEventListener('hashchange', function(){ render(); });
 render();

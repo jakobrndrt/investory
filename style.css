@@ -14,7 +14,7 @@
 html{-webkit-text-size-adjust:100%;color-scheme:light}
 em,i,cite,address{font-style:normal}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);padding-top:env(safe-area-inset-top);position:relative;min-height:100vh}
-body::before{content:"";position:absolute;left:0;right:0;top:0;height:320px;background:linear-gradient(180deg,var(--wash) 0%,rgba(227,243,240,.45) 45%,rgba(246,241,231,0) 100%);pointer-events:none;z-index:0}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:320px;background:linear-gradient(180deg,var(--wash) 0%,rgba(227,243,240,.45) 45%,rgba(246,241,231,0) 100%);pointer-events:none;z-index:0}
 #app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:22px 22px calc(120px + env(safe-area-inset-bottom))}
 .px,h1,h2,.card h3,.eyebrow,.sg-h,.stamp,.tag,th,.sb-l,.pill,.out b,.kpi b,.num,.sheet-h b,.bt-n{font-family:var(--px);font-weight:400;letter-spacing:.01em}
 h1,h2,h3{line-height:1.15;margin:0 0 .5em}
@@ -528,3 +528,13 @@ body.searching{overflow:hidden}
 .tsec .chips{margin:0}
 .tsec .chips+.sh,.tsec .links+.sh{margin-top:20px}
 .gs-top input::-webkit-search-cancel-button,.sbox input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+
+/* v6: floating back button, fixed bg wash */
+#navback{display:none;position:fixed;left:16px;bottom:calc(12px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:26px;background:var(--card);color:var(--accent);place-items:center;z-index:31;box-shadow:0 8px 28px rgba(18,38,42,.10);text-decoration:none}
+body.has-back #navback{display:grid}
+body.has-back #tabs{left:90px}
+body.reading #navback{display:none!important}
+@media(min-width:900px){
+  #navback{left:calc(50% - 260px - 76px);bottom:24px}
+  body.has-back #tabs{left:50%}
+}
