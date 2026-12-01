@@ -992,3 +992,14 @@ body.swiping #gscrub,body.searching #gscrub{opacity:0;pointer-events:none}
 body.scrubbing #app{filter:blur(3px);transition:filter .15s}
 @media(prefers-color-scheme:dark){#gbub{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.5)}}
 @media(min-width:900px){#gscrub{right:calc(50% - 400px)}}
+
+/* v37 bottom fade: content ends 8px above the navbar, blurred */
+#botfade{position:fixed;left:0;right:0;bottom:0;z-index:25;pointer-events:none;height:calc(84px + 44px + env(safe-area-inset-bottom))}
+#botfade i{position:absolute;left:0;right:0;display:block}
+#botfade .bf-solid{bottom:0;height:calc(84px + env(safe-area-inset-bottom));background:var(--bg)}
+#botfade .bf-blur{bottom:calc(84px + env(safe-area-inset-bottom));height:44px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  background:linear-gradient(to top,rgba(var(--bgrgb),.85),rgba(var(--bgrgb),0));
+  -webkit-mask-image:linear-gradient(to top,#000 35%,transparent);mask-image:linear-gradient(to top,#000 35%,transparent)}
+body.is-home #botfade,body.reading #botfade,body.searching #botfade{display:none}
+@media(min-width:900px){#botfade{display:none}}
