@@ -377,9 +377,9 @@ function viewHome(){
       + '<button class="deeper" aria-expanded="false"><span>Go deeper</span>'+ico('chevron-down',22)+'</button>'
       + '<div class="tbody"><div><div class="tin"></div></div></div></article>';
   }).join('');
-  app.innerHTML = '<div class="hero"><div class="heromas">'+mascot('idle',52)+'</div><div class="eyebrow">Investory</div><h1>One term at a <mark>time</mark>.</h1><p>Read the short version, or go deeper.</p></div>'
+  app.innerHTML = '<div class="tick" id="mkt"></div><div class="hero"><div class="heromas">'+mascot('idle',52)+'</div><div class="eyebrow">Investory</div><h1>One term at a <mark>time</mark>.</h1><p>Read the short version, or go deeper.</p></div>'
    + '<div class="hcar"><div class="htrack" id="htrack">'+cards+'<article class="card hcard hmore"><div class="hk">'+seenN+' of '+total+' terms seen</div><div class="hmas">'+mascot('happy',64)+'</div><h2 class="ht">Want more?</h2><p class="hdef">Three fresh terms, picked from the ones you have not seen yet.</p><button class="deeper shufb" data-act="shuf"><span>Show 3 new terms</span>'+ico('arrow-right',22)+'</button></article></div></div>'
-   + '<div class="hwid"><section class="mkt" id="mkt"></section><section class="tod" id="tod"></section><section class="more2"><div class="lab">More</div><a href="#learn"><span>Topics</span>'+ico('chevron-right',20)+'</a><a href="#tools"><span>Tools</span>'+ico('chevron-right',20)+'</a><a href="#sources"><span>Sources</span>'+ico('chevron-right',20)+'</a></section></div>';
+   + '<div class="hwid"><section class="tod" id="tod"></section><section class="more2"><div class="lab">More</div><a href="#learn"><span>Topics</span>'+ico('chevron-right',20)+'</a><a href="#tools"><span>Tools</span>'+ico('chevron-right',20)+'</a><a href="#sources"><span>Sources</span>'+ico('chevron-right',20)+'</a></section></div>';
   marketWidget(document.getElementById('mkt')); todWidget(document.getElementById('tod'));
   var track = document.getElementById('htrack'), cur = 0, raf = 0;
   function cards$(){ return Array.prototype.slice.call(track.querySelectorAll('.hcard')); }
@@ -941,16 +941,69 @@ function liveBlock(key){
     + it.map(function(i){ return '<div class="liver"><span>'+esc(i.label)+'</span><b>'+mval(i)+'</b></div>'; }).join('')
     + '<p class="zno">As of '+esc(asOf(it[0].asOf))+'. Source: '+esc(it[0].src)+'. Refreshed daily; check the source before relying on it.</p></div>';
 }
+var TICK_ORDER = ['spx','dfr','euribor6m','hicp','mro'];
+var TICK_NAME = {spx:'S&P 500',dfr:'ECB deposit rate',euribor6m:'6M Euribor',hicp:'Euro inflation',mro:'ECB main rate'};
+var TICK_SLUG = {dfr:'deposit-facility-rate', mro:'policy-rate', euribor6m:'euribor', hicp:'hicp', spx:'index-fund'};
+function fmtIdx(v){ return v.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ','); }
+function tickVal(k, i){ return k==='spx' ? fmtIdx(i.value) : i.value.toFixed(2)+(i.unit||''); }
+function tickChg(i){ if(typeof i.ytd!=='number') return ''; var up = i.ytd>=0; return '<em class="'+(up?'up':'dn')+'">'+(up?'▲':'▼')+' '+Math.abs(i.ytd).toFixed(1)+'% YTD</em>'; }
+function tsOf(d){ var p = String(d).split('-'); return Date.UTC(+p[0], +p[1]-1, p.length>2 ? +p[2] : 15); }
+function chartSvg(k, j){
+  var ser = ((j.series||{})[k]||[]).slice(), it = j.items[k];
+  if(ser.length < 2) return '<p class="zno">No history to chart yet.</p>';
+  var step = (k==='dfr' || k==='mro');
+  if(step){ var lastD = it.asOf; if(ser[ser.length-1][0] < lastD) ser.push([lastD, ser[ser.length-1][1]]); }
+  var W = 320, H = 150, L = 6, R = 6, T = 14, B = 22;
+  var xs = ser.map(function(p){ return tsOf(p[0]); }), ys = ser.map(function(p){ return p[1]; });
+  var x0 = xs[0], x1 = xs[xs.length-1] || x0+1;
+  if(k==='spx'){ var jan = Date.UTC(new Date(x1).getUTCFullYear(), 0, 1); x0 = Math.min(x0, jan); }
+  var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
+  if(k==='spx'){ lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+  var pad = (hi-lo)*0.15 || 0.5; lo -= pad; hi += pad;
+  function X(t){ return L + (t-x0)/(x1-x0||1)*(W-L-R); } function Y(v){ return T + (hi-v)/(hi-lo)*(H-T-B); }
+  var d = '';
+  ser.forEach(function(p,i){ var x = X(xs[i]), y = Y(ys[i]);
+    d += i===0 ? 'M'+x.toFixed(1)+' '+y.toFixed(1) : (step ? 'H'+x.toFixed(1)+'V'+y.toFixed(1) : 'L'+x.toFixed(1)+' '+y.toFixed(1)); });
+  var lx = X(xs[xs.length-1]), ly = Y(ys[ys.length-1]);
+  var area = d + 'L'+lx.toFixed(1)+' '+(H-B)+'L'+X(xs[0]).toFixed(1)+' '+(H-B)+'Z';
+  var zero = (k==='spx') ? '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="#12262A" stroke-opacity=".25" stroke-dasharray="3 4"/>' : '';
+  var fm = function(t){ var q = new Date(t); return MON[q.getUTCMonth()] + (q.getUTCFullYear()!==new Date(x1).getUTCFullYear() ? ' '+String(q.getUTCFullYear()).slice(2) : ''); };
+  var unit = k==='spx' ? '%' : (it.unit||'');
+  return '<svg class="mch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(TICK_NAME[k])+' chart"><path d="'+area+'" fill="#2BC4A8" fill-opacity=".16"/>'+zero
+    + '<path d="'+d+'" fill="none" stroke="#0C6E6A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+    + '<circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="4" fill="#0C6E6A" stroke="#FFFBF2" stroke-width="2"/>'
+    + '<text x="'+L+'" y="'+(H-5)+'" class="ct">'+fm(x0)+'</text><text x="'+(W-R)+'" y="'+(H-5)+'" class="ct" text-anchor="end">'+fm(x1)+'</text>'
+    + '<text x="'+(W-R)+'" y="'+Math.max(10, ly-9).toFixed(1)+'" class="ct b" text-anchor="end">'+(k==='spx'?(ys[ys.length-1]>=0?'+':'')+ys[ys.length-1].toFixed(1):ys[ys.length-1].toFixed(2))+unit+'</text></svg>';
+}
+function openSheet(j, k){
+  var old = document.getElementById('msheet'); if(old) old.remove();
+  var ks = TICK_ORDER.filter(function(q){ return j.items[q]; });
+  var el = document.createElement('div'); el.id = 'msheet'; el.className = 'msheet';
+  function paint(k){
+    var i = j.items[k], sub = k==='spx' ? 'Change since 1 Jan'+(typeof i.fromHigh==='number' ? '. '+Math.abs(i.fromHigh).toFixed(1)+'% '+(i.fromHigh<0?'below':'at')+' its high this year' : '') : (k==='euribor6m' ? 'Monthly averages, last 12 months. The big number is the latest daily value.' : (k==='hicp' ? 'Annual rate, last 12 months' : 'Rate changes since June'));
+    var hasT = (k!=='spx');
+    el.innerHTML = '<div class="msc"><button class="mx" aria-label="Close">'+ico('close',22)+'</button><div class="mtabs">'
+      + ks.map(function(q){ return '<button data-k="'+q+'"'+(q===k?' class="on"':'')+'>'+esc(TICK_NAME[q])+'</button>'; }).join('')+'</div>'
+      + '<div class="mbig"><b>'+tickVal(k,i)+'</b>'+tickChg(i)+'</div><p class="msub">'+esc(sub)+'</p>'+chartSvg(k, j)
+      + '<p class="zno">'+esc(i.note||'')+'. As of '+esc(asOf(i.asOf))+'. Source: <a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.src)+'</a>. Not investment advice.</p>'
+      + (hasT||true ? '<a class="btn tbtn" href="#glossary/'+TICK_SLUG[k]+'">What is this?'+ico('arrow-right',22)+'</a>' : '')+'</div>';
+    el.querySelector('.mx').onclick = close;
+    [].forEach.call(el.querySelectorAll('.mtabs button'), function(b){ b.onclick = function(){ paint(b.getAttribute('data-k')); }; });
+  }
+  function close(){ el.classList.remove('in'); setTimeout(function(){ el.remove(); }, 200); }
+  el.addEventListener('click', function(e){ if(e.target===el) close(); });
+  document.body.appendChild(el); paint(k); requestAnimationFrame(function(){ el.classList.add('in'); });
+}
 function marketWidget(el){
   if(!el) return;
   loadJSON('data/market.json', function(j){
     if(!j || !j.items){ return; }
     MKT = j;
-    var slugs = {dfr:'deposit-facility-rate', mro:'policy-rate', euribor6m:'euribor', hicp:'hicp'};
-    el.innerHTML = '<div class="mh"><span class="lab">Market snapshot</span><span class="mup">Updated '+esc(asOf(j.updated))+'</span></div><div class="mgrid">'
-      + ['dfr','euribor6m','hicp','mro'].filter(function(k){ return j.items[k]; }).map(function(k){ var i = j.items[k];
-          return '<a class="mt" href="#glossary/'+slugs[k]+'"><span class="mtl">'+esc(i.label)+'</span><b class="mtv">'+mval(i)+'</b><span class="mtd">'+esc(asOf(i.asOf))+'</span></a>'; }).join('')
-      + '</div>';
+    var ks = TICK_ORDER.filter(function(k){ return j.items[k]; });
+    var one = ks.map(function(k){ var i = j.items[k];
+      return '<button class="ti" data-k="'+k+'"><span>'+esc(TICK_NAME[k])+'</span><b>'+tickVal(k,i)+'</b>'+tickChg(i)+'</button>'; }).join('<i class="td"></i>');
+    el.innerHTML = '<div class="tk"><div class="tt">'+one+'<i class="td"></i>'+one+'<i class="td"></i></div></div>';
+    el.onclick = function(e){ var b = e.target.closest ? e.target.closest('.ti') : null; if(b) openSheet(j, b.getAttribute('data-k')); };
   });
 }
 function todWidget(el){
