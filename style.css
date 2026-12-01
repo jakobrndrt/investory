@@ -747,7 +747,6 @@ body.searching{overflow:hidden;overscroll-behavior:none}
 /* v20 no text highlighter, no blinking cursor */
 mark,.hl{background:none;padding:0}
 .cur:not(.rseg){display:none!important}
-.ch{opacity:1!important}
 
 /* v21 mascot, market snapshot, term of the day */
 .mas{display:block;image-rendering:pixelated}
@@ -787,3 +786,10 @@ mark,.hl{background:none;padding:0}
 .heromas .mas{width:40px;height:auto}
 .todd{border-top:1px solid var(--sand);margin-top:6px}
 .todd .ah{min-height:48px}
+
+/* v22 simpler nav: Topics, Tools and Sources live under More on Home */
+.more2{background:var(--card);border-radius:22px;padding:14px 18px 6px}
+.more2 .lab{margin-bottom:4px}
+.more2 a{display:flex;justify-content:space-between;align-items:center;min-height:52px;color:var(--ink);text-decoration:none;font-weight:600;border-top:1px solid var(--sand)}
+.more2 .lab+a{border-top:0}
+.more2 a .ico{color:var(--accent)}

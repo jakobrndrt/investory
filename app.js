@@ -379,7 +379,7 @@ function viewHome(){
   }).join('');
   app.innerHTML = '<div class="hero"><div class="heromas">'+mascot('idle',52)+'</div><div class="eyebrow">Investory</div><h1>One term at a <mark>time</mark>.</h1><p>Read the short version, or go deeper.</p></div>'
    + '<div class="hcar"><div class="htrack" id="htrack">'+cards+'<article class="card hcard hmore"><div class="hk">'+seenN+' of '+total+' terms seen</div><div class="hmas">'+mascot('happy',64)+'</div><h2 class="ht">Want more?</h2><p class="hdef">Three fresh terms, picked from the ones you have not seen yet.</p><button class="deeper shufb" data-act="shuf"><span>Show 3 new terms</span>'+ico('arrow-right',22)+'</button></article></div></div>'
-   + '<div class="hwid"><section class="mkt" id="mkt"></section><section class="tod" id="tod"></section></div>';
+   + '<div class="hwid"><section class="mkt" id="mkt"></section><section class="tod" id="tod"></section><section class="more2"><div class="lab">More</div><a href="#learn"><span>Topics</span>'+ico('chevron-right',20)+'</a><a href="#tools"><span>Tools</span>'+ico('chevron-right',20)+'</a><a href="#sources"><span>Sources</span>'+ico('chevron-right',20)+'</a></section></div>';
   marketWidget(document.getElementById('mkt')); todWidget(document.getElementById('tod'));
   var track = document.getElementById('htrack'), cur = 0, raf = 0;
   function cards$(){ return Array.prototype.slice.call(track.querySelectorAll('.hcard')); }
@@ -1136,7 +1136,7 @@ function viewSources(){
 /* ---------- motion ---------- */
 var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var typeTimer = null;
-function typeIn(h1){ return; /* typewriter and cursor removed */
+function typeIn(h1){
   if(!h1 || REDUCED) return;
   var chars = [];
   (function walk(n){
@@ -1185,7 +1185,7 @@ function enter(){
 }
 
 /* ---------- shell: sidebar, tabs, floating segment pill ---------- */
-var NAV = [['home','Search','search','#home'],['learn','Topics','book','#learn'],['glossary','Terms','notes','#glossary'],['tools','Tools','chart-bar','#tools']];
+var NAV = [['home','Home','home','#home'],['glossary','Terms','notes','#glossary']];
 state.nav = store.get('nav', false);
 function applyNav(){ document.body.classList.toggle('nav-open', !!state.nav); }
 function buildSide(tab, h){
