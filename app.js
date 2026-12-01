@@ -930,7 +930,7 @@ function loadJSON(url, cb){
   try{ fetch(url + bust).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(cb).catch(function(){ cb(null); }); }catch(e){ cb(null); }
 }
 loadJSON('data/market.json', function(j){ MKT = j; });
-var MKT_MAP = {'deposit facility rate':['dfr','mro'],'policy rate':['dfr','mro'],'ecb':['dfr','mro'],'euribor':['euribor3m'],'inflation':['hicp'],'hicp':['hicp']};
+var MKT_MAP = {'deposit facility rate':['dfr','mro'],'policy rate':['dfr','mro'],'ecb':['dfr','mro'],'euribor':['euribor6m'],'inflation':['hicp'],'hicp':['hicp']};
 var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function asOf(s){ var p = String(s).split('-'); return p.length===3 ? (+p[2])+' '+MON[+p[1]-1]+' '+p[0] : MON[+p[1]-1]+' '+p[0]; }
 function mval(i){ return i.value.toFixed(2)+(i.unit||''); }
@@ -946,9 +946,9 @@ function marketWidget(el){
   loadJSON('data/market.json', function(j){
     if(!j || !j.items){ return; }
     MKT = j;
-    var slugs = {dfr:'deposit-facility-rate', mro:'policy-rate', euribor3m:'euribor', hicp:'hicp'};
+    var slugs = {dfr:'deposit-facility-rate', mro:'policy-rate', euribor6m:'euribor', hicp:'hicp'};
     el.innerHTML = '<div class="mh"><span class="lab">Market snapshot</span><span class="mup">Updated '+esc(asOf(j.updated))+'</span></div><div class="mgrid">'
-      + ['dfr','euribor3m','hicp','mro'].filter(function(k){ return j.items[k]; }).map(function(k){ var i = j.items[k];
+      + ['dfr','euribor6m','hicp','mro'].filter(function(k){ return j.items[k]; }).map(function(k){ var i = j.items[k];
           return '<a class="mt" href="#glossary/'+slugs[k]+'"><span class="mtl">'+esc(i.label)+'</span><b class="mtv">'+mval(i)+'</b><span class="mtd">'+esc(asOf(i.asOf))+'</span></a>'; }).join('')
       + '</div>';
   });
@@ -958,7 +958,7 @@ function todWidget(el){
   var feed = location.host ? 'webcal://'+location.host+location.pathname.replace(/[^\/]*$/, '')+'data/term-of-the-day.ics' : '';
   el.innerHTML = '<div class="lab">Term of the day</div><p class="todp">A new term every morning on your phone.</p><div class="todt" id="todt"></div>'
     + (feed ? '<a class="btn tbtn" href="'+feed+'">Add to Calendar'+ico('arrow-right',22)+'</a>' : '')
-    + '<div class="arow todd"><button class="ah" aria-expanded="false"><span>Or use a Shortcut</span>'+ico('chevron-down',22)+'</button><div class="abd"><div><ol><li>Open Shortcuts, then Automation, then New Automation, Time of Day.</li><li>Add <b>Get contents of URL</b> with this address: <code>'+esc(location.origin+location.pathname.replace(/[^\/]*$/, ''))+'data/daily.json</code></li><li>Add <b>Get dictionary value</b> for <b>term</b>, then <b>Show notification</b>.</li></ol></div></div></div>';
+    + '<div class="arow todd"><button class="ah" aria-expanded="false"><span>Or use a Shortcut</span>'+ico('chevron-down',22)+'</button><div class="abd"><div><ol><li>Open Shortcuts, then Automation, then New Automation, Time of Day.</li><li>Add <b>Get contents of URL</b> with this address: <code>'+esc(location.origin+location.pathname.replace(/[^\\/]*$/, ''))+'data/daily.txt</code></li><li>Add <b>Show notification</b> and choose <b>Contents of URL</b> as the text. That is all.</li></ol><p class="zno">Want the parts separately? Use <b>daily.json</b> instead, add <b>Get dictionary from input</b> after the first step, then <b>Get dictionary value</b>.</p></div></div></div>';
   loadJSON('data/daily.json', function(d){ var t = document.getElementById('todt'); if(!t) return; if(!d){ t.remove(); return; } DAILY = d;
     t.innerHTML = '<a href="#glossary/'+esc(tslug(d.term))+'"><span>Today</span><b>'+esc(d.term)+'</b><i>'+esc(d.plain)+'</i></a>'; });
 }

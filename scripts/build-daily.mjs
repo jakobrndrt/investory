@@ -43,6 +43,9 @@ const entry = (d, t) => {
 const today = new Date();
 await writeFile(new URL('data/daily.json', ROOT), JSON.stringify(entry(today, pick(today)), null, 2) + '\n');
 
+const te = entry(today, pick(today));
+await writeFile(new URL('data/daily.txt', ROOT), te.term + ': ' + te.plain + '\n');
+
 const esc = s => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
 const stamp = '20260101T000000Z';

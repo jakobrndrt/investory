@@ -19,23 +19,23 @@
       "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
       "note": "Main refinancing operations rate"
     },
-    "euribor3m": {
-      "label": "3-month Euribor",
-      "value": 2.811,
+    "hicp": {
+      "label": "Euro-area inflation",
+      "value": 4.0,
+      "unit": "%",
+      "asOf": "2026-10",
+      "src": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators",
+      "note": "HICP annual rate, October 2026 (flash estimate)"
+    },
+    "euribor6m": {
+      "label": "6-month Euribor",
+      "value": 3.074,
       "unit": "%",
       "asOf": "2026-11-26",
       "src": "Bank of Finland",
       "url": "https://www.suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/euribor-rates/",
       "note": "Daily value, published with a one-day delay"
-    },
-    "hicp": {
-      "label": "Euro-area inflation",
-      "value": 3.7,
-      "unit": "%",
-      "asOf": "2026-11",
-      "src": "ECB / Eurostat",
-      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators",
-      "note": "HICP annual rate"
     }
   }
 }

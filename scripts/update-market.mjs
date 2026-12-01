@@ -10,7 +10,7 @@ const SERIES = {
   mro: { path: 'FM/B.U2.EUR.4F.KR.MRR_FR.LEV', src: 'ECB' },
   // The old ICP dataset was discontinued on 4 Feb 2026; the ECB replaced it with the HICP dataset.
   hicp: { path: 'HICP/M.U2.N.000000.4D0.ANR', src: 'ECB / Eurostat' },
-  euribor3m: { path: 'FM/M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA', src: 'ECB (monthly average)' },
+  euribor6m: { path: 'FM/M.U2.EUR.RT.MM.EURIBOR6MD_.HSTA', src: 'ECB (monthly average)' },
 };
 
 function last(csv) {
@@ -38,7 +38,7 @@ for (const [k, s] of Object.entries(SERIES)) {
     const cur = data.items[k];
     if (cur && o.asOf < cur.asOf) { console.log(k, 'skipped: older than stored', o.asOf, '<', cur.asOf); continue; }
     if (!cur || cur.value !== o.value || cur.asOf !== o.asOf) {
-      data.items[k] = { ...cur, value: o.value, asOf: o.asOf, src: o.src || s.src, ...(k === 'hicp' ? { note: 'HICP annual rate' } : k === 'euribor3m' ? { note: 'Monthly average (ECB)' } : {}) };
+      data.items[k] = { ...cur, value: o.value, asOf: o.asOf, src: o.src || s.src, ...(k === 'hicp' ? { note: 'HICP annual rate' } : k === 'euribor6m' ? { note: 'Monthly average (ECB)' } : {}) };
       changed = true;
       console.log(k, 'updated', o);
     }
