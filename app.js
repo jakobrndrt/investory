@@ -1261,6 +1261,7 @@ function openSearch(){
   if(vv){ vv.addEventListener('resize', place); vv.addEventListener('scroll', place); }
   function close(){ window.removeEventListener('resize', place); if(vv){ vv.removeEventListener('resize', place); vv.removeEventListener('scroll', place); } el.remove(); document.body.classList.remove('searching'); }
   inp.addEventListener('input', show);
+  inp.addEventListener('blur', function(){ setTimeout(function(){ if(document.getElementById('gs2') && !inp.value.trim() && document.activeElement!==inp) close(); }, 180); });
   inp.addEventListener('keydown', function(e){
     if(e.key==='Enter'){ var a = bd.querySelector('a.gr'); if(a) a.click(); }
   });

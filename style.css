@@ -887,3 +887,13 @@ body[data-lens=pitfalls]{--wash:#2B1D17}body[data-lens=sources]{--wash:#242116}b
 #tabs .seg2 a.on{box-shadow:0 1px 3px rgba(0,0,0,.4)}
 }
 .mch .ct.b{paint-order:stroke;stroke:var(--card);stroke-width:3px}
+
+/* v28 two separate nav elements */
+#tabs{background:none!important;box-shadow:none!important;padding:0;justify-content:space-between;gap:12px;left:16px;right:16px}
+#tabs .seg2,#tabs .ns{background:var(--card);box-shadow:0 0 0 1px rgba(18,38,42,.05),0 6px 18px rgba(18,38,42,.08);border-radius:26px}
+#tabs .seg2{padding:8px;gap:4px}
+#tabs .seg2 a{width:60px;height:48px;padding:0;border-radius:19px;color:var(--muted)}
+#tabs .seg2 a.on{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+#tabs .ns{height:64px;border-radius:26px;padding:0 20px;color:var(--muted)}
+@media(prefers-color-scheme:dark){#tabs .seg2,#tabs .ns{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.4)}}
+@media(min-width:900px){#tabs{width:560px!important}}
