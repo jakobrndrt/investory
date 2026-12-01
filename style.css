@@ -728,3 +728,6 @@ body.searching{overflow:hidden;overscroll-behavior:none}
 .tfb.pri{background:var(--accent);color:#fff}
 #tabs{box-shadow:0 0 0 1px rgba(18,38,42,.05),0 6px 18px rgba(18,38,42,.08)}
 .tdesc{margin:0 0 4px;padding-bottom:12px}
+
+.ddw{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.ddw .dd.good{background:var(--card)}

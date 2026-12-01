@@ -913,13 +913,7 @@ function termBody(g){
       + '<p class="zno">Illustrative numbers.</p></div>';
   }
   var rows = '';
-  if(dep) rows += arow('The decision', '<p>'+esc(dep.d)+'</p>', false);
-  if(dep) rows += arow('In an app', '<p>'+esc(dep.a)+'</p>', false);
-  if(dep){
-    var sb = '<p>'+esc(dep.s)+'</p>';
-    if(v.dont && v.do) sb += '<div class="dd bad"><b class="dm">'+ico('close',14)+'</b><div><div class="lab">Don’t</div><p>'+esc(v.dont)+'</p></div></div><div class="dd good"><b class="dm">'+ico('check',14)+'</b><div><div class="lab">Do</div><p>'+esc(v.do)+'</p></div></div>';
-    rows += arow('Show it well', sb, false);
-  }
+  if(v.dont && v.do) h += '<div class="ddw"><div class="dd bad"><b class="dm">'+ico('close',14)+'</b><div><div class="lab">Don’t</div><p>'+esc(v.dont)+'</p></div></div><div class="dd good"><b class="dm">'+ico('check',14)+'</b><div><div class="lab">Do</div><p>'+esc(v.do)+'</p></div></div></div>';
   if(j){
     var cur = state.seg.exp, L = [['never','Never invested',2],['beginner','Beginner',3],['intermediate','Intermediate',4],['advanced','Advanced',5]];
     rows += arow('Say it to the person', L.map(function(l){ return '<div class="lv'+(cur===l[0]?' me':'')+'"><div class="sg-h">'+l[1]+(cur===l[0]?' · your segment':'')+'</div><p>'+esc(j[l[2]])+'</p></div>'; }).join(''), false);
