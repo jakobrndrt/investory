@@ -1321,7 +1321,6 @@ function render(keep){
   else if(h==='sources'){ viewSources(); }
   else viewHome();
   document.body.classList.toggle('is-home', !!document.getElementById('today'));
-  (function(){ var r = !!document.getElementById('today') ? 'home' : (document.getElementById('gl') ? 'glossary' : ''); if(r){ setTimeout(function(){ var a = document.getElementById('app'); if(a && ((r==='home') === !!document.getElementById('today'))) window.__snap = window.__snap||{}, window.__snap[r] = a.innerHTML.replace(/ id="today"/,' data-g="today"').replace(/ id="[^"]*"/g,''); }, r==='home' ? 700 : 1600); } })();
   $$('#tabs a').forEach(function(a){ a.classList.toggle('on', a.dataset.tab===tab); });
   var nbk = $('#navback'), bk = '';
   if(!$('.reader')){
@@ -1345,7 +1344,7 @@ function render(keep){
   } else {
     window.scrollTo(0, keep===true ? y : 0);
     if(keep!==true){
-      enter(); typeIn($('#app h1'));
+      enter(); if(!window.__swiped) typeIn($('#app h1'));
       if(tab!==window.__tab) popIcons();
       var lb = $('.lens-body'); if(lb) dissolve(lb);
     }
@@ -1370,7 +1369,6 @@ render();
   function route(){ var h = (location.hash||'#home').slice(1); return (h===''||h==='home') ? 'home' : (h==='glossary' ? 'glossary' : ''); }
   function W(){ return window.innerWidth; }
   function ghostHtml(to){
-    var sn = (window.__snap||{})[to]; if(sn) return sn;
     if(to==='home') return '<div class="tick"></div><div data-g="today">'+(window.__todayHtml ? window.__todayHtml() : '')+'</div>';
     var tp = (window.TERMTOPICS||[])[0], g = tp ? tp.t.slice(0,6).map(function(n){ var t = allTerms().filter(function(x){ return x[0].toLowerCase()===n.toLowerCase(); })[0]; return t ? '<div class="tacc"><div class="thead"><span class="tx"><span class="tt">'+esc(t[0])+'</span><span class="tp">'+esc(t[1])+'</span></span></div></div>' : ''; }).join('') : '';
     return '<div class="eyebrow">Reference</div><h1>Terms</h1><div class="tbar"><div class="fcount">'+allTerms().length+' terms</div></div><div class="tlist"><div class="card list"><div class="letter tpc">'+esc(tp?tp.l:'')+'</div>'+(tp?'<p class="tdesc">'+esc(tp.d)+'</p>':'')+g+'</div></div>';
@@ -1381,11 +1379,12 @@ render();
     gin = document.createElement('div'); gin.className = 'gin '+(to==='home' ? 'gh-home' : 'gh-terms'); gin.innerHTML = ghostHtml(to);
     gh.appendChild(gin); document.body.appendChild(gh); gdir = dir;
   }
-  function kill(){ if(gh){ gh.remove(); gh = null; gin = null; } }
+  function kill(){ if(gh){ gh.remove(); gh = null; gin = null; } if(el){ el.style.filter = ''; el.style.opacity = ''; } }
   function pos(dx, anim){
-    var tr = anim ? 'transform '+anim : 'none';
+    var p = Math.min(1, Math.abs(dx)/W()), tr = anim ? 'transform '+anim+', filter '+anim+', opacity '+anim : 'none';
     el.style.transition = tr; el.style.transform = dx ? 'translate3d('+dx+'px,0,0)' : '';
-    if(gh){ gh.style.transition = tr; gh.style.transform = 'translate3d('+(dx + gdir*W())+'px,0,0)'; }
+    el.style.filter = p>0.01 ? 'blur('+(p*7).toFixed(1)+'px)' : ''; el.style.opacity = p>0.01 ? String(1-p*.45) : '';
+    if(gh){ gh.style.transition = tr; gh.style.transform = 'translate3d('+(dx + gdir*W())+'px,0,0)'; gin.style.transition = tr; gin.style.filter = 'blur('+((1-p)*12).toFixed(1)+'px)'; gin.style.opacity = String(.35+.65*p); }
   }
   document.addEventListener('touchstart', function(e){
     st = 0; el = document.getElementById('app');
@@ -1413,13 +1412,15 @@ render();
     var commit = ok && gh && (Math.abs(dx) > W()*.33 || (Math.abs(vel) > .5 && Math.abs(dx) > 40 && (vel<0) === (dx<0)));
     if(!commit){ pos(0, '.4s cubic-bezier(.2,1.25,.4,1)'); setTimeout(kill, 420); return; }
     var dir = dx<0 ? -1 : 1;
-    pos(dir*W(), '.26s cubic-bezier(.25,.9,.35,1)');
+    pos(dir*W(), '.28s cubic-bezier(.25,.9,.35,1)');
     setTimeout(function(){
+      window.__swiped = 1; var g0 = gh; gh = null;
       location.hash = dir<0 ? '#glossary' : '#home';
-      var e2 = document.getElementById('app') || el; e2.style.transition = 'none'; e2.style.transform = '';
-      kill(); window.scrollTo(0,0);
+      var e2 = document.getElementById('app') || el; e2.style.transition = 'none'; e2.style.transform = ''; e2.style.filter = ''; e2.style.opacity = '';
+      window.scrollTo(0,0);
+      if(g0){ g0.style.transition = 'opacity .22s ease'; requestAnimationFrame(function(){ g0.style.opacity = '0'; }); setTimeout(function(){ g0.remove(); window.__swiped = 0; }, 260); }
       setTimeout(function(){ e2.style.transition = ''; }, 30);
-    }, 265);
+    }, 285);
   }
   document.addEventListener('touchend', end, {passive:true});
   document.addEventListener('touchcancel', function(){ if(st===2){ st = 0; pos(0, '.3s ease'); setTimeout(kill, 320); } st = 0; }, {passive:true});

@@ -940,3 +940,6 @@ body.sl-r #app{animation:slR .28s ease-out}
 #ghost.gr::before{left:0;background:linear-gradient(90deg,rgba(18,38,42,.14),transparent)}
 #ghost.gl::before{right:0;background:linear-gradient(270deg,rgba(18,38,42,.14),transparent)}
 #swhint{display:none!important}
+
+#ghost,#ghost .gin{will-change:transform,filter,opacity}
+#app{transform-origin:50% 40%}
