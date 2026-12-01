@@ -679,3 +679,15 @@ body.searching #tabs,body.searching #navback,body.searching #segfloat{display:no
 .gsrch{--bb:calc(16px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.gsrch{--bb:32px}}
 body.searching{overflow:hidden;overscroll-behavior:none}
+
+/* v13 home: bigger cards, no controls */
+.htrack{--cw:min(80vw,440px);align-items:stretch}
+.htrack .hcard{display:flex;flex-direction:column;min-height:calc(100svh - 350px);padding:30px 24px 24px 26px}
+.htrack .hcard .ht{font-size:2rem;margin:12px 0 14px}
+.htrack .hcard .hdef{font-size:1.18rem;line-height:1.55}
+.htrack .hcard .deeper{margin-top:auto}
+.htrack .hcard .hdef{margin-bottom:24px}
+.htrack .hcard.open{align-self:flex-start}
+.htrack .hcard .tbody{flex:none}
+.hmore .shufb{background:var(--accent);color:#fff}
+@media(min-width:900px){.htrack{--cw:440px}.htrack .hcard{min-height:420px}}
