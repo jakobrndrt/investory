@@ -1319,6 +1319,7 @@ function render(keep){
   else if(h.indexOf('term-')===0){ tab='glossary'; viewTerm(h.slice(5)); }
   else if(h==='sources'){ viewSources(); }
   else viewHome();
+  document.body.classList.toggle('is-home', !!document.getElementById('today'));
   $$('#tabs a').forEach(function(a){ a.classList.toggle('on', a.dataset.tab===tab); });
   var nbk = $('#navback'), bk = '';
   if(!$('.reader')){

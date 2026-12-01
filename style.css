@@ -897,3 +897,11 @@ body[data-lens=pitfalls]{--wash:#2B1D17}body[data-lens=sources]{--wash:#242116}b
 #tabs .ns{height:64px;border-radius:26px;padding:0 20px;color:var(--muted)}
 @media(prefers-color-scheme:dark){#tabs .seg2,#tabs .ns{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.4)}}
 @media(min-width:900px){#tabs{width:560px!important}}
+
+/* v29 fixed home */
+html:has(body.is-home),body.is-home{height:100svh;overflow:hidden;overscroll-behavior:none}
+body.is-home #app{height:100svh;box-sizing:border-box;display:flex;flex-direction:column;padding-top:0;padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow:hidden}
+body.is-home #today{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;scrollbar-width:none}
+body.is-home #today::-webkit-scrollbar{display:none}
+body.is-home .today{margin:auto 0}
+@media(max-height:700px){body.is-home .today{padding:18px 18px 14px}body.is-home .today h1.tti{font-size:1.8rem;margin:8px 0}body.is-home .tone{margin-bottom:12px}body.is-home .tsay{margin-bottom:14px;padding-top:10px}}
