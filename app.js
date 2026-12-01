@@ -917,7 +917,7 @@ function termBody(g){
       + '</div></div><p class="zno">'+esc(z.note)+'</p></div>';
   }
   if(v.eq){
-    h += '<div class="exbox"><div class="lab">Worked example</div><div class="exeq">'+hlz(v.eq)+'</div>'
+    h += '<div class="exbox"><div class="lab">'+(v.exl||'Worked example')+'</div><div class="exeq">'+hlz(v.eq)+'</div>'
       + '<div class="extab">'+v.rows.map(function(r,i){ return '<div class="exr'+(i===v.rows.length-1?' tot':'')+'"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'; }).join('')+'</div>'
       + '<p class="zno">Illustrative numbers.</p></div>';
   }
