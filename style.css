@@ -538,3 +538,21 @@ body.reading #navback{display:none!important}
   #navback{left:calc(50% - 260px - 76px);bottom:24px}
   body.has-back #tabs{left:50%}
 }
+
+/* v7: home = three rotating terms */
+.hero p{margin:8px 0 0}
+.hlist{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.hcard{padding:26px 22px 22px 24px}
+.hk{font:400 .72rem var(--px);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);-webkit-text-stroke:.3px currentColor}
+.ht{font:400 1.6rem/1.15 var(--px);-webkit-text-stroke:.35px currentColor;margin:8px 0 10px}
+.hdef{margin:0;font-size:1.05rem;line-height:1.6}
+.deeper{appearance:none;border:0;cursor:pointer;width:100%;height:48px;margin-top:18px;padding:0 18px;border-radius:18px;background:var(--accent-soft);color:var(--accent);font:600 .98rem var(--sans);display:flex;align-items:center;justify-content:space-between}
+.deeper .ico{transition:transform .22s ease}
+.hcard.open .deeper .ico{transform:rotate(180deg)}
+.hcard .tbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s ease}
+.hcard.open .tbody{grid-template-rows:1fr}
+.hcard .tin{padding:20px 0 4px}
+.hcard .more{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:600;text-decoration:none;margin-top:4px}
+.shuf{margin:20px 0 6px}
+.hprog{text-align:center;color:var(--muted);font-size:.85rem;margin:6px 0 0}
+@media(min-width:900px){.hlist{max-width:720px}.shuf{max-width:720px}.hprog{max-width:720px}}

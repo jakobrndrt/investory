@@ -351,19 +351,56 @@ function bindSearch(){
   box.addEventListener('click', function(e){ var a = e.target.closest('a[data-q]'); if(a) window.__open = a.dataset.q; });
   if(window.__focusSearch){ window.__focusSearch = false; inp.focus(); }
 }
+function pick3(){
+  var T = allTerms(), DEP = window.TERMDEPTH || {};
+  var pool = T.filter(function(g){ return DEP[g[0].toLowerCase()]; });
+  var seen = store.get('seen', []);
+  var fresh = pool.filter(function(g){ return seen.indexOf(tslug(g[0]))<0; });
+  if(fresh.length<3){ seen = []; fresh = pool.slice(); }
+  for(var k=fresh.length-1;k>0;k--){ var r = Math.floor(Math.random()*(k+1)), t = fresh[k]; fresh[k] = fresh[r]; fresh[r] = t; }
+  var pick = fresh.slice(0,3).map(function(g){ return tslug(g[0]); });
+  store.set('seen', seen.concat(pick)); window.__hset = pick;
+  return pick;
+}
 function viewHome(){
-  var n2 = function(i){ return ('0'+(i+1)).slice(-2); };
-  app.innerHTML =
-   '<div class="hero"><div class="eyebrow">Investory</div><h1>Start <mark>designing</mark> with the facts.</h1></div>'
-   + '<button class="sbox sfake" data-act="gsearch">'+ico('search',24)+'<span>Search topics, terms, tools</span><kbd>/</kbd></button>'
-   + segBar()
-   + '<div class="sech"><h2>Topics</h2><a href="#learn">All '+ico('chevron-right',18)+'</a></div>'
-   + '<div class="cards">'+TOPICS.map(function(t,i){ return row('#tp-'+t.id, n2(i), t.title, '', ''); }).join('')+'</div>'
-   + '<div class="sech"><h2>Tools</h2><a href="#tools">All '+ico('chevron-right',18)+'</a></div>'
-   + '<div class="cards">'+row('#t-review','', 'Design review checklist', 'Rules, protections and open choices for a feature.')
-   + row('#t-jargon','', 'Jargon translator', 'Any term in plain words.')+'</div>'
-   + '<div class="sech"><h2>Terms</h2><a href="#glossary">All '+ico('chevron-right',18)+'</a></div>'
-   + row('#glossary','', allTerms().length+' terms', 'Plain definitions, filtered by asset type.');
+  var AT = window.ASSET_TYPES || [], DEP = window.TERMDEPTH || {};
+  var set = window.__hset || pick3();
+  var total = allTerms().filter(function(g){ return DEP[g[0].toLowerCase()]; }).length;
+  var seenN = Math.min(store.get('seen', []).length, total);
+  function tagTxt(g){
+    var x = g[3].filter(function(t){ return t!=='g'; }).map(function(t){ var a = AT.filter(function(y){ return y.k===t; })[0]; return a?a.l:''; }).filter(Boolean).slice(0,2).join(' · ');
+    return x || 'Core idea';
+  }
+  var cards = set.map(function(sl){
+    var g = findTerm(sl); if(!g) return '';
+    return '<article class="card hcard" data-s="'+sl+'"><div class="hk">'+esc(tagTxt(g))+'</div><h2 class="ht">'+esc(g[0])+'</h2><p class="hdef">'+esc(g[1])+'</p>'
+      + '<button class="deeper" aria-expanded="false"><span>Go deeper</span>'+ico('chevron-down',22)+'</button>'
+      + '<div class="tbody"><div><div class="tin"></div></div></div></article>';
+  }).join('');
+  app.innerHTML = '<div class="hero"><div class="eyebrow">Investory</div><h1>One term at a <mark>time</mark>.</h1><p>Read the short version, or go deeper.</p></div>'
+   + '<div class="hlist">'+cards+'</div>'
+   + '<button class="btn shuf" data-act="shuf">Show 3 new terms '+ico('arrow-right',22)+'</button>'
+   + '<p class="hprog">'+seenN+' of '+total+' terms seen</p>';
+  app.onclick = function(e){
+    if(e.target.closest('[data-act="shuf"]')){ pick3(); viewHome(); window.scrollTo(0,0); return; }
+    var d = e.target.closest('.deeper');
+    if(d){
+      var el = d.parentNode, open = el.classList.contains('open');
+      $$('.hcard.open').forEach(function(o){ o.classList.remove('open'); o.querySelector('.deeper').setAttribute('aria-expanded','false'); o.querySelector('.deeper span').textContent = 'Go deeper'; });
+      if(!open){
+        if(el.getAttribute('data-ready')!=='1'){
+          var g = findTerm(el.getAttribute('data-s'));
+          el.querySelector('.tin').innerHTML = termBody(g)+'<a class="more" href="#glossary" data-t="'+el.getAttribute('data-s')+'">See it in Terms '+ico('chevron-right',16)+'</a>';
+          el.setAttribute('data-ready','1');
+        }
+        el.classList.add('open'); d.setAttribute('aria-expanded','true'); d.querySelector('span').textContent = 'Show less';
+      }
+      return;
+    }
+    var o = e.target.closest('[data-open]');
+    if(o){ window.__open = o.getAttribute('data-open'); location.hash = '#glossary'; return; }
+    var m = e.target.closest('a[data-t]'); if(m) window.__open = m.getAttribute('data-t');
+  };
 }
 
 function viewLearn(){
