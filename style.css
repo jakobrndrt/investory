@@ -691,3 +691,12 @@ body.searching{overflow:hidden;overscroll-behavior:none}
 .htrack .hcard .tbody{flex:none}
 .hmore .shufb{background:var(--accent);color:#fff}
 @media(min-width:900px){.htrack{--cw:440px}.htrack .hcard{min-height:420px}}
+
+/* v14 quiet accordion list: no blue block */
+.grp{background:transparent;border-radius:0;padding:0;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);margin-top:22px}
+.grp .arow{border-top:1px solid var(--sand)}
+.grp .arow:first-child{border-top:0}
+.grp .ah{min-height:56px;font:500 1.02rem var(--sans);gap:12px}
+.grp .ah .ico{width:20px;height:20px;flex:none;opacity:.8}
+.grp .arow.open .ah{color:var(--accent);font-weight:600}
+.grp .abd>div{padding-bottom:2px}

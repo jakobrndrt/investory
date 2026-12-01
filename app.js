@@ -925,8 +925,6 @@ function termBody(g){
     rows += arow('Say it to the person', L.map(function(l){ return '<div class="lv'+(cur===l[0]?' me':'')+'"><div class="sg-h">'+l[1]+(cur===l[0]?' · your segment':'')+'</div><p>'+esc(j[l[2]])+'</p></div>'; }).join(''), false);
   }
   if(rows) h += '<div class="arows grp">'+rows+'</div>';
-  var men = termMentions(name);
-  if(men.length) h += '<div><div class="lab">Where it appears</div><div class="links">'+men.map(function(m){ return '<a class="lk" href="#tp-'+m.t.id+'.'+m.l[0]+'.1"><b>'+esc(m.t.title)+'</b><span>'+m.l[1]+'</span></a>'; }).join('')+'</div></div>';
   return h;
 }
 document.addEventListener('keydown', function(e){ /* hkeys */
