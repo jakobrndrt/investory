@@ -1362,4 +1362,22 @@ document.addEventListener('click', function(e){
 }, true);
 window.addEventListener('hashchange', function(){ render(); });
 render();
+/* swipe between Home and Terms */
+(function(){
+  var x0 = 0, y0 = 0, t0 = 0, ok = false;
+  function route(){ var h = (location.hash||'#home').slice(1); return (h===''||h==='home') ? 'home' : (h==='glossary' ? 'glossary' : ''); }
+  document.addEventListener('touchstart', function(e){
+    var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
+    ok = e.touches.length===1 && route() && !document.getElementById('gs2') && !document.getElementById('msheet') && !(e.target.closest && e.target.closest('.tk, .mtabs, input, textarea, #tabs, .tbar'));
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(!ok) return; ok = false;
+    var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if(Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy)*1.6 || Date.now()-t0 > 700) return;
+    var r = route();
+    if(r==='home' && dx < 0){ document.body.classList.add('sl-l'); location.hash = '#glossary'; }
+    else if(r==='glossary' && dx > 0){ document.body.classList.add('sl-r'); location.hash = '#home'; }
+    setTimeout(function(){ document.body.classList.remove('sl-l','sl-r'); }, 400);
+  }, {passive:true});
+})();
 })();
