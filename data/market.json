@@ -36,6 +36,18 @@
       "src": "Bank of Finland",
       "url": "https://www.suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/euribor-rates/",
       "note": "Daily value, published with a one-day delay"
+    },
+    "spx": {
+      "label": "S&P 500",
+      "value": 7323.63,
+      "unit": "",
+      "ytd": 7.0,
+      "fromHigh": null,
+      "asOf": "2026-11-18",
+      "src": "AP",
+      "url": "https://apnews.com/hub/stock-markets",
+      "note": "Large US companies, price index (dividends not included)"
     }
-  }
+  },
+  "series": {}
 }
