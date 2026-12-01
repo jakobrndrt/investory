@@ -1,0 +1,9 @@
+{
+  "updated": "2026-12-01",
+  "items": {
+    "dfr": {"label": "ECB deposit rate", "value": 2.50, "unit": "%", "asOf": "2026-09-16", "src": "ECB", "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html", "note": "Deposit facility rate, in force since 16 Sep 2026"},
+    "mro": {"label": "ECB main rate", "value": 2.65, "unit": "%", "asOf": "2026-09-16", "src": "ECB", "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html", "note": "Main refinancing operations rate"},
+    "euribor3m": {"label": "3-month Euribor", "value": 2.811, "unit": "%", "asOf": "2026-11-26", "src": "Bank of Finland", "url": "https://www.suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/euribor-rates/", "note": "Daily value, published with a one-day delay"},
+    "hicp": {"label": "Euro-area inflation", "value": 4.0, "unit": "%", "asOf": "2026-10", "src": "Eurostat", "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators", "note": "HICP annual rate, October 2026 (flash estimate)"}
+  }
+}

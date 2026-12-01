@@ -748,3 +748,42 @@ body.searching{overflow:hidden;overscroll-behavior:none}
 mark,.hl{background:none;padding:0}
 .cur:not(.rseg){display:none!important}
 .ch{opacity:1!important}
+
+/* v21 mascot, market snapshot, term of the day */
+.mas{display:block;image-rendering:pixelated}
+.hero{position:relative}
+.heromas{position:absolute;right:0;top:14px}
+.hmas{margin-bottom:6px}
+.nomatch,.gs-none{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0}
+.care{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0 0 12px;border-radius:16px;background:#F5E4DB;color:var(--ink);font-size:.92rem}
+.care .mas{flex:none}
+.hwid{display:flex;flex-direction:column;gap:14px;margin:18px 0 8px}
+.mkt,.tod{background:var(--card);border-radius:22px;padding:18px}
+.mkt:empty{display:none}
+.lab{font:400 .72rem var(--px);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);-webkit-text-stroke:.3px currentColor}
+.mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.mup{font-size:.78rem;color:var(--muted)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:16px;background:var(--bg);text-decoration:none;color:var(--ink)}
+.mtl{font-size:.8rem;color:var(--muted)}
+.mtv{font:400 1.5rem/1.1 var(--px);-webkit-text-stroke:.35px currentColor;color:var(--accent)}
+.mtd{font-size:.74rem;color:var(--muted)}
+.live{border:1px solid var(--sand);border-radius:18px;padding:14px 16px;margin:12px 0;background:var(--card)}
+.liver{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid var(--sand)}
+.live .lab+.liver{border-top:0}
+.liver b{font:400 1.2rem var(--px);-webkit-text-stroke:.3px currentColor;color:var(--accent)}
+.todp{margin:6px 0 12px;color:var(--muted)}
+.todt a{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:16px;background:var(--bg);text-decoration:none;color:var(--ink);margin-bottom:12px}
+.todt a span{font:400 .66rem var(--px);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.todt a b{font-weight:600}
+.todt a i{font-style:normal;font-size:.9rem;color:var(--muted)}
+.tbtn{text-decoration:none;justify-content:space-between}
+.todd{margin-top:8px}
+.todd ol{padding-left:20px;color:var(--ink);font-size:.92rem;line-height:1.5}
+.todd code{font-size:.78rem;word-break:break-all;background:var(--bg);padding:1px 4px;border-radius:6px}
+@media(min-width:900px){.hwid{width:800px}}
+
+.heromas{top:-8px}
+.heromas .mas{width:40px;height:auto}
+.todd{border-top:1px solid var(--sand);margin-top:6px}
+.todd .ah{min-height:48px}

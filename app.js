@@ -377,8 +377,10 @@ function viewHome(){
       + '<button class="deeper" aria-expanded="false"><span>Go deeper</span>'+ico('chevron-down',22)+'</button>'
       + '<div class="tbody"><div><div class="tin"></div></div></div></article>';
   }).join('');
-  app.innerHTML = '<div class="hero"><div class="eyebrow">Investory</div><h1>One term at a <mark>time</mark>.</h1><p>Read the short version, or go deeper.</p></div>'
-   + '<div class="hcar"><div class="htrack" id="htrack">'+cards+'<article class="card hcard hmore"><div class="hk">'+seenN+' of '+total+' terms seen</div><h2 class="ht">Want more?</h2><p class="hdef">Three fresh terms, picked from the ones you have not seen yet.</p><button class="deeper shufb" data-act="shuf"><span>Show 3 new terms</span>'+ico('arrow-right',22)+'</button></article></div></div>';
+  app.innerHTML = '<div class="hero"><div class="heromas">'+mascot('idle',52)+'</div><div class="eyebrow">Investory</div><h1>One term at a <mark>time</mark>.</h1><p>Read the short version, or go deeper.</p></div>'
+   + '<div class="hcar"><div class="htrack" id="htrack">'+cards+'<article class="card hcard hmore"><div class="hk">'+seenN+' of '+total+' terms seen</div><div class="hmas">'+mascot('happy',64)+'</div><h2 class="ht">Want more?</h2><p class="hdef">Three fresh terms, picked from the ones you have not seen yet.</p><button class="deeper shufb" data-act="shuf"><span>Show 3 new terms</span>'+ico('arrow-right',22)+'</button></article></div></div>'
+   + '<div class="hwid"><section class="mkt" id="mkt"></section><section class="tod" id="tod"></section></div>';
+  marketWidget(document.getElementById('mkt')); todWidget(document.getElementById('tod'));
   var track = document.getElementById('htrack'), cur = 0, raf = 0;
   function cards$(){ return Array.prototype.slice.call(track.querySelectorAll('.hcard')); }
   function goTo(i, smooth){
@@ -899,8 +901,77 @@ function hlz(s){ return esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="hlt">$1</s
 function arow(label, body, open){
   return '<div class="arow'+(open?' open':'')+'"><button class="ah" aria-expanded="'+(open?'true':'false')+'"><span>'+esc(label)+'</span>'+ico('chevron-down',22)+'</button><div class="abd"><div><div class="ab">'+body+'</div></div></div></div>';
 }
+
+/* ---------- mascot, market snapshot, term of the day ---------- */
+var MAS_ROWS = ['......lll.....','.....llll.....','.......o......','...oooooooo...','..offffffffo..','.offffffffffo.','.offffffffffo.','.offffffffffo.','.offffffffffo.','.offffffffffo.','..offffffffo..','...oooooooo...'];
+var MAS_MOODS = {
+  idle:[[4,6,'e'],[4,7,'e'],[9,6,'e'],[9,7,'e'],[6,9,'e'],[7,9,'e']],
+  happy:[[3,7,'e'],[4,6,'e'],[5,7,'e'],[8,7,'e'],[9,6,'e'],[10,7,'e'],[5,9,'e'],[8,9,'e'],[6,10,'e'],[7,10,'e'],[2,8,'c'],[11,8,'c']],
+  worried:[[4,6,'e'],[4,7,'e'],[9,6,'e'],[9,7,'e'],[3,5,'e'],[4,4,'e'],[9,4,'e'],[10,5,'e'],[6,9,'e'],[7,9,'e'],[5,10,'e'],[8,10,'e']],
+  curious:[[4,6,'e'],[9,6,'e'],[10,6,'e'],[9,7,'e'],[10,7,'e'],[7,9,'e']]
+};
+function mascot(mood, w){
+  var g = MAS_ROWS.map(function(r){ return r.split(''); });
+  (MAS_MOODS[mood] || MAS_MOODS.idle).forEach(function(p){ g[p[1]][p[0]] = p[2]; });
+  var col = {o:'#12262A', f:'#D3F0E9', l:'#0C6E6A', e:'#12262A', c:'#F2B8A0'}, r = '';
+  g.forEach(function(row, y){
+    var x = 0;
+    while(x < row.length){
+      var ch = row[x]; if(ch === '.'){ x++; continue; }
+      var x2 = x; while(x2 < row.length && row[x2] === ch) x2++;
+      r += '<rect x="'+x+'" y="'+y+'" width="'+(x2-x)+'" height="1" fill="'+col[ch]+'"/>'; x = x2;
+    }
+  });
+  return '<svg class="mas" width="'+w+'" height="'+Math.round(w*12/14)+'" viewBox="0 0 14 12" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>';
+}
+var MKT = null, DAILY = null;
+function loadJSON(url, cb){
+  var bust = '?v=' + Math.floor(Date.now()/3600000);
+  try{ fetch(url + bust).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(cb).catch(function(){ cb(null); }); }catch(e){ cb(null); }
+}
+loadJSON('data/market.json', function(j){ MKT = j; });
+var MKT_MAP = {'deposit facility rate':['dfr','mro'],'policy rate':['dfr','mro'],'ecb':['dfr','mro'],'euribor':['euribor3m'],'inflation':['hicp'],'hicp':['hicp']};
+var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function asOf(s){ var p = String(s).split('-'); return p.length===3 ? (+p[2])+' '+MON[+p[1]-1]+' '+p[0] : MON[+p[1]-1]+' '+p[0]; }
+function mval(i){ return i.value.toFixed(2)+(i.unit||''); }
+function liveBlock(key){
+  var ks = MKT_MAP[key]; if(!ks || !MKT || !MKT.items) return '';
+  var it = ks.map(function(k){ return MKT.items[k]; }).filter(Boolean); if(!it.length) return '';
+  return '<div class="live"><div class="lab">Right now</div>'
+    + it.map(function(i){ return '<div class="liver"><span>'+esc(i.label)+'</span><b>'+mval(i)+'</b></div>'; }).join('')
+    + '<p class="zno">As of '+esc(asOf(it[0].asOf))+'. Source: '+esc(it[0].src)+'. Refreshed daily; check the source before relying on it.</p></div>';
+}
+function marketWidget(el){
+  if(!el) return;
+  loadJSON('data/market.json', function(j){
+    if(!j || !j.items){ return; }
+    MKT = j;
+    var slugs = {dfr:'deposit-facility-rate', mro:'policy-rate', euribor3m:'euribor', hicp:'hicp'};
+    el.innerHTML = '<div class="mh"><span class="lab">Market snapshot</span><span class="mup">Updated '+esc(asOf(j.updated))+'</span></div><div class="mgrid">'
+      + ['dfr','euribor3m','hicp','mro'].filter(function(k){ return j.items[k]; }).map(function(k){ var i = j.items[k];
+          return '<a class="mt" href="#glossary/'+slugs[k]+'"><span class="mtl">'+esc(i.label)+'</span><b class="mtv">'+mval(i)+'</b><span class="mtd">'+esc(asOf(i.asOf))+'</span></a>'; }).join('')
+      + '</div>';
+  });
+}
+function todWidget(el){
+  if(!el) return;
+  var feed = location.host ? 'webcal://'+location.host+location.pathname.replace(/[^\/]*$/, '')+'data/term-of-the-day.ics' : '';
+  el.innerHTML = '<div class="lab">Term of the day</div><p class="todp">A new term every morning on your phone.</p><div class="todt" id="todt"></div>'
+    + (feed ? '<a class="btn tbtn" href="'+feed+'">Add to Calendar'+ico('arrow-right',22)+'</a>' : '')
+    + '<div class="arow todd"><button class="ah" aria-expanded="false"><span>Or use a Shortcut</span>'+ico('chevron-down',22)+'</button><div class="abd"><div><ol><li>Open Shortcuts, then Automation, then New Automation, Time of Day.</li><li>Add <b>Get contents of URL</b> with this address: <code>'+esc(location.origin+location.pathname.replace(/[^\/]*$/, ''))+'data/daily.json</code></li><li>Add <b>Get dictionary value</b> for <b>term</b>, then <b>Show notification</b>.</li></ol></div></div></div>';
+  loadJSON('data/daily.json', function(d){ var t = document.getElementById('todt'); if(!t) return; if(!d){ t.remove(); return; } DAILY = d;
+    t.innerHTML = '<a href="#glossary/'+esc(tslug(d.term))+'"><span>Today</span><b>'+esc(d.term)+'</b><i>'+esc(d.plain)+'</i></a>'; });
+}
+var RISKY = ['pump and dump','short selling','short squeeze','penny stock (microcap)','leverage','margin call','cfd','finfluencer','fomo (fear of missing out)'];
+function careBlock(g){
+  var t = g[3] || [], k = g[0].toLowerCase();
+  if(t.indexOf('d')<0 && t.indexOf('x')<0 && RISKY.indexOf(k)<0) return '';
+  return '<div class="care">'+mascot('worried', 40)+'<span>Higher-risk area. Losses can be large or fast.</span></div>';
+}
+
 function termBody(g){
   var name = g[0], key = name.toLowerCase(), dep = (window.TERMDEPTH||{})[key], v = (window.TERMVIS||{})[key] || {}, j = termJargon(name), h = '';
+  h += careBlock(g);
   if(v.one) h += '<p class="one">'+esc(v.one)+'</p>';
   if(v.zone){
     var z = v.zone;
@@ -914,6 +985,7 @@ function termBody(g){
       + '<p class="zno">Illustrative numbers.</p></div>';
   }
   var rows = '';
+  h += liveBlock(key);
   if(v.dont && v.do) h += '<div class="ddw"><div class="dd bad"><b class="dm">'+ico('close',14)+'</b><div><div class="lab">Don’t</div><p>'+esc(v.dont)+'</p></div></div><div class="dd good"><b class="dm">'+ico('check',14)+'</b><div><div class="lab">Do</div><p>'+esc(v.do)+'</p></div></div></div>';
   var sy = (window.TERMSAY||{})[key];
   if(sy){
@@ -977,7 +1049,7 @@ function viewGlossary(){
       return '<div class="card list"><div class="letter'+(gr.topic?' tpc':'')+'">'+esc(gr.L)+(gr.topic?'<span class="tcnt">'+gr.a.length+'</span>':'')+'</div>'+(gr.topic&&gr.d?'<p class="tdesc">'+esc(gr.d)+'</p>':'')+gr.a.map(function(g){
         return '<div class="tacc" id="t-'+tslug(g[0])+'" data-s="'+tslug(g[0])+'"><button class="thead" aria-expanded="false"><span class="tx"><span class="tt">'+esc(g[0])+'</span><span class="tp">'+esc(g[1])+'</span></span>'+ico('chevron-down',22)+'</button><div class="tbody"><div><div class="tin"></div></div></div></div>';
       }).join('')+'</div>';
-    }).join('') : '<p class="muted" style="margin-top:14px">No match.</p>';
+    }).join('') : '<div class="nomatch">'+mascot('curious',56)+'<p class="muted">No match.</p></div>';
   }
   function openTerm(slug, scroll){
     var el = document.getElementById('t-'+slug); if(!el) return;
@@ -1159,7 +1231,7 @@ function openSearch(){
         var d = x.s || x.d;
         return '<a class="gr" href="'+x.h+'"'+(x.q?' data-t="'+esc(x.q)+'"':'')+'><span class="grow"><b>'+esc(x.t)+'</b><small>'+esc(d.length>110?d.slice(0,108)+'…':d)+'</small></span>'+ico('chevron-right',20)+'</a>';
       }).join('')+'</div>';
-    }).join('') : '<div class="card list gs-none"><p class="muted">No match for “'+esc(inp.value.trim())+'”.</p></div>';
+    }).join('') : '<div class="card list gs-none">'+mascot('curious',48)+'<p class="muted">No match for “'+esc(inp.value.trim())+'”.</p></div>';
     el.classList.add('has');
   }
   var tabsEl = document.getElementById('tabs'), vv = window.visualViewport;
@@ -1227,7 +1299,7 @@ function render(keep){
   else if(h.indexOf('m-')===0){ tab='learn'; viewModule(h.slice(2)); }
   else if(h==='tools'){ tab='tools'; viewTools(); }
   else if(h.indexOf('t-')===0){ tab='tools'; viewTool(h.slice(2)); }
-  else if(h==='glossary'){ tab='glossary'; viewGlossary(); }
+  else if(h==='glossary' || h.indexOf('glossary/')===0){ tab='glossary'; if(h.indexOf('/')>0) window.__open = h.split('/')[1]; viewGlossary(); }
   else if(h.indexOf('term-')===0){ tab='glossary'; viewTerm(h.slice(5)); }
   else if(h==='sources'){ viewSources(); }
   else viewHome();
