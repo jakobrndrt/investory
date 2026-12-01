@@ -397,6 +397,7 @@ function viewHome(){
       if(dist < bd){ bd = dist; best = i; }
     });
     cur = best;
+    cs.forEach(function(c, i){ if(i!==best && c.classList.contains('open') && Math.abs(c.offsetLeft + c.offsetWidth/2 - mid) > c.offsetWidth*0.6){ c.classList.remove('open'); var dp = c.querySelector('.deeper'); if(dp){ dp.setAttribute('aria-expanded','false'); var sp = dp.querySelector('span'); if(sp) sp.textContent = 'Go deeper'; } } });
   }
   track.addEventListener('scroll', function(){ if(!raf) raf = requestAnimationFrame(upd); }, {passive:true});
   window.__hgo = function(dir){ goTo(cur+dir); };

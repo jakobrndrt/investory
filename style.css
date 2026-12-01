@@ -739,3 +739,7 @@ body.searching{overflow:hidden;overscroll-behavior:none}
 .sayr:first-of-type{border-top:0}
 .sayr b{display:block;font:600 .8rem var(--sans);color:var(--accent);margin-bottom:2px}
 .sayr p{margin:0;color:var(--ink);font-size:.98rem;line-height:1.5}
+
+/* v19 fix: an open card must not stretch the others; snap one card at a time */
+.htrack{align-items:flex-start;scroll-snap-type:x mandatory}
+.htrack .hcard{scroll-snap-stop:always}
