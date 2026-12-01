@@ -51,7 +51,7 @@ for (const [k, s] of Object.entries(SERIES)) {
     const cur = data.items[k];
     if (cur && o.asOf < cur.asOf) { console.log(k, 'skipped: older than stored', o.asOf, '<', cur.asOf); continue; }
     if (!cur || cur.value !== o.value || cur.asOf !== o.asOf) {
-      data.items[k] = { ...cur, value: o.value, asOf: o.asOf, src: o.src || s.src, ...(k === 'hicp' ? { note: 'HICP annual rate' } : {}) };
+      data.items[k] = { ...cur, value: o.value, asOf: o.asOf, src: o.src || s.src, ...(k === 'hicp' ? { note: 'HICP annual rate' } : k === 'euribor3m' ? { note: 'Monthly average (ECB)' } : {}) };
       changed = true;
       console.log(k, 'updated', o);
     }
