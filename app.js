@@ -1330,6 +1330,7 @@ function render(keep){
   VIEW = document.getElementById('today') ? 'home' : (document.getElementById('gl') ? 'glossary' : ''); if(VIEW) STASH[VIEW] = null;
   document.body.classList.toggle('is-home', !!document.getElementById('today'));
   $$('#tabs a').forEach(function(a){ a.classList.toggle('on', a.dataset.tab===tab); });
+  (function(){ var sg = document.querySelector('#tabs .seg2'); if(sg){ sg.style.setProperty('--tr', window.__swiped ? '0s' : '.32s'); sg.style.setProperty('--p', tab==='glossary' ? 1 : 0); sg.classList.toggle('none', tab!=='home' && tab!=='glossary'); } })();
   var nbk = $('#navback'), bk = '';
   if(!$('.reader')){
     if(h.indexOf('tp-')===0 || h.indexOf('m-')===0) bk = '#learn';
@@ -1394,6 +1395,7 @@ if(window.requestIdleCallback) requestIdleCallback(function(){ setTimeout(prewar
 /* interactive swipe between Home and Terms, with a live neighbour page */
 (function(){
   var x0=0,y0=0,lastX=0,lastT=0,vel=0,st=0,el=null,gh=null,gin=null,gdir=0,gTo='',gLive=false;
+  function setNavP(p, anim){ var n = document.getElementById('tabs'); if(!n) return; var sg = n.querySelector('.seg2'); if(!sg) return; sg.style.setProperty('--tr', anim ? '.32s' : '0s'); sg.style.setProperty('--p', p); }
   function giveBack(){ if(gLive && gin && STASH[gTo]){ while(gin.firstChild) STASH[gTo].f.appendChild(gin.firstChild); } gLive = false; }
   function route(){ var h = (location.hash||'#home').slice(1); return (h===''||h==='home') ? 'home' : (h==='glossary' ? 'glossary' : ''); }
   function W(){ return window.innerWidth; }
@@ -1432,7 +1434,7 @@ if(window.requestIdleCallback) requestIdleCallback(function(){ setTimeout(prewar
     var r = route(), ok = (r==='home' && dx<0) || (r==='glossary' && dx>0);
     var n = Date.now(); vel = (t.clientX - lastX)/Math.max(1, n-lastT); lastX = t.clientX; lastT = n;
     if(e.cancelable) e.preventDefault();
-    if(ok){ if(!gh) mkGhost(dx<0 ? 1 : -1); pos(dx); }
+    if(ok){ if(!gh) mkGhost(dx<0 ? 1 : -1); pos(dx); var pr = Math.min(1, Math.abs(dx)/W()); setNavP(r==='home' ? pr : 1-pr, false); }
     else { kill(); pos(dx*0.25); }
   }, {passive:false});
   function end(e){
@@ -1440,9 +1442,13 @@ if(window.requestIdleCallback) requestIdleCallback(function(){ setTimeout(prewar
     var t = (e.changedTouches||[])[0], dx = t ? t.clientX - x0 : 0, r = route();
     var ok = (r==='home' && dx<0) || (r==='glossary' && dx>0);
     var commit = ok && gh && (Math.abs(dx) > W()*.33 || (Math.abs(vel) > .5 && Math.abs(dx) > 40 && (vel<0) === (dx<0)));
-    if(!commit){ pos(0, '.4s cubic-bezier(.2,1.25,.4,1)'); setTimeout(kill, 420); return; }
-    var dir = dx<0 ? -1 : 1;
-    pos(dir*W(), '.28s cubic-bezier(.25,.9,.35,1)');
+    if(!commit){ pos(0, '.4s cubic-bezier(.2,1.25,.4,1)'); setNavP(r==='home' ? 0 : 1, true); setTimeout(kill, 420); return; }
+    finish(dx<0 ? -1 : 1);
+  }
+  function finish(dir){
+    el = document.getElementById('app');
+    pos(dir*W(), '.3s cubic-bezier(.25,.9,.35,1)');
+    setNavP(dir<0 ? 1 : 0, true);
     setTimeout(function(){
       window.__swiped = 1; var g0 = gh, live = gLive; giveBack(); gh = null;
       window.__afterRender = function(){
@@ -1453,9 +1459,18 @@ if(window.requestIdleCallback) requestIdleCallback(function(){ setTimeout(prewar
         setTimeout(function(){ e2.style.transition = ''; }, 30);
       };
       var nh = dir<0 ? '#glossary' : '#home'; window.__skipHash = nh; location.hash = nh; render();
-    }, 285);
+    }, 305);
   }
+  /* tapping the navbar uses the same transition */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('#tabs .seg2 a'); if(!a) return;
+    var r = route(), to = a.getAttribute('data-tab');
+    if(!r || st===2 || gh || window.__swiped || (r==='home' && to==='home') || (r==='glossary' && to==='glossary')) { if(r && r===to) e.preventDefault(); return; }
+    e.preventDefault(); el = document.getElementById('app'); kill();
+    var dir = to==='glossary' ? -1 : 1; mkGhost(-dir); pos(0);
+    void gh.offsetWidth; finish(dir);
+  }, true);
   document.addEventListener('touchend', end, {passive:true});
-  document.addEventListener('touchcancel', function(){ if(st===2){ st = 0; pos(0, '.3s ease'); setTimeout(kill, 320); } st = 0; }, {passive:true});
+  document.addEventListener('touchcancel', function(){ if(st===2){ st = 0; pos(0, '.3s ease'); setNavP(route()==='home'?0:1, true); setTimeout(kill, 320); } st = 0; }, {passive:true});
 })();
 })();
