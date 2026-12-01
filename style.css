@@ -937,8 +937,8 @@ body.sl-r #app{animation:slR .28s ease-out}
 #ghost .gh-home .today{margin:auto 0}
 #ghost .gh-terms{max-width:720px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 22px 120px}
 #ghost::before{content:"";position:absolute;top:0;bottom:0;width:26px;pointer-events:none;z-index:3}
-#ghost.gr::before{left:0;background:linear-gradient(90deg,rgba(18,38,42,.14),transparent)}
-#ghost.gl::before{right:0;background:linear-gradient(270deg,rgba(18,38,42,.14),transparent)}
+#ghost.ghr::before{left:0;background:linear-gradient(90deg,rgba(18,38,42,.14),transparent)}
+#ghost.ghl::before{right:0;background:linear-gradient(270deg,rgba(18,38,42,.14),transparent)}
 #swhint{display:none!important}
 
 #ghost,#ghost .gin{will-change:transform,filter,opacity}

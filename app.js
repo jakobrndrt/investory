@@ -1373,6 +1373,24 @@ document.addEventListener('click', function(e){
 }, true);
 window.addEventListener('hashchange', function(){ render(); });
 render();
+/* prewarm the other main page so the first swipe is already smooth */
+function prewarm(){
+  var h = (location.hash||'#home').slice(1) || 'home';
+  var other = h==='home' ? 'glossary' : (h==='glossary' ? 'home' : '');
+  if(!other || STASH[other] || window.__open || document.getElementById('gs2')) return;
+  var real = app, pre = document.createElement('div');
+  pre.style.cssText = 'position:absolute;left:-9999px;top:0;width:390px;visibility:hidden;pointer-events:none';
+  document.body.appendChild(pre);
+  try{
+    app = pre; app.onclick = null;
+    if(other==='glossary') viewGlossary(); else viewHome();
+    var f = document.createDocumentFragment(), click = pre.onclick;
+    while(pre.firstChild) f.appendChild(pre.firstChild);
+    STASH[other] = {f:f, click:click, y:0};
+  }catch(e){}
+  app = real; pre.remove();
+}
+if(window.requestIdleCallback) requestIdleCallback(function(){ setTimeout(prewarm, 400); }, {timeout:2500}); else setTimeout(prewarm, 1800);
 /* interactive swipe between Home and Terms, with a live neighbour page */
 (function(){
   var x0=0,y0=0,lastX=0,lastT=0,vel=0,st=0,el=null,gh=null,gin=null,gdir=0,gTo='',gLive=false;
@@ -1386,7 +1404,7 @@ render();
   }
   function mkGhost(dir){
     var to = route()==='home' ? 'glossary' : 'home';
-    gh = document.createElement('div'); gh.id = 'ghost'; gh.className = dir>0 ? 'gr' : 'gl';
+    gh = document.createElement('div'); gh.id = 'ghost'; gh.className = dir>0 ? 'ghr' : 'ghl';
     gin = document.createElement('div'); gin.className = 'gin '+(to==='home' ? 'gh-home' : 'gh-terms'); gTo = to;
     if(STASH[to]){ gin.appendChild(STASH[to].f); gLive = true; if(to==='glossary') gin.style.marginTop = (-STASH[to].y)+'px'; } else { gin.innerHTML = ghostHtml(to); gLive = false; }
     gh.appendChild(gin); document.body.appendChild(gh); gdir = dir;
