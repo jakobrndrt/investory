@@ -1362,22 +1362,55 @@ document.addEventListener('click', function(e){
 }, true);
 window.addEventListener('hashchange', function(){ render(); });
 render();
-/* swipe between Home and Terms */
+/* interactive swipe between Home and Terms */
 (function(){
-  var x0 = 0, y0 = 0, t0 = 0, ok = false;
+  var x0=0,y0=0,t0=0,lastX=0,lastT=0,vel=0,st=0,el=null,hint=null;
   function route(){ var h = (location.hash||'#home').slice(1); return (h===''||h==='home') ? 'home' : (h==='glossary' ? 'glossary' : ''); }
+  function W(){ return window.innerWidth; }
+  function set(dx, anim){ el.style.transition = anim || 'none'; el.style.transform = dx ? 'translate3d('+dx+'px,0,0)' : ''; el.style.opacity = dx ? String(1 - Math.min(.55, Math.abs(dx)/W()*.9)) : ''; }
+  function showHint(dx){
+    if(!hint){ hint = document.createElement('div'); hint.id = 'swhint'; document.body.appendChild(hint); }
+    var to = route()==='home' ? 'Terms' : 'Home', p = Math.min(1, Math.abs(dx)/(W()*.4));
+    hint.className = dx<0 ? 'r' : 'l'; hint.innerHTML = '<span>'+to+'</span>'; hint.style.opacity = p; hint.style.transform = 'scale('+(.85+.15*p)+')'; hint.classList.toggle('go', p>=1);
+  }
+  function hideHint(){ if(hint){ hint.remove(); hint = null; } }
   document.addEventListener('touchstart', function(e){
-    var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
-    ok = e.touches.length===1 && route() && !document.getElementById('gs2') && !document.getElementById('msheet') && !(e.target.closest && e.target.closest('.tk, .mtabs, input, textarea, #tabs, .tbar'));
+    st = 0; el = document.getElementById('app');
+    if(e.touches.length!==1 || !route() || !el || document.getElementById('gs2') || document.getElementById('msheet')) return;
+    if(e.target.closest && e.target.closest('.tk, .mtabs, input, textarea, #tabs, .tbar')) return;
+    var t = e.touches[0]; x0 = lastX = t.clientX; y0 = t.clientY; t0 = lastT = Date.now(); vel = 0; st = 1;
   }, {passive:true});
-  document.addEventListener('touchend', function(e){
-    if(!ok) return; ok = false;
-    var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
-    if(Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy)*1.6 || Date.now()-t0 > 700) return;
-    var r = route();
-    if(r==='home' && dx < 0){ document.body.classList.add('sl-l'); location.hash = '#glossary'; }
-    else if(r==='glossary' && dx > 0){ document.body.classList.add('sl-r'); location.hash = '#home'; }
-    setTimeout(function(){ document.body.classList.remove('sl-l','sl-r'); }, 400);
-  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(!st) return;
+    var t = e.touches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if(st===1){
+      if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if(Math.abs(dx) > Math.abs(dy)*1.3){ st = 2; } else { st = 0; return; }
+    }
+    var r = route(), ok = (r==='home' && dx<0) || (r==='glossary' && dx>0);
+    var d = ok ? dx : dx*0.25;               /* rubber band on the wrong direction */
+    var n = Date.now(); vel = (t.clientX - lastX)/Math.max(1, n-lastT); lastX = t.clientX; lastT = n;
+    if(e.cancelable) e.preventDefault();
+    set(d); if(ok) showHint(dx); else hideHint();
+  }, {passive:false});
+  function end(e){
+    if(st!==2){ st = 0; return; } st = 0;
+    var t = (e.changedTouches||[])[0], dx = t ? t.clientX - x0 : 0, r = route();
+    var ok = (r==='home' && dx<0) || (r==='glossary' && dx>0);
+    var commit = ok && (Math.abs(dx) > W()*.33 || (Math.abs(vel) > .5 && Math.abs(dx) > 40 && (vel<0) === (dx<0)));
+    hideHint();
+    if(!commit){ set(0, 'transform .38s cubic-bezier(.2,1.3,.4,1), opacity .25s'); return; }
+    var dir = dx<0 ? -1 : 1;
+    set(dir*W()*.5, 'transform .14s ease-in, opacity .14s');
+    setTimeout(function(){
+      location.hash = dir<0 ? '#glossary' : '#home';
+      var e2 = document.getElementById('app'); if(!e2) return; el = e2;
+      el.style.transition = 'none'; el.style.transform = 'translate3d('+(-dir*W()*.35)+'px,0,0)'; el.style.opacity = '.3'; void el.offsetWidth;
+      el.style.transition = 'transform .42s cubic-bezier(.2,1.1,.3,1), opacity .25s'; el.style.transform = ''; el.style.opacity = '';
+      setTimeout(function(){ el.style.transition = ''; }, 450);
+    }, 140);
+  }
+  document.addEventListener('touchend', end, {passive:true});
+  document.addEventListener('touchcancel', function(){ if(st===2){ st = 0; hideHint(); set(0, 'transform .3s ease, opacity .2s'); } st = 0; }, {passive:true});
 })();
 })();

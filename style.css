@@ -919,3 +919,10 @@ body.is-home .tick{position:relative}
 body.sl-l #app{animation:slL .28s ease-out}
 body.sl-r #app{animation:slR .28s ease-out}
 @media(prefers-reduced-motion:reduce){body.sl-l #app,body.sl-r #app{animation:none}}
+
+/* v32 interactive swipe */
+
+#swhint{position:fixed;top:50%;z-index:45;pointer-events:none;margin-top:-26px;height:52px;padding:0 18px;border-radius:26px;background:var(--card);color:var(--muted);display:flex;align-items:center;font:600 .95rem var(--sans);box-shadow:0 0 0 1px rgba(18,38,42,.06),0 8px 22px rgba(18,38,42,.12);transition:background .15s,color .15s}
+#swhint.r{right:14px}#swhint.l{left:14px}
+#swhint.go{background:var(--accent);color:var(--accent-ink)}
+@media(prefers-color-scheme:dark){#swhint{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 8px 22px rgba(0,0,0,.4)}}
