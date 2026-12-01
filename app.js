@@ -940,7 +940,8 @@ function viewGlossary(){
   var T = allTerms(), AT = window.ASSET_TYPES || [];
   tf.gen = true;
   app.innerHTML = '<div class="eyebrow">Reference</div><h1>Terms</h1><div class="trow"><div class="fcount" id="gc"></div><button class="btn ghost sm" id="gfb" aria-label="Filter terms">'+ico('sliders',20)+'<span>Filter</span></button></div>'
-   + '<div id="gl" class="tlist"></div>';
+   + '<div class="gmode" id="gmode" role="tablist"><button data-m="topic" role="tab">By topic</button><button data-m="az" role="tab">A–Z</button></div><div id="gl" class="tlist"></div>';
+  var gmode = store.get('gmode','topic');
   function filtered(){ return !!(tf.sel.length || tf.ctx); }
   function draw(){
     var DEP = window.TERMDEPTH || {}, q = '';
@@ -957,13 +958,25 @@ function viewGlossary(){
     $('#gc').textContent = items.length+(items.length===1?' term':' terms')+(names.length?' · '+names.join(', '):'');
     $('#gfb').classList.toggle('pri', filtered());
     var groups = [], cur = null;
+    Array.prototype.forEach.call(document.querySelectorAll('#gmode button'), function(b){ var on = b.dataset.m===gmode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on?'true':'false'); });
+    if(gmode==='topic' && window.TERMTOPICS){
+      var pos = {};
+      window.TERMTOPICS.forEach(function(tp, ti){ tp.t.forEach(function(n, ni){ pos[n.toLowerCase()] = [ti, ni]; }); });
+      var by = {};
+      items.forEach(function(g){ var p = pos[g[0].toLowerCase()] || [99, 0]; (by[p[0]] = by[p[0]] || []).push([p[1], g]); });
+      Object.keys(by).map(Number).sort(function(a,b){ return a-b; }).forEach(function(ti){
+        var tp = window.TERMTOPICS[ti] || {l:'Other', d:''};
+        groups.push({L:tp.l, d:tp.d, topic:true, a:by[ti].sort(function(a,b){ return a[0]-b[0]; }).map(function(x){ return x[1]; })});
+      });
+    } else {
     items.forEach(function(g){
       var L = g[0].charAt(0).toUpperCase(); if(/[0-9]/.test(L)) L = '#';
       if(!cur || cur.L!==L){ cur = {L:L, a:[]}; groups.push(cur); }
       cur.a.push(g);
     });
+    }
     $('#gl').innerHTML = groups.length ? groups.map(function(gr){
-      return '<div class="card list"><div class="letter">'+gr.L+'</div>'+gr.a.map(function(g){
+      return '<div class="card list"><div class="letter'+(gr.topic?' tpc':'')+'">'+esc(gr.L)+(gr.topic?'<span class="tcnt">'+gr.a.length+'</span>':'')+'</div>'+(gr.topic&&gr.d?'<p class="tdesc">'+esc(gr.d)+'</p>':'')+gr.a.map(function(g){
         return '<div class="tacc" id="t-'+tslug(g[0])+'" data-s="'+tslug(g[0])+'"><button class="thead" aria-expanded="false"><span class="tx"><span class="tt">'+esc(g[0])+'</span><span class="tp">'+esc(g[1])+'</span></span>'+ico('chevron-down',22)+'</button><div class="tbody"><div><div class="tin"></div></div></div></div>';
       }).join('')+'</div>';
     }).join('') : '<p class="muted" style="margin-top:14px">No match.</p>';
@@ -1002,6 +1015,7 @@ function viewGlossary(){
   var openSlug = window.__open; window.__open = '';
   draw();
   $('#gfb').addEventListener('click', openFilter);
+  $('#gmode').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; gmode = b.dataset.m; store.set('gmode', gmode); draw(); window.scrollTo(0,0); });
   if(openSlug){ if(!document.getElementById('t-'+openSlug)){ tf.sel = []; tf.ctx = false; draw(); } openTerm(openSlug, true); }
   app.onclick = function(e){
     var h = e.target.closest('.thead');

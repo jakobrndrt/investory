@@ -700,3 +700,12 @@ body.searching{overflow:hidden;overscroll-behavior:none}
 .grp .ah .ico{width:20px;height:20px;flex:none;opacity:.8}
 .grp .arow.open .ah{color:var(--accent);font-weight:600}
 .grp .abd>div{padding-bottom:2px}
+
+/* v15 terms grouping */
+.gmode{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--sand);margin:14px 0 6px;width:100%}
+.gmode button{flex:1;appearance:none;border:0;background:transparent;height:40px;border-radius:12px;font:600 .95rem var(--sans);color:var(--muted);cursor:pointer}
+.gmode button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(18,38,42,.08)}
+.letter.tpc{display:flex;align-items:baseline;justify-content:space-between;font-size:1rem;letter-spacing:.02em}
+.tcnt{font:400 .72rem var(--px);color:var(--muted)}
+.tdesc{margin:-2px 0 6px;color:var(--muted);font-size:.9rem}
+@media(min-width:900px){.gmode{width:320px}}
