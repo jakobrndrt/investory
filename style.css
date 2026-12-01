@@ -272,8 +272,8 @@ details[open]>summary::after{transform:rotate(180deg)}
 .ch{visibility:hidden}.ch.on{visibility:visible}
 .cur{display:inline-block;width:.42em;height:.8em;background:var(--mint);margin-left:2px;vertical-align:-.04em;animation:blink .45s steps(1,end) infinite}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-.ico.pop circle{transform-box:fill-box;transform-origin:center;animation:dp .34s steps(4,end) both;animation-delay:calc(var(--i)*7ms)}
-@keyframes dp{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
+.ico.pop circle{transform-box:fill-box;transform-origin:center;animation:dp .55s ease-in-out;animation-delay:calc(var(--i)*16ms)}
+@keyframes dp{0%{opacity:1;transform:scale(1)}40%{opacity:.3;transform:scale(.55)}100%{opacity:1;transform:scale(1)}}
 .lens.on::after{transform-origin:left;animation:ul .34s steps(5,end) both}
 @keyframes ul{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .dsv{position:absolute;left:0;top:0;pointer-events:none;z-index:5}
