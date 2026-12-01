@@ -921,22 +921,21 @@ function termBody(g){
       + '<div class="extab">'+v.rows.map(function(r,i){ return '<div class="exr'+(i===v.rows.length-1?' tot':'')+'"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'; }).join('')+'</div>'
       + '<p class="zno">Illustrative numbers.</p></div>';
   }
-  if(dep) h += '<div class="dec"><div class="lab">The decision</div><p>'+esc(dep.d)+'</p></div>';
   var rows = '';
+  if(dep) rows += arow('The decision', '<p>'+esc(dep.d)+'</p>', false);
   if(dep) rows += arow('In an app', '<p>'+esc(dep.a)+'</p>', false);
   if(dep){
     var sb = '<p>'+esc(dep.s)+'</p>';
     if(v.dont && v.do) sb += '<div class="dd bad"><b class="dm">'+ico('close',14)+'</b><div><div class="lab">Don’t</div><p>'+esc(v.dont)+'</p></div></div><div class="dd good"><b class="dm">'+ico('check',14)+'</b><div><div class="lab">Do</div><p>'+esc(v.do)+'</p></div></div>';
-    rows += arow('Show it well', sb, true);
+    rows += arow('Show it well', sb, false);
   }
   if(j){
     var cur = state.seg.exp, L = [['never','Never invested',2],['beginner','Beginner',3],['intermediate','Intermediate',4],['advanced','Advanced',5]];
     rows += arow('Say it to the person', L.map(function(l){ return '<div class="lv'+(cur===l[0]?' me':'')+'"><div class="sg-h">'+l[1]+(cur===l[0]?' · your segment':'')+'</div><p>'+esc(j[l[2]])+'</p></div>'; }).join(''), false);
   }
-  if(rows) h += '<div class="arows">'+rows+'</div>';
-  var rel = termRelated(g), men = termMentions(name);
+  if(rows) h += '<div class="arows grp">'+rows+'</div>';
+  var men = termMentions(name);
   if(men.length) h += '<div><div class="lab">Where it appears</div><div class="links">'+men.map(function(m){ return '<a class="lk" href="#tp-'+m.t.id+'.'+m.l[0]+'.1"><b>'+esc(m.t.title)+'</b><span>'+m.l[1]+'</span></a>'; }).join('')+'</div></div>';
-  if(rel.length) h += '<div><div class="lab">Related</div><div class="chips">'+rel.map(function(x){ return '<button class="chip" data-open="'+tslug(x[0])+'">'+esc(x[0])+'</button>'; }).join('')+'</div></div>';
   return h;
 }
 document.addEventListener('keydown', function(e){ /* hkeys */
@@ -1162,8 +1161,7 @@ function openSearch(){
   var tabsEl = document.getElementById('tabs'), vv = window.visualViewport;
   function place(){
     var kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
-    var base = window.innerHeight - tabsEl.getBoundingClientRect().top + 10;
-    el.style.setProperty('--bb', (kb > 80 ? kb + 10 : base) + 'px');
+    if(kb > 80) el.style.setProperty('--bb', (kb + 10) + 'px'); else el.style.removeProperty('--bb');
   }
   place();
   window.addEventListener('resize', place);

@@ -667,3 +667,14 @@ body.searching{overflow:visible}
 .tin .lk:first-child{border-top:0}
 .tin .lk b{font:500 .92rem/1.35 var(--sans);-webkit-text-stroke:0;color:var(--ink)}
 .tin .lk span{font:400 .66rem var(--px);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex:none}
+
+/* v12: one logical group, search without navbar */
+.grp{background:var(--accent-soft);border-radius:18px;border:0;padding:0 16px}
+.grp .arow{border-top:1px solid rgba(12,110,106,.16)}
+.grp .arow:first-child{border-top:0}
+.grp .dd.good{background:var(--card)}
+.grp .lv{margin-top:10px}
+.grp .lv .sg-h{color:var(--accent)}
+body.searching #tabs,body.searching #navback,body.searching #segfloat{display:none!important}
+.gsrch{--bb:calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.gsrch{--bb:32px}}
