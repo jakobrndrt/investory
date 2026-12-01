@@ -15,4 +15,16 @@ window.TERMVIS = {
  eq:'[[€1,000]] at [[5%]] for 10 years = [[€1,629]]',rows:[['Simple interest','€1,500'],['Compounded','€1,629'],['Extra from compounding','€129']]},
 'real return':{one:'What you gained in buying power.',
  eq:'[[5%]] return, [[3%]] inflation = about [[1.9%]]',rows:[['Nominal return','5%'],['Inflation','3%'],['Real return','1.9%']]}
+,
+"rental yield":{"one": "Yearly rent as a share of the price.", "eq": "[[€9,600]] rent a year ÷ [[€240,000]] price = [[4%]]", "rows": [["Property value", "€240,000"], ["Rent per year", "€9,600"], ["Gross yield", "4%"]]},
+"loan-to-value (ltv)":{"one": "The share of the price that is borrowed.", "zone": {"val": "75%", "pos": 75, "title": "Where 75% sits", "note": "Illustrative bands. Lenders set their own.", "z": [["Low", "under 60%", 60, 0], ["Mid", "60–80%", 20, 1], ["High", "over 80%", 20, 0]]}, "eq": "[[€180,000]] loan ÷ [[€240,000]] value = [[75%]]", "rows": [["Property value", "€240,000"], ["Loan", "€180,000"], ["LTV", "75%"]]},
+"margin":{"one": "The deposit that backs a leveraged position.", "eq": "[[€1,000]] margin controls [[€5,000]]. A [[10%]] fall loses [[€500]]", "rows": [["Margin deposited", "€1,000"], ["Position size", "€5,000"], ["Loss after a 10% fall", "€500, half the margin"]]},
+"cagr":{"one": "The steady yearly growth that links start and end.", "eq": "[[€1,000]] grows to [[€1,610]] in 5 years = about [[10%]] a year", "rows": [["Start", "€1,000"], ["End after 5 years", "€1,610"], ["CAGR", "about 10%"]]},
+"market capitalisation":{"one": "The price of one share times all shares.", "eq": "[[€20]] per share × [[50 million]] shares = [[€1 billion]]", "rows": [["Share price", "€20"], ["Shares outstanding", "50 million"], ["Market cap", "€1 billion"]]},
+"bid-ask spread":{"one": "The gap between the best buy and sell price.", "eq": "Ask [[€10.02]] − bid [[€9.98]] = [[€0.04]], about [[0.4%]]", "rows": [["Bid (you sell at)", "€9.98"], ["Ask (you buy at)", "€10.02"], ["Spread", "€0.04"]]},
+"dividend payout ratio":{"one": "The share of profit paid out as dividends.", "eq": "[[€1]] dividend ÷ [[€2]] profit per share = [[50%]]", "rows": [["Profit per share", "€2"], ["Dividend per share", "€1"], ["Payout ratio", "50%"]]},
+"return on equity (roe)":{"one": "Profit made for each euro of shareholders’ money.", "eq": "[[€10m]] profit ÷ [[€100m]] equity = [[10%]]", "rows": [["Net profit", "€10m"], ["Shareholders’ equity", "€100m"], ["ROE", "10%"]]},
+"debt-to-equity ratio":{"one": "How much a company owes compared with what it owns outright.", "eq": "[[€50m]] debt ÷ [[€100m]] equity = [[0.5]]", "rows": [["Total debt", "€50m"], ["Shareholders’ equity", "€100m"], ["Debt to equity", "0.5"]]},
+"inflation":{"one": "Prices rising, so each euro buys less.", "eq": "[[€100]] today at [[3%]] a year buys what [[€74]] buys after 10 years", "rows": [["Today", "€100"], ["Inflation", "3% a year"], ["Buying power in 10 years", "€74"]]},
+"drawdown":{"one": "The fall from a peak to a low point.", "eq": "[[€1,000]] falls to [[€700]] = [[−30%]]. Back to peak needs [[+43%]]", "rows": [["Peak", "€1,000"], ["Low point", "€700"], ["Drawdown", "−30%"]]}
 };

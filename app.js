@@ -378,10 +378,46 @@ function viewHome(){
       + '<div class="tbody"><div><div class="tin"></div></div></div></article>';
   }).join('');
   app.innerHTML = '<div class="hero"><div class="eyebrow">Investory</div><h1>One term at a <mark>time</mark>.</h1><p>Read the short version, or go deeper.</p></div>'
-   + '<div class="hlist">'+cards+'</div>'
+   + '<div class="hcar"><div class="htrack" id="htrack">'+cards+'</div></div>'
+   + '<div class="hctl"><button class="cbtn" data-act="cprev" aria-label="Previous term">'+ico('chevron-left',22)+'</button><div class="cmid"><div class="cdots" id="cdots">'+set.map(function(_,i){ return '<button class="cdot" data-go="'+i+'" aria-label="Term '+(i+1)+'"></button>'; }).join('')+'</div><div class="ccount" id="ccount">1 / '+set.length+'</div></div><button class="cbtn" data-act="cnext" aria-label="Next term">'+ico('chevron-right',22)+'</button></div>'
    + '<button class="btn shuf" data-act="shuf">Show 3 new terms '+ico('arrow-right',22)+'</button>'
    + '<p class="hprog">'+seenN+' of '+total+' terms seen</p>';
+  var track = document.getElementById('htrack'), cur = 0, raf = 0;
+  function cards$(){ return Array.prototype.slice.call(track.querySelectorAll('.hcard')); }
+  function goTo(i, smooth){
+    var cs = cards$(); if(!cs.length) return; i = Math.max(0, Math.min(cs.length-1, i));
+    var c = cs[i], left = c.offsetLeft - (track.clientWidth - c.offsetWidth)/2;
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollTo({left:left, behavior:(smooth===false||rm)?'auto':'smooth'});
+  }
+  function upd(){
+    raf = 0;
+    var cs = cards$(), mid = track.scrollLeft + track.clientWidth/2, best = 0, bd = 1e9;
+    cs.forEach(function(c, i){
+      var cm = c.offsetLeft + c.offsetWidth/2, dist = Math.abs(cm - mid), d = Math.min(1, dist / (c.offsetWidth*0.9));
+      c.style.setProperty('--d', d.toFixed(3));
+      c.classList.toggle('focus', d < 0.25);
+      if(dist < bd){ bd = dist; best = i; }
+    });
+    cur = best;
+    var dots = document.querySelectorAll('#cdots .cdot');
+    for(var k=0;k<dots.length;k++) dots[k].classList.toggle('on', k===cur);
+    var cc = document.getElementById('ccount'); if(cc) cc.textContent = (cur+1)+' / '+cs.length;
+    var pv = document.querySelector('[data-act="cprev"]'), nx = document.querySelector('[data-act="cnext"]');
+    if(pv) pv.disabled = cur===0;
+    if(nx) nx.disabled = cur===cs.length-1;
+  }
+  track.addEventListener('scroll', function(){ if(!raf) raf = requestAnimationFrame(upd); }, {passive:true});
+  window.__hgo = function(dir){ goTo(cur+dir); };
+  upd();
+  track.addEventListener('click', function(e){
+    var c = e.target.closest('.hcard'); if(!c || c.classList.contains('focus')) return;
+    e.preventDefault(); e.stopPropagation(); goTo(cards$().indexOf(c));
+  }, true);
   app.onclick = function(e){
+    var go = e.target.closest('[data-go]'); if(go){ goTo(parseInt(go.getAttribute('data-go'),10)); return; }
+    if(e.target.closest('[data-act="cprev"]')){ goTo(cur-1); return; }
+    if(e.target.closest('[data-act="cnext"]')){ goTo(cur+1); return; }
     if(e.target.closest('[data-act="shuf"]')){ pick3(); viewHome(); window.scrollTo(0,0); return; }
     var d = e.target.closest('.deeper');
     if(d){
@@ -903,6 +939,11 @@ function termBody(g){
   if(rel.length) h += '<div><div class="lab">Related</div><div class="chips">'+rel.map(function(x){ return '<button class="chip" data-open="'+tslug(x[0])+'">'+esc(x[0])+'</button>'; }).join('')+'</div></div>';
   return h;
 }
+document.addEventListener('keydown', function(e){ /* hkeys */
+  if(!document.getElementById('htrack') || document.getElementById('gs2')) return;
+  var t = e.target; if(t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
+  if(e.key==='ArrowRight'){ window.__hgo && window.__hgo(1); } else if(e.key==='ArrowLeft'){ window.__hgo && window.__hgo(-1); }
+});
 document.addEventListener('click', function(e){
   var b = e.target.closest && e.target.closest('.ah'); if(!b) return;
   var r = b.parentNode, o = r.classList.toggle('open'); b.setAttribute('aria-expanded', o?'true':'false');

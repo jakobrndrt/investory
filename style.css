@@ -605,3 +605,32 @@ body.reading #navback{display:none!important}
 .dm .ico{color:var(--card)!important}
 .tin p{color:var(--ink)}
 .tin .one,.tin .zno{color:var(--muted)}
+
+/* v9: home focus carousel */
+.hcar{margin:22px -22px 0;position:relative}
+.htrack{--cw:min(84vw,420px);display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px calc(50% - var(--cw)/2) 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:relative}
+.htrack::-webkit-scrollbar{display:none}
+.htrack .hcard{flex:0 0 var(--cw);scroll-snap-align:center;--d:0;transform:scale(calc(1 - var(--d)*.07));transform-origin:center top;opacity:calc(1 - var(--d)*.55);filter:blur(calc(var(--d)*2.6px));transition:opacity .2s ease;cursor:default}
+.htrack .hcard:not(.focus){cursor:pointer}
+.htrack .hcard:not(.focus) *{pointer-events:none}
+.hctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.cbtn{appearance:none;border:0;cursor:pointer;width:52px;height:52px;border-radius:18px;background:var(--card);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.cbtn:disabled{opacity:.35;cursor:default}
+.cmid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cdots{display:flex;gap:8px}
+.cdot{appearance:none;border:0;padding:0;width:8px;height:8px;border-radius:4px;background:var(--sand);cursor:pointer;transition:width .2s ease,background .2s ease;position:relative}
+.cdot::after{content:"";position:absolute;inset:-18px -4px}
+.cdot.on{width:24px;background:var(--accent)}
+.ccount{font:400 .78rem var(--px);color:var(--muted);-webkit-text-stroke:.3px currentColor}
+@media(min-width:900px){.hcar{margin:22px 0 0;width:720px;max-width:100%}.htrack{--cw:420px}.hctl{max-width:720px}}
+@media(prefers-reduced-motion:reduce){.htrack .hcard{transition:none}}
+.htrack{--cw:min(80vw,420px)}
+.hcar{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+@media(min-width:900px){.hcar{width:800px}.htrack{--cw:420px}.hctl{max-width:800px}}
+.htrack{--cw:min(76vw,420px)}
+.hcar{-webkit-mask-image:none;mask-image:none}
+@media(min-width:900px){
+  .hcar{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+  .hctl,.shuf,.hprog{width:800px}
+  .hprog{text-align:center}
+}
