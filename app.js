@@ -375,9 +375,8 @@ function viewHome(){
       + '<a class="btn tgo" href="#glossary/'+tslug(g[0])+'">Open the full term'+ico('arrow-right',22)+'</a>'
       + '<button class="tmore" type="button">Show me another</button></article>';
   }
-  app.innerHTML = '<div class="tick" id="mkt"></div><button class="hsearch" id="hsearch" type="button">'+ico('search',24)+'<span>Search terms, topics, tools</span></button><div id="today">'+card()+'</div>';
+  app.innerHTML = '<div class="tick" id="mkt"></div><div id="today">'+card()+'</div>';
   marketWidget(document.getElementById('mkt'));
-  document.getElementById('hsearch').onclick = openSearch;
   document.getElementById('today').onclick = function(e){ if(e.target.closest && e.target.closest('.tmore')){ window.__homeOff = (window.__homeOff||0)+1; off = window.__homeOff; this.innerHTML = card(); } };
 }
 
@@ -999,7 +998,6 @@ function termBody(g){
   }
   var rows = '';
   h += liveBlock(key);
-  if(v.dont && v.do) h += '<div class="ddw"><div class="dd bad"><b class="dm">'+ico('close',14)+'</b><div><div class="lab">Don’t</div><p>'+esc(v.dont)+'</p></div></div><div class="dd good"><b class="dm">'+ico('check',14)+'</b><div><div class="lab">Do</div><p>'+esc(v.do)+'</p></div></div></div>';
   var sy = (window.TERMSAY||{})[key];
   if(sy){
     h += '<div class="say"><div class="lab">Ways to explain it</div>'
