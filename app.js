@@ -1351,6 +1351,7 @@ function render(keep){
     var lb0 = $('.lens-body'); if(lb0) dissolve(lb0);
   } else {
     window.scrollTo(0, restored ? ry : (keep===true ? y : 0));
+    if(restored) setTimeout(function(){ window.dispatchEvent(new Event('scroll')); }, 0);
     if(keep!==true && !restored){
       enter(); if(!window.__swiped) typeIn($('#app h1'));
       if(tab!==window.__tab) popIcons();

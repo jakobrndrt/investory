@@ -964,3 +964,8 @@ body.sl-r #app{animation:slR .28s ease-out}
 .today h1.tti{color:var(--accent);text-shadow:none}
 .tgo{box-shadow:0 6px 0 rgba(12,110,106,.0)}
 @media(prefers-color-scheme:dark){.today{background:linear-gradient(165deg,#16413D 0%,var(--card) 55%)}.today h1.tti{color:var(--mint)}}
+
+/* v35 never scroll sideways */
+html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+body{touch-action:pan-y}
+#app{overflow-x:clip}
