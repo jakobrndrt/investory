@@ -21,12 +21,12 @@
     },
     "hicp": {
       "label": "Euro-area inflation",
-      "value": 4.0,
+      "value": 3.7,
       "unit": "%",
-      "asOf": "2026-10",
-      "src": "Eurostat",
+      "asOf": "2026-11",
+      "src": "ECB / Eurostat",
       "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators",
-      "note": "HICP annual rate, October 2026 (flash estimate)"
+      "note": "HICP annual rate"
     },
     "euribor6m": {
       "label": "6-month Euribor",
