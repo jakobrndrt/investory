@@ -939,8 +939,9 @@ document.addEventListener('click', function(e){
 function viewGlossary(){
   var T = allTerms(), AT = window.ASSET_TYPES || [];
   tf.gen = true;
-  app.innerHTML = '<div class="eyebrow">Reference</div><h1>Terms</h1><div class="trow"><div class="fcount" id="gc"></div><button class="btn ghost sm" id="gfb" aria-label="Filter terms">'+ico('sliders',20)+'<span>Filter</span></button></div>'
-   + '<div class="gmode" id="gmode" role="tablist"><button data-m="topic" role="tab">By topic</button><button data-m="az" role="tab">A–Z</button></div><div id="gl" class="tlist"></div>';
+  app.innerHTML = '<div class="eyebrow">Reference</div><h1>Terms</h1>'
+   + '<div class="tbar" id="tbar"><div class="fcount" id="gc"></div><div class="gmode" id="gmode" role="tablist"><button data-m="topic" role="tab" aria-label="Group by topic" title="By topic">'+ico('layout-columns',22)+'</button><button data-m="az" role="tab" aria-label="Sort A to Z" title="A to Z">'+ico('notes',22)+'</button></div><button class="tfb" id="gfb" aria-label="Filter terms" title="Filter">'+ico('sliders',22)+'</button></div>'
+   + '<div id="gl" class="tlist"></div>';
   var gmode = store.get('gmode','topic');
   function filtered(){ return !!(tf.sel.length || tf.ctx); }
   function draw(){

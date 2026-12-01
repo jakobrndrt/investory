@@ -709,3 +709,13 @@ body.searching{overflow:hidden;overscroll-behavior:none}
 .tcnt{font:400 .72rem var(--px);color:var(--muted)}
 .tdesc{margin:-2px 0 6px;color:var(--muted);font-size:.9rem}
 @media(min-width:900px){.gmode{width:320px}}
+
+/* v16 sticky compact terms bar */
+.tbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;margin:14px -22px 8px;padding:8px 22px;background:rgba(246,241,231,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tbar .fcount{margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gmode{display:flex;gap:2px;padding:3px;border-radius:14px;background:rgba(18,38,42,.05);margin:0;width:auto}
+.gmode button{flex:none;width:44px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.gmode button.on{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.tfb{appearance:none;border:0;cursor:pointer;width:44px;height:44px;border-radius:14px;background:rgba(18,38,42,.05);color:var(--ink);display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.tfb.pri{background:var(--accent);color:#fff}
+@media(min-width:900px){.gmode{width:auto}.tbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
