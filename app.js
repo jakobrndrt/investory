@@ -867,18 +867,46 @@ function viewTerm(arg){
 }
 
 var tf = store.get('tf', {sel:[], gen:true});
-var SHI = {'The decision':'zap','In an app':'layout-columns','Design it well':'check','Say it to the person':'chat','Where it appears':'book','Related terms':'arrow-right'};
-function shead(t){ return '<div class="sh">'+(SHI[t]?ico(SHI[t],16):'')+'<span>'+esc(t)+'</span></div>'; }
+function hlz(s){ return esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="hlt">$1</span>'); }
+function arow(label, body, open){
+  return '<div class="arow'+(open?' open':'')+'"><button class="ah" aria-expanded="'+(open?'true':'false')+'"><span>'+esc(label)+'</span>'+ico('chevron-down',22)+'</button><div class="abd"><div><div class="ab">'+body+'</div></div></div></div>';
+}
 function termBody(g){
-  var cards = termCards(g), h = '';
-  cards.slice(1).forEach(function(c){
-    var body = c.h.replace(/<a class="chip" href="#term-([^".]+)\.1">/g,'<button class="chip" data-open="$1">').replace(/(<button class="chip"[^>]*>[^<]*)<\/a>/g,'$1</button>');
-    body = body.replace(/<div class="sg-h" style="[^"]*">([^<]*)<\/div>/g, function(m,t){ return shead(t); });
-    var lead = (c.k&&c.k!=='Connect it') ? shead(c.k) : '';
-    h += '<div class="tsec'+(c.warn?' tw':'')+(c.k==='The decision'?' key':'')+'">'+lead+body+'</div>';
-  });
+  var name = g[0], key = name.toLowerCase(), dep = (window.TERMDEPTH||{})[key], v = (window.TERMVIS||{})[key] || {}, j = termJargon(name), h = '';
+  if(v.one) h += '<p class="one">'+esc(v.one)+'</p>';
+  if(v.zone){
+    var z = v.zone;
+    h += '<div class="zbox"><div class="lab">'+esc(z.title)+'</div><div class="zwrap"><div class="zmark" style="left:'+z.pos+'%"><b>'+esc(z.val)+'</b><i></i></div><div class="zbar">'
+      + z.z.map(function(q){ return '<div style="flex:'+q[2]+'"><div class="zseg'+(q[3]?' on':'')+'"></div><div class="zn'+(q[3]?' on':'')+'">'+esc(q[0])+'</div><div class="zr">'+esc(q[1])+'</div></div>'; }).join('')
+      + '</div></div><p class="zno">'+esc(z.note)+'</p></div>';
+  }
+  if(v.eq){
+    h += '<div class="exbox"><div class="lab">Worked example</div><div class="exeq">'+hlz(v.eq)+'</div>'
+      + '<div class="extab">'+v.rows.map(function(r,i){ return '<div class="exr'+(i===v.rows.length-1?' tot':'')+'"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'; }).join('')+'</div>'
+      + '<p class="zno">Illustrative numbers.</p></div>';
+  }
+  if(dep) h += '<div class="dec"><div class="lab">The decision</div><p>'+esc(dep.d)+'</p></div>';
+  var rows = '';
+  if(dep) rows += arow('In an app', '<p>'+esc(dep.a)+'</p>', false);
+  if(dep){
+    var sb = '<p>'+esc(dep.s)+'</p>';
+    if(v.dont && v.do) sb += '<div class="dd bad"><b class="dm">'+ico('close',14)+'</b><div><div class="lab">Don’t</div><p>'+esc(v.dont)+'</p></div></div><div class="dd good"><b class="dm">'+ico('check',14)+'</b><div><div class="lab">Do</div><p>'+esc(v.do)+'</p></div></div>';
+    rows += arow('Show it well', sb, true);
+  }
+  if(j){
+    var cur = state.seg.exp, L = [['never','Never invested',2],['beginner','Beginner',3],['intermediate','Intermediate',4],['advanced','Advanced',5]];
+    rows += arow('Say it to the person', L.map(function(l){ return '<div class="lv'+(cur===l[0]?' me':'')+'"><div class="sg-h">'+l[1]+(cur===l[0]?' · your segment':'')+'</div><p>'+esc(j[l[2]])+'</p></div>'; }).join(''), false);
+  }
+  if(rows) h += '<div class="arows">'+rows+'</div>';
+  var rel = termRelated(g), men = termMentions(name);
+  if(men.length) h += '<div><div class="lab">Where it appears</div><div class="links">'+men.map(function(m){ return '<a class="lk" href="#tp-'+m.t.id+'.'+m.l[0]+'.1"><b>'+esc(m.t.title)+'</b><span>'+m.l[1]+'</span></a>'; }).join('')+'</div></div>';
+  if(rel.length) h += '<div><div class="lab">Related</div><div class="chips">'+rel.map(function(x){ return '<button class="chip" data-open="'+tslug(x[0])+'">'+esc(x[0])+'</button>'; }).join('')+'</div></div>';
   return h;
 }
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('.ah'); if(!b) return;
+  var r = b.parentNode, o = r.classList.toggle('open'); b.setAttribute('aria-expanded', o?'true':'false');
+});
 function viewGlossary(){
   var T = allTerms(), AT = window.ASSET_TYPES || [];
   tf.gen = true;
@@ -1186,7 +1214,7 @@ hxL.setAttribute('aria-hidden','true'); hxL.style.cssText = 'position:fixed;left
 hxL.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(hxL);
 function tap(){ try{ if(navigator.vibrate && navigator.vibrate(8)) return; hxL.click(); }catch(e){} }
 document.addEventListener('click', function(e){
-  if(e.target.closest('.thead, #tabs a, #tabs button, .chip, .btn, .ibtn, .gr, a.card, .lk, .rnav a, #navback')) tap();
+  if(e.target.closest('.thead, .ah, #tabs a, #tabs button, .chip, .btn, .ibtn, .gr, a.card, .lk, .rnav a, #navback')) tap();
 }, true);
 window.addEventListener('hashchange', function(){ render(); });
 render();
