@@ -45,7 +45,7 @@ await writeFile(new URL('data/daily.json', ROOT), JSON.stringify(entry(today, pi
 
 const esc = s => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
-const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+const stamp = '20260101T000000Z';
 const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Investory//Term of the day//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Investory: term of the day', 'REFRESH-INTERVAL;VALUE=DURATION:P1D', 'X-PUBLISHED-TTL:P1D'];
 for (let i = 0; i < 365; i++) {
   const d = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() + i));

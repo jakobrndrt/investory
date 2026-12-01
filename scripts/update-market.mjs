@@ -23,18 +23,35 @@ function last(csv) {
   return Number.isFinite(value) ? { asOf: cols[t], value } : null;
 }
 
+// Eurostat flash/final HICP: more current than the ECB copy of the series.
+async function eurostatHicp() {
+  const u = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&geo=EA&coicop=CP00&unit=RCH_A&lastTimePeriod=1';
+  const r = await fetch(u);
+  if (!r.ok) throw new Error('Eurostat HTTP ' + r.status);
+  const j = await r.json();
+  const idx = j.dimension?.time?.category?.index || {};
+  const asOf = Object.keys(idx)[0];
+  const value = Object.values(j.value || {})[0];
+  if (!asOf || !Number.isFinite(value)) throw new Error('Eurostat: no observation');
+  return { asOf, value, src: 'Eurostat' };
+}
+
 const data = JSON.parse(await readFile(FILE, 'utf8'));
 let changed = false;
 for (const [k, s] of Object.entries(SERIES)) {
   try {
+    let o;
+    if (k === 'hicp') { try { o = await eurostatHicp(); } catch (e) { console.log('hicp Eurostat failed:', e.message); } }
+    if (!o) {
     const r = await fetch(`${API}${s.path}?lastNObservations=1&format=csvdata`, { headers: { accept: 'text/csv' } });
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    const o = last(await r.text());
+    o = last(await r.text());
+    }
     if (!o) throw new Error('no observation');
     const cur = data.items[k];
     if (cur && o.asOf < cur.asOf) { console.log(k, 'skipped: older than stored', o.asOf, '<', cur.asOf); continue; }
     if (!cur || cur.value !== o.value || cur.asOf !== o.asOf) {
-      data.items[k] = { ...cur, value: o.value, asOf: o.asOf, src: s.src };
+      data.items[k] = { ...cur, value: o.value, asOf: o.asOf, src: o.src || s.src, ...(k === 'hicp' ? { note: 'HICP annual rate' } : {}) };
       changed = true;
       console.log(k, 'updated', o);
     }
