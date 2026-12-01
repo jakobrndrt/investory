@@ -860,13 +860,13 @@ var MAS_MOODS = {
 function mascot(mood, w){
   var g = MAS_ROWS.map(function(r){ return r.split(''); });
   (MAS_MOODS[mood] || MAS_MOODS.idle).forEach(function(p){ g[p[1]][p[0]] = p[2]; });
-  var col = {o:'#12262A', f:'#D3F0E9', l:'#0C6E6A', e:'#12262A', c:'#F2B8A0'}, r = '';
+  var col = {o:'var(--mo)', f:'var(--mf)', l:'var(--ml)', e:'var(--me)', c:'var(--mc)'}, r = '';
   g.forEach(function(row, y){
     var x = 0;
     while(x < row.length){
       var ch = row[x]; if(ch === '.'){ x++; continue; }
       var x2 = x; while(x2 < row.length && row[x2] === ch) x2++;
-      r += '<rect x="'+x+'" y="'+y+'" width="'+(x2-x)+'" height="1" fill="'+col[ch]+'"/>'; x = x2;
+      r += '<rect x="'+x+'" y="'+y+'" width="'+(x2-x)+'" height="1" style="fill:'+col[ch]+'"/>'; x = x2;
     }
   });
   return '<svg class="mas" width="'+w+'" height="'+Math.round(w*12/14)+'" viewBox="0 0 14 12" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>';
@@ -913,12 +913,12 @@ function chartSvg(k, j){
     d += i===0 ? 'M'+x.toFixed(1)+' '+y.toFixed(1) : (step ? 'H'+x.toFixed(1)+'V'+y.toFixed(1) : 'L'+x.toFixed(1)+' '+y.toFixed(1)); });
   var lx = X(xs[xs.length-1]), ly = Y(ys[ys.length-1]);
   var area = d + 'L'+lx.toFixed(1)+' '+(H-B)+'L'+X(xs[0]).toFixed(1)+' '+(H-B)+'Z';
-  var zero = (k==='spx') ? '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="#12262A" stroke-opacity=".25" stroke-dasharray="3 4"/>' : '';
+  var zero = (k==='spx') ? '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" style="stroke:var(--ink)" stroke-opacity=".25" stroke-dasharray="3 4"/>' : '';
   var fm = function(t){ var q = new Date(t); return MON[q.getUTCMonth()] + (q.getUTCFullYear()!==new Date(x1).getUTCFullYear() ? ' '+String(q.getUTCFullYear()).slice(2) : ''); };
   var unit = k==='spx' ? '%' : (it.unit||'');
-  return '<svg class="mch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(TICK_NAME[k])+' chart"><path d="'+area+'" fill="#2BC4A8" fill-opacity=".16"/>'+zero
-    + '<path d="'+d+'" fill="none" stroke="#0C6E6A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
-    + '<circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="4" fill="#0C6E6A" stroke="#FFFBF2" stroke-width="2"/>'
+  return '<svg class="mch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(TICK_NAME[k])+' chart"><path d="'+area+'" style="fill:var(--mint)" fill-opacity=".18"/>'+zero
+    + '<path d="'+d+'" fill="none" style="stroke:var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+    + '<circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="4" style="fill:var(--accent);stroke:var(--card)" stroke-width="2"/>'
     + '<text x="'+L+'" y="'+(H-5)+'" class="ct">'+fm(x0)+'</text><text x="'+(W-R)+'" y="'+(H-5)+'" class="ct" text-anchor="end">'+fm(x1)+'</text>'
     + '<text x="'+(W-R)+'" y="'+Math.max(10, ly-9).toFixed(1)+'" class="ct b" text-anchor="end">'+(k==='spx'?(ys[ys.length-1]>=0?'+':'')+ys[ys.length-1].toFixed(1):ys[ys.length-1].toFixed(2))+unit+'</text></svg>';
 }
@@ -939,6 +939,7 @@ function openSheet(j, k){
   }
   function close(){ el.classList.remove('in'); setTimeout(function(){ el.remove(); }, 200); }
   el.addEventListener('click', function(e){ if(e.target===el) close(); });
+  window.addEventListener('hashchange', function(){ el.remove(); }, {once:true});
   document.body.appendChild(el); paint(k); requestAnimationFrame(function(){ el.classList.add('in'); });
 }
 function marketWidget(el){
