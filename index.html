@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Investory">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F6F1E7">
+<title>Investory: investing design knowledge hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side" aria-label="Main"></aside>
+<div id="segfloat"></div>
+<main id="app" aria-live="polite"></main>
+<nav id="tabs" aria-label="Sections">
+  <a href="#home" data-tab="home" aria-label="Home" data-ic="home"></a>
+  <a href="#learn" data-tab="learn" aria-label="Topics" data-ic="book"></a>
+  <a href="#glossary" data-tab="glossary" aria-label="Terms" data-ic="notes"></a>
+  <a href="#tools" data-tab="tools" aria-label="Tools" data-ic="chart-bar"></a>
+  <i class="tsp" aria-hidden="true"></i>
+  <button type="button" data-act="gsearch" aria-label="Search" data-ic="search"></button>
+  <button type="button" data-act="seg" aria-label="Who you are designing for" data-ic="sliders"></button>
+</nav>
+<script src="icons.js"></script>
+<script src="modules1.js"></script>
+<script src="modules2.js"></script>
+<script src="glossary.js"></script>
+<script src="segments.js"></script>
+<script src="rules.js"></script>
+<script src="topics.js"></script>
+<script src="topics2.js"></script>
+<script src="topics3.js"></script>
+<script src="rules2.js"></script>
+<script src="jargon.js"></script>
+<script src="termtags.js"></script>
+<script src="termdepth.js"></script>
+<script src="app.js"></script>
+<script>try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js')}catch(e){}</script>
+</body>
+</html>
