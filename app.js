@@ -1019,6 +1019,47 @@ document.addEventListener('click', function(e){
   var b = e.target.closest && e.target.closest('.ah'); if(!b) return;
   var r = b.parentNode, o = r.classList.toggle('open'); b.setAttribute('aria-expanded', o?'true':'false');
 });
+
+/* ---------- Terms guide: right-edge scrubber ---------- */
+var SCR = {groups:[], labels:[], active:-1, el:null, bub:null, raf:0};
+function buildScrub(mode){
+  var gl = document.getElementById('gl');
+  var gs = gl ? [].slice.call(gl.querySelectorAll(':scope > .card.list')) : [];
+  var el = document.getElementById('gscrub');
+  if(!el){ el = document.createElement('div'); el.id = 'gscrub'; document.body.appendChild(el); }
+  var bub = document.getElementById('gbub');
+  if(!bub){ bub = document.createElement('div'); bub.id = 'gbub'; document.body.appendChild(bub); }
+  SCR.el = el; SCR.bub = bub; SCR.groups = gs;
+  SCR.labels = gs.map(function(g){ var l = g.querySelector('.letter'); return l && l.firstChild ? l.firstChild.textContent.trim() : ''; });
+  el.className = mode==='topic' ? 'dots' : 'abc';
+  el.style.display = gs.length>1 ? '' : 'none';
+  el.innerHTML = gs.map(function(g,i){ return '<i data-i="'+i+'">'+(mode==='topic' ? '' : esc(SCR.labels[i]))+'</i>'; }).join('');
+  SCR.active = -1; scrubActive();
+}
+function scrubActive(){
+  if(!SCR.el) return; var best = 0;
+  SCR.groups.forEach(function(g,i){ if(g.getBoundingClientRect().top <= 150) best = i; });
+  if(window.scrollY < 20) best = 0;
+  if(best===SCR.active) return;
+  var ch = SCR.el.children; if(SCR.active>=0 && ch[SCR.active]) ch[SCR.active].classList.remove('on'); if(ch[best]) ch[best].classList.add('on'); SCR.active = best;
+}
+(function(){
+  var down = false;
+  function idxAt(y){ var ch = SCR.el.children; if(!ch.length) return -1; var r0 = ch[0].getBoundingClientRect(), r1 = ch[ch.length-1].getBoundingClientRect(); var t = (y - r0.top)/Math.max(1, r1.bottom - r0.top); return Math.max(0, Math.min(ch.length-1, Math.floor(t*ch.length))); }
+  function go(y){
+    var i = idxAt(y); if(i<0) return; var g = SCR.groups[i]; if(!g) return;
+    window.scrollTo(0, g.getBoundingClientRect().top + window.scrollY - 78);
+    var c = SCR.el.children[i], r = c.getBoundingClientRect();
+    SCR.bub.textContent = SCR.labels[i]; SCR.bub.style.top = Math.max(120, Math.min(window.innerHeight-160, r.top + r.height/2)) + 'px'; SCR.bub.classList.add('show');
+    scrubActive();
+  }
+  document.addEventListener('touchstart', function(e){ var t = e.target.closest && e.target.closest('#gscrub'); if(!t) return; down = true; document.body.classList.add('scrubbing'); if(e.cancelable) e.preventDefault(); go(e.touches[0].clientY); }, {passive:false});
+  document.addEventListener('touchmove', function(e){ if(!down) return; if(e.cancelable) e.preventDefault(); go(e.touches[0].clientY); }, {passive:false});
+  function up(){ if(!down) return; down = false; document.body.classList.remove('scrubbing'); if(SCR.bub) SCR.bub.classList.remove('show'); }
+  document.addEventListener('touchend', up, {passive:true}); document.addEventListener('touchcancel', up, {passive:true});
+  window.addEventListener('scroll', function(){ if(SCR.raf) return; SCR.raf = requestAnimationFrame(function(){ SCR.raf = 0; if(document.body.classList.contains('is-terms')) scrubActive(); }); }, {passive:true});
+})();
+
 function viewGlossary(){
   var T = allTerms(), AT = window.ASSET_TYPES || [];
   tf.gen = true;
@@ -1064,6 +1105,7 @@ function viewGlossary(){
         return '<div class="tacc" id="t-'+tslug(g[0])+'" data-s="'+tslug(g[0])+'"><button class="thead" aria-expanded="false"><span class="tx"><span class="tt">'+esc(g[0])+'</span><span class="tp">'+esc(g[1])+'</span></span>'+ico('chevron-down',22)+'</button><div class="tbody"><div><div class="tin"></div></div></div></div>';
       }).join('')+'</div>';
     }).join('') : '<div class="nomatch">'+mascot('curious',56)+'<p class="muted">No match.</p></div>';
+    buildScrub(gmode);
   }
   function openTerm(slug, scroll){
     var el = document.getElementById('t-'+slug); if(!el) return;
@@ -1329,6 +1371,8 @@ function render(keep){
   else viewHome();
   VIEW = document.getElementById('today') ? 'home' : (document.getElementById('gl') ? 'glossary' : ''); if(VIEW) STASH[VIEW] = null;
   document.body.classList.toggle('is-home', !!document.getElementById('today'));
+  document.body.classList.toggle('is-terms', VIEW==='glossary');
+  if(VIEW==='glossary' && SCR.el) setTimeout(scrubActive, 0);
   $$('#tabs a').forEach(function(a){ a.classList.toggle('on', a.dataset.tab===tab); });
   (function(){ var sg = document.querySelector('#tabs .seg2'); if(sg){ sg.style.setProperty('--tr', window.__swiped ? '0s' : '.32s'); sg.style.setProperty('--p', tab==='glossary' ? 1 : 0); sg.classList.toggle('none', tab!=='home' && tab!=='glossary'); } })();
   var nbk = $('#navback'), bk = '';
@@ -1421,7 +1465,7 @@ if(window.requestIdleCallback) requestIdleCallback(function(){ setTimeout(prewar
   document.addEventListener('touchstart', function(e){
     st = 0; el = document.getElementById('app');
     if(e.touches.length!==1 || !route() || !el || document.getElementById('gs2') || document.getElementById('msheet')) return;
-    if(e.target.closest && e.target.closest('.tk, .mtabs, input, textarea, #tabs, .tbar')) return;
+    if(e.target.closest && e.target.closest('.tk, .mtabs, input, textarea, #tabs, .tbar, #gscrub')) return;
     var t = e.touches[0]; x0 = lastX = t.clientX; y0 = t.clientY; lastT = Date.now(); vel = 0; st = 1; kill();
   }, {passive:true});
   document.addEventListener('touchmove', function(e){
@@ -1429,7 +1473,7 @@ if(window.requestIdleCallback) requestIdleCallback(function(){ setTimeout(prewar
     var t = e.touches[0], dx = t.clientX - x0, dy = t.clientY - y0;
     if(st===1){
       if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-      if(Math.abs(dx) > Math.abs(dy)*1.3){ st = 2; } else { st = 0; return; }
+      if(Math.abs(dx) > Math.abs(dy)*1.3){ st = 2; document.body.classList.add('swiping'); } else { st = 0; return; }
     }
     var r = route(), ok = (r==='home' && dx<0) || (r==='glossary' && dx>0);
     var n = Date.now(); vel = (t.clientX - lastX)/Math.max(1, n-lastT); lastX = t.clientX; lastT = n;
@@ -1438,7 +1482,7 @@ if(window.requestIdleCallback) requestIdleCallback(function(){ setTimeout(prewar
     else { kill(); pos(dx*0.25); }
   }, {passive:false});
   function end(e){
-    if(st!==2){ st = 0; return; } st = 0;
+    if(st!==2){ st = 0; return; } st = 0; setTimeout(function(){ document.body.classList.remove('swiping'); }, 350);
     var t = (e.changedTouches||[])[0], dx = t ? t.clientX - x0 : 0, r = route();
     var ok = (r==='home' && dx<0) || (r==='glossary' && dx>0);
     var commit = ok && gh && (Math.abs(dx) > W()*.33 || (Math.abs(vel) > .5 && Math.abs(dx) > 40 && (vel<0) === (dx<0)));
@@ -1471,6 +1515,6 @@ if(window.requestIdleCallback) requestIdleCallback(function(){ setTimeout(prewar
     void gh.offsetWidth; finish(dir);
   }, true);
   document.addEventListener('touchend', end, {passive:true});
-  document.addEventListener('touchcancel', function(){ if(st===2){ st = 0; pos(0, '.3s ease'); setNavP(route()==='home'?0:1, true); setTimeout(kill, 320); } st = 0; }, {passive:true});
+  document.addEventListener('touchcancel', function(){ if(st===2){ st = 0; document.body.classList.remove('swiping'); pos(0, '.3s ease'); setNavP(route()==='home'?0:1, true); setTimeout(kill, 320); } st = 0; }, {passive:true});
 })();
 })();
