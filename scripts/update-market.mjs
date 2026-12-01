@@ -42,22 +42,32 @@ async function ecbHistory(path, start) {
   const rows = parseCsv(await r.text()).filter(o => o.TIME_PERIOD && Number.isFinite(parseFloat(o.OBS_VALUE)));
   return downsample(rows.map(o => [o.TIME_PERIOD, parseFloat(o.OBS_VALUE)]));
 }
-// S&P 500 from Stooq (daily CSV, no key). Returns level, YTD %, distance from the 2026 high and a YTD series in % change.
-async function stooqIndex(sym) {
-  const now = new Date(), y = now.getUTCFullYear();
-  const d1 = `${y - 1}1220`, d2 = now.toISOString().slice(0, 10).replace(/-/g, '');
-  const r = await fetch(`https://stooq.com/q/d/l/?s=${encodeURIComponent(sym)}&d1=${d1}&d2=${d2}&i=d`);
-  if (!r.ok) throw new Error('Stooq HTTP ' + r.status);
-  const rows = parseCsv(await r.text()).filter(o => o.Date && Number.isFinite(parseFloat(o.Close)));
-  if (rows.length < 5) throw new Error('Stooq: too few rows');
-  const prior = rows.filter(o => o.Date < `${y}-01-01`);
-  const base = parseFloat((prior[prior.length - 1] || rows[0]).Close);
-  const cur = rows.filter(o => o.Date >= `${y}-01-01`);
-  if (!cur.length) throw new Error('Stooq: no rows this year');
-  const closes = cur.map(o => parseFloat(o.Close));
-  const last = closes[closes.length - 1], high = Math.max(...closes);
-  const pts = cur.map(o => [o.Date, +(((parseFloat(o.Close) / base) - 1) * 100).toFixed(2)]);
-  return { value: +last.toFixed(2), ytd: +(((last / base) - 1) * 100).toFixed(2), fromHigh: +(((last / high) - 1) * 100).toFixed(2), asOf: cur[cur.length - 1].Date, series: downsample(pts) };
+// S&P 500 daily closes. Tries FRED (no key), then Yahoo. Returns level, YTD %, distance from the year's high and a YTD series.
+async function closes() {
+  const y = new Date().getUTCFullYear();
+  try {
+    const r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=${y - 1}-12-15`);
+    if (!r.ok) throw new Error('FRED HTTP ' + r.status);
+    const rows = parseCsv(await r.text()).map(o => [o.observation_date || o.DATE, parseFloat(o.SP500)]).filter(o => o[0] && Number.isFinite(o[1]));
+    if (rows.length > 5) return { rows, src: 'FRED (S&P Dow Jones Indices)', url: 'https://fred.stlouisfed.org/series/SP500' };
+    throw new Error('FRED: too few rows');
+  } catch (e) { console.log('spx FRED failed:', e.message); }
+  const r = await fetch('https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=ytd&interval=1d', { headers: { 'user-agent': 'Mozilla/5.0 (compatible; investory-bot)' } });
+  if (!r.ok) throw new Error('Yahoo HTTP ' + r.status);
+  const j = (await r.json()).chart.result[0];
+  const rows = j.timestamp.map((t, i) => [new Date(t * 1000).toISOString().slice(0, 10), j.indicators.quote[0].close[i]]).filter(o => Number.isFinite(o[1]));
+  return { rows, src: 'Yahoo Finance', url: 'https://finance.yahoo.com/quote/%5EGSPC/' };
+}
+async function spxData() {
+  const y = new Date().getUTCFullYear();
+  const { rows, src, url } = await closes();
+  const prior = rows.filter(o => o[0] < `${y}-01-01`);
+  const cur = rows.filter(o => o[0] >= `${y}-01-01`);
+  if (!cur.length) throw new Error('no rows this year');
+  const base = (prior[prior.length - 1] || cur[0])[1];
+  const vals = cur.map(o => o[1]), last = vals[vals.length - 1], high = Math.max(...vals);
+  return { value: +last.toFixed(2), ytd: +(((last / base) - 1) * 100).toFixed(2), fromHigh: +(((last / high) - 1) * 100).toFixed(2), asOf: cur[cur.length - 1][0], src, url,
+    series: downsample(cur.map(o => [o[0], +(((o[1] / base) - 1) * 100).toFixed(2)])) };
 }
 
 const data = JSON.parse(await readFile(FILE, 'utf8'));
@@ -91,10 +101,10 @@ for (const [k, path, start] of [['dfr', SERIES.dfr.path, `${y0 - 1}-12-01`], ['m
   } catch (e) { console.log(k, 'history kept:', e.message); }
 }
 try {
-  const o = await stooqIndex('^spx');
+  const o = await spxData();
   const cur = data.items.spx;
   if (!cur || o.asOf >= cur.asOf) {
-    data.items.spx = { label: 'S&P 500', value: o.value, unit: '', ytd: o.ytd, fromHigh: o.fromHigh, asOf: o.asOf, src: 'Stooq', url: 'https://stooq.com/q/?s=%5Espx', note: 'Large US companies, price index (dividends not included)' };
+    data.items.spx = { label: 'S&P 500', value: o.value, unit: '', ytd: o.ytd, fromHigh: o.fromHigh, asOf: o.asOf, src: o.src, url: o.url, note: 'Large US companies, price index (dividends not included)' };
     data.series.spx = o.series; changed = true; console.log('spx updated', o.value, o.ytd + '% YTD,', o.fromHigh + '% from high');
   }
 } catch (e) { console.log('spx kept previous value:', e.message); }
