@@ -1371,7 +1371,7 @@ function tap(){ try{ if(navigator.vibrate && navigator.vibrate(8)) return; hxL.c
 document.addEventListener('click', function(e){
   if(e.target.closest('.thead, .ah, #tabs a, #tabs button, .chip, .btn, .ibtn, .gr, a.card, .lk, .rnav a, #navback')) tap();
 }, true);
-window.addEventListener('hashchange', function(){ render(); });
+window.addEventListener('hashchange', function(){ if(window.__skipHash){ var k = window.__skipHash; window.__skipHash = null; if(k===location.hash) return; } render(); });
 render();
 /* prewarm the other main page so the first swipe is already smooth */
 function prewarm(){
@@ -1452,7 +1452,7 @@ if(window.requestIdleCallback) requestIdleCallback(function(){ setTimeout(prewar
         else window.__swiped = 0;
         setTimeout(function(){ e2.style.transition = ''; }, 30);
       };
-      location.hash = dir<0 ? '#glossary' : '#home';
+      var nh = dir<0 ? '#glossary' : '#home'; window.__skipHash = nh; location.hash = nh; render();
     }, 285);
   }
   document.addEventListener('touchend', end, {passive:true});
