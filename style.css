@@ -1138,3 +1138,4 @@ body.searching,html:has(body.searching){background:var(--bg)}
 .gsrch.out .gs-body{opacity:0}
 .gsrch{animation:gsin .28s ease backwards}
 .gsrch.out{padding:0;border-radius:0;background:var(--bg)}
+.gsrch{animation:gsin .16s ease backwards}
