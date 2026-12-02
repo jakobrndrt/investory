@@ -1110,3 +1110,7 @@ html{background:var(--bg)}
 .tz .sayr b{font:600 .72rem var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
 .tz .sayr p{color:var(--muted);font-size:1rem;line-height:1.55}
 @media(prefers-color-scheme:dark){.tz-bg{background:rgba(0,0,0,.35)}.tz .exbox{background:rgba(var(--bgrgb),.6)}}
+
+/* v45 search = isolated page: hide everything else so keyboard/viewport quirks can't expose it */
+body.searching>*:not(#gs2){visibility:hidden;transition:visibility 0s linear .34s}
+body.searching,html:has(body.searching){background:var(--bg)}
