@@ -1317,7 +1317,7 @@ function openSearch(initial){
   el.innerHTML = '<div class="gs-body" aria-live="polite"></div><div class="gs-bar"><label class="sbox">'+ico('search',22)+'<input type="search" placeholder="Search topics, terms, tools" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Search"></label><button class="gcancel" type="button" data-x="1">Cancel</button></div>';
   var nsEl = document.querySelector('#tabs .ns'), nsR = nsEl ? nsEl.getBoundingClientRect() : null;
   document.body.appendChild(el); document.body.classList.add('searching');
-  var inp = el.querySelector('input'), bd = el.querySelector('.gs-body'); if(initial) inp.value = initial; inp.focus();
+  var inp = el.querySelector('input'), bd = el.querySelector('.gs-body'); if(initial) inp.value = initial; try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); }
   var barEl = el.querySelector('.sbox');
   function flipTo(r, dur, ease, done){
     var b = barEl.getBoundingClientRect(); if(!r || !b.width) { if(done) done(); return; }
@@ -1360,9 +1360,9 @@ function openSearch(initial){
     if(vv){
       var kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
       var kbOpen = document.activeElement === inp && kb > 80;
-      el.style.top = '0'; el.style.height = window.innerHeight + 'px'; el.style.bottom = 'auto';
+      el.style.top = vv.offsetTop + 'px'; el.style.height = vv.height + 'px'; el.style.bottom = 'auto';
       el.style.setProperty('--vt', vv.offsetTop + 'px');
-      if(kbOpen){ el.style.setProperty('--bb', (kb + 12) + 'px'); el.style.setProperty('--kbp', kb + 'px'); } else { el.style.removeProperty('--bb'); el.style.removeProperty('--kbp'); }
+      el.style.removeProperty('--kbp');
     }
   }
   place(); [120,300,600].forEach(function(t){ setTimeout(place, t); });
