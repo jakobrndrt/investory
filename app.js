@@ -1278,7 +1278,7 @@ function openZoom(slug, originEl){
   var closing = false;
   function done(reopen){ document.body.classList.remove('zooming'); el.remove(); if(reopen && back) openSearch(back); }
   function close(fromDrag){
-    if(closing) return; closing = true; el.classList.add('out');
+    if(closing) return; closing = true; el.classList.add('tzout'); bg.style.transition = 'opacity .25s ease'; bg.style.opacity = '0';
     var oe = originEl && originEl.isConnected ? originEl.getBoundingClientRect() : null;
     if(reduce){ setTimeout(function(){ done(true); }, 150); return; }
     if(oe && oe.width && oe.bottom>0 && oe.top<window.innerHeight && !fromDrag){

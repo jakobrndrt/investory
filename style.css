@@ -1075,22 +1075,22 @@ body.zooming{overflow:hidden}
 body.zooming #tabs{display:flex!important;opacity:0;transform:translateY(22px);pointer-events:none}
 .tz{position:fixed;inset:0;z-index:70}
 .tz-bg{position:absolute;inset:0;background:rgba(18,38,42,.38);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:opacity .4s ease}
-.tz.pre .tz-bg,.tz.out .tz-bg{opacity:0}
+.tz.pre .tz-bg,.tz.tzout .tz-bg{opacity:0}
 .tz-card{position:absolute;left:8px;right:8px;bottom:8px;top:calc(max(8px, env(safe-area-inset-top)) + 4px);background:var(--card);border-radius:34px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25);will-change:clip-path,transform;display:flex;flex-direction:column}
 .tz-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(165deg,var(--wash) 0%,transparent 38%)}
 .tz-sc{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:28px 22px calc(32px + env(safe-area-inset-bottom))}
-.tz.pre .tz-sc{opacity:0}.tz-sc{transition:opacity .35s ease .12s}.tz.out .tz-sc{opacity:0;transition-delay:0s}
+.tz.pre .tz-sc{opacity:0}.tz-sc{transition:opacity .35s ease .12s}.tz.tzout .tz-sc{opacity:0;transition-delay:0s}
 .tz-eb{font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-right:56px}
 .tz-t{font-family:var(--px);font-weight:500;font-size:clamp(1.9rem,8.5vw,2.6rem);line-height:1.08;margin:12px 0 10px;color:var(--accent)}
 .tz-p{font-size:1.1rem;line-height:1.5;margin:0 0 22px;color:var(--ink)}
 .tz-x{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:var(--rim)}
 @media(min-width:900px){.tz-card{left:50%;right:auto;width:640px;transform:translateX(-50%)}}
 @media(prefers-color-scheme:dark){.tz-bg{background:rgba(0,0,0,.5)}.tz-t{color:var(--mint)}}
-.tz.out .tz-bg{transition-duration:.25s}.tz.out .tz-sc{transition-duration:.12s}
+.tz.tzout .tz-bg{transition-duration:.25s}
 .thead .ico{color:var(--accent);transform:none!important;transition:none}
 .thead{gap:12px}.thead .tx{flex:1;min-width:0}.thead .tt{white-space:normal;overflow-wrap:anywhere}.thead .ico{flex:none}
 .thead .tt{width:auto;max-width:100%;display:block}
-.tz.out .tz-sc{opacity:1;transition:none}
+.tz.tzout .tz-sc{opacity:1;transition:none}
 html{background:var(--bg)}
 
 /* v44 calmer zoom card: flat, fewer dividers, clear hierarchy */
