@@ -371,10 +371,10 @@ function viewHome(){
   function card(){
     var g = pool[(todayIdx(pool)+off) % pool.length], key = g[0].toLowerCase(), sy = SAY[key], v = (window.TERMVIS||{})[key] || {};
     var one = v.one || g[1];
-    return '<article class="today"><div class="tlab">'+ico('zap',18)+'<span>'+(off? 'Another term' : 'Term of the day')+'</span><i>'+(off? '' : new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))+'</i></div><h1 class="tti">'+esc(g[0])+'</h1><p class="tone">'+esc(one)+'</p>'
+    return '<article class="today"><div class="tlab"><span>'+(off? 'Another term' : 'Term of the day')+'</span></div><h1 class="tti">'+esc(g[0])+'</h1><p class="tone">'+esc(one)+'</p>'
       + '<div class="tsay"><div class="lab">In plain words</div><p>'+esc(sy[0])+'</p><div class="lab">Like this</div><p>'+esc(sy[1])+'</p></div>'
-      + '<a class="btn tgo" href="#glossary/'+tslug(g[0])+'">Open the full term'+ico('arrow-right',22)+'</a>'
-      + '<button class="tmore" type="button">Show me another</button></article>';
+      + '<div class="tbtns"><a class="tgo" href="#glossary/'+tslug(g[0])+'">Open term</a>'
+      + '<button class="tmore" type="button">Another</button></div></article>';
   }
   window.__todayHtml = card;
   app.innerHTML = '<div class="tick" id="mkt"></div><div id="today">'+card()+'</div>';

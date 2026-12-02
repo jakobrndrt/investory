@@ -1038,3 +1038,10 @@ body.searching #tabs{display:flex!important;opacity:0;transform:translateY(22px)
 .tfb{width:44px;height:44px;border-radius:22px}
 #botfade .bf-blur{height:calc(58px + 40px + env(safe-area-inset-bottom))}
 .gs-bar .sbox{border-radius:26px;box-shadow:var(--rim)}
+
+/* v41 quieter glass buttons on today card */
+.tbtns{display:flex;gap:10px}
+.tbtns .tgo,.tbtns .tmore{display:flex;align-items:center;justify-content:center;height:44px;margin:0;padding:0 18px;border-radius:999px;border:0;text-decoration:none;font:600 .95rem var(--sans);color:var(--accent);background:rgba(var(--cardrgb),.95);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:var(--rim);width:auto}
+.tbtns .tgo{flex:1;background:rgba(12,110,106,.08)}
+.tbtns .tmore{color:var(--muted);font-weight:500}
+@media(prefers-color-scheme:dark){.tbtns .tgo{background:rgba(43,196,168,.12);color:var(--mint)}}
