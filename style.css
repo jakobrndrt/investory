@@ -1090,3 +1090,4 @@ body.zooming #tabs{display:flex!important;opacity:0;transform:translateY(22px);p
 .thead .ico{color:var(--accent);transform:none!important;transition:none}
 .thead{gap:12px}.thead .tx{flex:1;min-width:0}.thead .tt{white-space:normal;overflow-wrap:anywhere}.thead .ico{flex:none}
 .thead .tt{width:auto;max-width:100%;display:block}
+.tz.out .tz-sc{opacity:1;transition:none}

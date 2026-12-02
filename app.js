@@ -1282,7 +1282,7 @@ function openZoom(slug, originEl){
     var oe = originEl && originEl.isConnected ? originEl.getBoundingClientRect() : null;
     if(reduce){ setTimeout(function(){ done(true); }, 150); return; }
     if(oe && oe.width && oe.bottom>0 && oe.top<window.innerHeight && !fromDrag){
-      card.style.transition = 'clip-path .28s '+EASE+', transform .28s '+EASE; card.style.clipPath = clipFrom(oe); card.style.transform = 'scale(.97)'; setTimeout(function(){ done(true); }, 285);
+      card.style.transition = 'clip-path .28s '+EASE+', transform .28s '+EASE+', opacity .18s ease-in .1s'; card.style.clipPath = clipFrom(oe); card.style.transform = 'scale(.97)'; card.style.opacity = '0'; setTimeout(function(){ done(true); }, 285);
     } else {
       card.style.transition = 'transform .26s '+EASE+', opacity .22s ease'; card.style.transform = 'translateY(' + (fromDrag? window.innerHeight : 60) + 'px) scale(.94)'; card.style.opacity = '0'; setTimeout(function(){ done(true); }, 265);
     }
