@@ -1367,11 +1367,11 @@ function openSearch(initial){
   }
   place(); [120,300,600].forEach(function(t){ setTimeout(place, t); });
   inp.addEventListener('focus', function(){ place(); setTimeout(place, 250); });
-  window.addEventListener('resize', place);
+  window.addEventListener('resize', place); window.addEventListener('scroll', place, {passive:true});
   if(vv){ vv.addEventListener('resize', place); vv.addEventListener('scroll', place); }
   function close(){
     if(el.classList.contains('out')) return;
-    window.removeEventListener('resize', place); if(vv){ vv.removeEventListener('resize', place); vv.removeEventListener('scroll', place); }
+    window.removeEventListener('resize', place); window.removeEventListener('scroll', place); if(vv){ vv.removeEventListener('resize', place); vv.removeEventListener('scroll', place); }
     document.body.classList.remove('searching'); inp.blur();
     var r = nsEl ? nsEl.getBoundingClientRect() : null;
     el.classList.add('out');
