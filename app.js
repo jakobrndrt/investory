@@ -1102,7 +1102,7 @@ function viewGlossary(){
     }
     $('#gl').innerHTML = groups.length ? groups.map(function(gr){
       return '<div class="card list"><div class="letter'+(gr.topic?' tpc':'')+'">'+esc(gr.L)+(gr.topic?'<span class="tcnt">'+gr.a.length+'</span>':'')+'</div>'+(gr.topic&&gr.d?'<p class="tdesc">'+esc(gr.d)+'</p>':'')+gr.a.map(function(g){
-        return '<div class="tacc" id="t-'+tslug(g[0])+'" data-s="'+tslug(g[0])+'"><button class="thead" aria-expanded="false"><span class="tx"><span class="tt">'+esc(g[0])+'</span><span class="tp">'+esc(g[1])+'</span></span>'+ico('plus',22)+'</button><div class="tbody"><div><div class="tin"></div></div></div></div>';
+        return '<div class="tacc" id="t-'+tslug(g[0])+'" data-s="'+tslug(g[0])+'"><button class="thead" aria-expanded="false"><span class="tx"><span class="tt">'+esc(g[0])+'</span><span class="tp">'+esc(g[1])+'</span></span>'+ico('plus',18)+'</button><div class="tbody"><div><div class="tin"></div></div></div></div>';
       }).join('')+'</div>';
     }).join('') : '<div class="nomatch">'+mascot('curious',56)+'<p class="muted">No match.</p></div>';
     buildScrub(gmode);

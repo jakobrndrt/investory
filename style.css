@@ -1114,3 +1114,13 @@ html{background:var(--bg)}
 /* v45 search = isolated page: hide everything else so keyboard/viewport quirks can't expose it */
 body.searching>*:not(#gs2){visibility:hidden;transition:visibility 0s linear .34s}
 body.searching,html:has(body.searching){background:var(--bg)}
+
+/* v46 terms list: stronger section titles, no row dividers, lighter plus */
+.card.list .letter{font-size:1.5rem;line-height:1.15;-webkit-text-stroke:.5px currentColor;padding:6px 0 8px}
+.letter.tpc{font-size:1.5rem;letter-spacing:0;align-items:center}
+.tcnt{font:500 .72rem var(--sans);color:var(--muted);background:var(--bg);border-radius:999px;padding:3px 9px;-webkit-text-stroke:0}
+.tdesc{font-size:.95rem;margin:0 0 10px;padding-bottom:6px}
+.tacc,.tacc.open+.tacc,.tacc+.tacc{border-top:0}
+.tdesc,.tdesc+.tacc{border:0}
+.thead{padding:12px 0}
+.thead .ico{color:var(--muted);opacity:.65;margin-top:4px}
