@@ -1281,7 +1281,7 @@ function openSearch(){
     barEl.style.transition = 'none'; barEl.style.transformOrigin = '0 0';
     barEl.style.transform = 'translate3d('+(nsR.left-b0.left)+'px,'+(nsR.top-b0.top)+'px,0) scale('+(nsR.width/b0.width)+','+(nsR.height/b0.height)+')';
     el.classList.add('pre'); void el.offsetWidth;
-    requestAnimationFrame(function(){ el.classList.remove('pre'); barEl.style.transition = 'transform .46s cubic-bezier(.2,1.05,.25,1)'; barEl.style.transform = ''; });
+    requestAnimationFrame(function(){ el.classList.remove('pre'); barEl.style.transition = 'transform .46s cubic-bezier(.2,1.05,.25,1), bottom .28s cubic-bezier(.3,.8,.2,1)'; barEl.style.transform = ''; });
   }
   function rank(x, q){ var t = x.t.toLowerCase(); return t.indexOf(q)===0 ? 0 : t.indexOf(q)>-1 ? 1 : 2; }
   function show(){
@@ -1306,11 +1306,14 @@ function openSearch(){
   }
   var tabsEl = document.getElementById('tabs'), vv = window.visualViewport;
   function place(){
-    /* Follow the visual viewport: iOS pans the page and shrinks the visual viewport when the keyboard opens. */
+    /* Overlay always covers the whole layout viewport (so the blur never leaves a gap);
+       only the bar and results follow the keyboard, using the visual viewport. */
     if(vv){
-      var kbOpen = document.activeElement === inp && vv.height < ((window.screen && window.screen.height) || window.innerHeight) - 150;
-      el.style.top = vv.offsetTop + 'px'; el.style.height = vv.height + 'px'; el.style.bottom = 'auto';
-      if(kbOpen) el.style.setProperty('--bb', '12px'); else el.style.removeProperty('--bb');
+      var kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      var kbOpen = document.activeElement === inp && kb > 80;
+      el.style.top = '0'; el.style.height = window.innerHeight + 'px'; el.style.bottom = 'auto';
+      el.style.setProperty('--vt', vv.offsetTop + 'px');
+      if(kbOpen) el.style.setProperty('--bb', (kb + 12) + 'px'); else el.style.removeProperty('--bb');
     }
   }
   place(); [120,300,600].forEach(function(t){ setTimeout(place, t); });
@@ -1323,7 +1326,7 @@ function openSearch(){
     document.body.classList.remove('searching'); inp.blur();
     var r = nsEl ? nsEl.getBoundingClientRect() : null;
     el.classList.add('out');
-    if(r && barEl){ var b = barEl.getBoundingClientRect(); barEl.style.transition = 'transform .34s cubic-bezier(.3,.8,.2,1)'; barEl.style.transformOrigin = '0 0'; barEl.style.transform = 'translate3d('+(r.left-b.left)+'px,'+(r.top-b.top)+'px,0) scale('+(r.width/b.width)+','+(r.height/b.height)+')'; }
+    if(r && barEl){ var b = barEl.getBoundingClientRect(); barEl.style.transition = 'transform .34s cubic-bezier(.3,.8,.2,1), bottom .28s cubic-bezier(.3,.8,.2,1)'; barEl.style.transformOrigin = '0 0'; barEl.style.transform = 'translate3d('+(r.left-b.left)+'px,'+(r.top-b.top)+'px,0) scale('+(r.width/b.width)+','+(r.height/b.height)+')'; }
     setTimeout(function(){ el.remove(); }, 340);
   }
   inp.addEventListener('input', show);
