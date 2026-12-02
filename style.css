@@ -1152,3 +1152,20 @@ body.searching,html:has(body.searching){background:var(--bg)}
 .gsrch.out{transition:opacity .3s ease .04s}
 .gcancel{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:var(--rim)}
 .gsrch .gs-bar .sbox{will-change:auto}
+
+/* v49 desktop: one centered column, centered nav, no legacy sidebar offsets */
+@media(min-width:900px){
+  #side{display:none!important}
+  #app{margin:0 auto!important;max-width:720px!important;padding:56px 24px 140px!important}
+  #app>*{max-width:none!important}
+  .tlist{max-width:none}
+  body.is-home #app{left:0!important;right:0!important;margin:0 auto!important;width:100%;padding:0 24px 110px!important}
+  #tabs{display:flex!important;position:fixed;left:0!important;right:0!important;margin:0 auto;width:max-content!important;transform:none}
+  body.searching #tabs,body.zooming #tabs{transform:translateY(22px)}
+  #gscrub{right:calc(50% - 360px - 34px)!important}
+  .today,.hsearch{max-width:none}
+}
+@media(min-width:900px){
+  .gsrch .gs-bar,.gsrch .gs-body{left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important;width:560px!important;transform:none!important;box-sizing:border-box}
+  .tz-card{left:0!important;right:0!important;margin:0 auto;width:640px!important;transform:none}
+}
