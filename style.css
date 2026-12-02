@@ -1092,3 +1092,21 @@ body.zooming #tabs{display:flex!important;opacity:0;transform:translateY(22px);p
 .thead .tt{width:auto;max-width:100%;display:block}
 .tz.out .tz-sc{opacity:1;transition:none}
 html{background:var(--bg)}
+
+/* v44 calmer zoom card: flat, fewer dividers, clear hierarchy */
+.tz-bg{background:rgba(18,38,42,.22);-webkit-backdrop-filter:none;backdrop-filter:none}
+.tz-card::before{display:none}
+.tz-card{box-shadow:0 16px 48px rgba(0,0,0,.2)}
+.tz-sc{padding:30px 24px calc(36px + env(safe-area-inset-bottom))}
+.tz-t{margin:0 56px 14px 0;font-size:clamp(1.8rem,8vw,2.4rem)}
+.tz-p{font-size:1.08rem;line-height:1.55;margin:0 0 26px}
+.tz .tin{gap:26px;padding:0}
+.tz .tin .one{display:none}
+.tz .exbox{background:var(--bg);border:0;border-radius:20px;padding:18px}
+.tz .exbox .zno{font-size:.8rem;margin-top:10px}
+.tz .say{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.tz .say>.lab{display:none}
+.tz .sayr{border:0;padding:0}
+.tz .sayr b{font:600 .72rem var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.tz .sayr p{color:var(--muted);font-size:1rem;line-height:1.55}
+@media(prefers-color-scheme:dark){.tz-bg{background:rgba(0,0,0,.35)}.tz .exbox{background:rgba(var(--bgrgb),.6)}}

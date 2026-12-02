@@ -1263,7 +1263,7 @@ function openZoom(slug, originEl){
   var back = window.__fromSearch; window.__fromSearch = null;
   var el = document.createElement('div'); el.id = 'tz'; el.className = 'tz';
   var topic = ''; 
-  el.innerHTML = '<div class="tz-bg"></div><article class="tz-card" role="dialog" aria-label="'+esc(g[0])+'"><button class="tz-x" type="button" aria-label="Close">'+ico('close',22)+'</button><div class="tz-sc"><div class="tz-eb">Term</div><h1 class="tz-t">'+esc(g[0])+'</h1><p class="tz-p">'+esc(g[1])+'</p><div class="tin">'+termBody(g)+'</div></div></article>';
+  el.innerHTML = '<div class="tz-bg"></div><article class="tz-card" role="dialog" aria-label="'+esc(g[0])+'"><button class="tz-x" type="button" aria-label="Close">'+ico('close',22)+'</button><div class="tz-sc"><h1 class="tz-t">'+esc(g[0])+'</h1><p class="tz-p">'+esc(g[1])+'</p><div class="tin">'+termBody(g)+'</div></div></article>';
   var o = originEl && originEl.getBoundingClientRect ? originEl.getBoundingClientRect() : null;
   if(!o || !o.width) o = {left:window.innerWidth/2-60, right:window.innerWidth/2+60, top:window.innerHeight/2-30, bottom:window.innerHeight/2+30, width:120, height:60};
   document.body.appendChild(el); document.body.classList.add('zooming');
