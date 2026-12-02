@@ -2,7 +2,7 @@
 @font-face{font-family:"Inter";src:url(Inter.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter";src:url(Inter-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
-  --bgrgb:246,241,231;--washrgb:227,243,240;--mo:#12262A;--mf:#D3F0E9;--ml:#0C6E6A;--me:#12262A;--mc:#F2B8A0;--bg:#F6F1E7;--card:#FFFBF2;--ink:#12262A;--muted:#556866;--line:#EAE3D2;--sand:#EAE3D2;
+  --bgrgb:246,241,231;--washrgb:227,243,240;--mo:#12262A;--mf:#D3F0E9;--ml:#0C6E6A;--me:#12262A;--mc:#F2B8A0;--bg:#F6F1E7;--card:#FFFBF2;--cardrgb:255,251,242;--ink:#12262A;--muted:#556866;--line:#EAE3D2;--sand:#EAE3D2;
   --accent:#0C6E6A;--accent-ink:#FFFBF2;--accent-soft:#D3F0E9;--mint:#2BC4A8;--hi:#8FE6D2;--wash:#E3F3F0;
   --warm:#A8431F;--warm-soft:#F6E3D8;--info:#3F6460;--info-soft:#E3F3F0;
   --good:#1d7a46;--bad:#A8431F;
@@ -1003,3 +1003,18 @@ body.scrubbing #app{filter:blur(3px);transition:filter .15s}
   -webkit-mask-image:linear-gradient(to top,#000 35%,transparent);mask-image:linear-gradient(to top,#000 35%,transparent)}
 body.is-home #botfade,body.reading #botfade,body.searching #botfade{display:none}
 @media(min-width:900px){#botfade{display:none}}
+
+/* v38 smoother search + translucent navbar */
+#tabs{transition:transform .34s cubic-bezier(.3,.8,.2,1),opacity .25s ease}
+body.searching #tabs{display:flex!important;opacity:0;transform:translateY(22px);pointer-events:none}
+.gsrch{animation:gsin .3s ease both}
+@keyframes gsin{from{opacity:0}to{opacity:1}}
+.gsrch.out{opacity:0;transition:opacity .3s ease .05s;pointer-events:none;animation:none}
+.gsrch.pre .sbox>*{opacity:0}
+.gsrch .sbox>*{transition:opacity .3s ease .12s}
+.gsrch .gs-body .card{animation:pgin .32s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-color-scheme:dark){:root{--cardrgb:21,36,39}}
+#tabs .seg2,#tabs .ns{background:rgba(var(--cardrgb),.5);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
+#botfade .bf-solid{display:none}
+#botfade .bf-blur{bottom:0;height:calc(84px + 40px + env(safe-area-inset-bottom));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  background:linear-gradient(to top,rgba(var(--bgrgb),.9),rgba(var(--bgrgb),0));-webkit-mask-image:linear-gradient(to top,#000 55%,transparent);mask-image:linear-gradient(to top,#000 55%,transparent)}
