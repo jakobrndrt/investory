@@ -1045,3 +1045,27 @@ body.searching #tabs{display:flex!important;opacity:0;transform:translateY(22px)
 .tbtns .tgo{flex:1;background:rgba(12,110,106,.08)}
 .tbtns .tmore{color:var(--muted);font-weight:500}
 @media(prefers-color-scheme:dark){.tbtns .tgo{background:rgba(43,196,168,.12);color:var(--mint)}}
+
+/* v42 search = its own page: input on top, Cancel, live results */
+.gsrch,.gsrch.has{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;z-index:50}
+.gsrch .gs-bar{position:absolute;left:0;right:0;top:0;bottom:auto;display:flex;align-items:center;gap:12px;padding:calc(max(10px, env(safe-area-inset-top)) + 6px) 16px 10px;background:var(--bg);z-index:2;transition:none}
+.gsrch .gs-bar .sbox{flex:1;min-width:0;margin:0;height:44px;padding:0 14px;gap:8px;border-radius:22px;background:var(--glass);box-shadow:var(--rim)}
+.gsrch .sbox input{font-size:16px}
+.gcancel{flex:none;border:0;background:none;color:var(--accent);font:500 1rem var(--sans);padding:10px 2px;transition:opacity .3s ease .12s}
+.gsrch.pre .gcancel{opacity:0}
+.gsrch .gs-body{position:absolute;left:0;right:0;top:calc(max(10px, env(safe-area-inset-top)) + 6px + 44px + 10px);bottom:0;max-height:none!important;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px calc(var(--kbp,0px) + 24px);transition:none}
+.gsec{margin-bottom:18px}
+.gslab{font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 4px}
+.gsec .gr{display:flex;align-items:center;gap:10px;padding:12px 4px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.gsec .gr:last-child{border-bottom:0}
+.gsec .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gsec .grow b{font-weight:600}
+.gsec .grow small{color:var(--muted);line-height:1.4}
+.gsec mark{background:rgba(43,196,168,.28);color:inherit;border-radius:4px;padding:0 1px}
+.gsec .ico{color:var(--muted);flex:none}
+.gs-none{padding:24px 4px;text-align:center}
+.gsrch .gs-body .card{animation:none}
+.gsrch .gs-body{display:block;flex-direction:row;gap:0;width:auto;max-width:none;margin:0;transform:none}
+.gsrch .gs-bar{transform:none;width:auto}
+@media(min-width:900px){.gsrch .gs-bar,.gsrch .gs-body{left:50%;right:auto;width:560px;transform:translateX(-50%)}}
+.gsec .gr{border-top:0}.gsec .gr+.gr{border-top:1px solid var(--line);border-bottom:0}

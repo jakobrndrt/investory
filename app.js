@@ -346,7 +346,7 @@ function bindSearch(){
     var hits = IDX.filter(function(x){ return x.t.toLowerCase().indexOf(q)>-1 || x.d.toLowerCase().indexOf(q)>-1; });
     hits.sort(function(a,b){ return rank(a,q)-rank(b,q); });
     box.innerHTML = hits.length ? hits.slice(0,8).map(function(x){
-      return '<a href="'+x.h+'"'+(x.q?' data-q="'+esc(x.q)+'"':'')+'><span class="k">'+x.k+'</span><span class="grow"><b>'+esc(x.t)+'</b><small>'+esc(x.d.length>90?x.d.slice(0,88)+'…':x.d)+'</small></span>'+ico('chevron-right',20)+'</a>';
+      return '<a href="'+x.h+'"'+(x.q?' data-q="'+esc(x.q)+'"':'')+'><span class="k">'+x.k+'</span><span class="grow"><b>'+hl(x.t,q)+'</b><small>'+esc(x.d.length>90?x.d.slice(0,88)+'…':x.d)+'</small></span>'+ico('chevron-right',20)+'</a>';
     }).join('') : '<p class="muted" style="padding:10px 6px">No match.</p>';
   });
   box.addEventListener('click', function(e){ var a = e.target.closest('a[data-q]'); if(a) window.__open = a.dataset.q; });
@@ -1266,11 +1266,11 @@ function openSearch(){
   var ex = document.getElementById('gs2'); if(ex && ex.classList.contains('out')){ ex.remove(); ex = null; } if(ex){ ex.querySelector('input').focus(); return; }
   if(!SIDX) SIDX = searchIndex();
   var el = document.createElement('div'); el.id = 'gs2'; el.className = 'gsrch';
-  el.innerHTML = '<div class="gs-body" aria-live="polite"></div><div class="gs-bar"><label class="sbox">'+ico('search',24)+'<input type="search" placeholder="Search topics, terms, tools" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Search"><button class="xbtn" type="button" data-x="1" aria-label="Close search">'+ico('close',22)+'</button></label></div>';
+  el.innerHTML = '<div class="gs-body" aria-live="polite"></div><div class="gs-bar"><label class="sbox">'+ico('search',22)+'<input type="search" placeholder="Search topics, terms, tools" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Search"></label><button class="gcancel" type="button" data-x="1">Cancel</button></div>';
   var nsEl = document.querySelector('#tabs .ns'), nsR = nsEl ? nsEl.getBoundingClientRect() : null;
   document.body.appendChild(el); document.body.classList.add('searching');
   var inp = el.querySelector('input'), bd = el.querySelector('.gs-body'); inp.focus();
-  var barEl = el.querySelector('.gs-bar');
+  var barEl = el.querySelector('.sbox');
   function flipTo(r, dur, ease, done){
     var b = barEl.getBoundingClientRect(); if(!r || !b.width) { if(done) done(); return; }
     barEl.style.transformOrigin = '0 0';
@@ -1283,6 +1283,7 @@ function openSearch(){
     el.classList.add('pre'); void el.offsetWidth;
     requestAnimationFrame(function(){ el.classList.remove('pre'); barEl.style.transition = 'transform .46s cubic-bezier(.2,1.05,.25,1), bottom .28s cubic-bezier(.3,.8,.2,1)'; barEl.style.transform = ''; });
   }
+  function hl(t,q){ var i = t.toLowerCase().indexOf(q); if(i<0) return esc(t); return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length)); }
   function rank(x, q){ var t = x.t.toLowerCase(); return t.indexOf(q)===0 ? 0 : t.indexOf(q)>-1 ? 1 : 2; }
   function show(){
     var q = inp.value.toLowerCase().trim();
@@ -1297,11 +1298,11 @@ function openSearch(){
     names.forEach(function(k){ G[k].sort(function(a,b){ return rank(a,q)-rank(b,q); }); });
     names.sort(function(a,b){ return rank(G[a][0],q)-rank(G[b][0],q); });
     bd.innerHTML = names.length ? names.map(function(k){
-      return '<div class="card list"><div class="letter">'+k+'</div>'+G[k].slice(0,5).map(function(x){
+      return '<div class="gsec"><div class="gslab">'+k+'</div>'+G[k].slice(0,8).map(function(x){
         var d = x.s || x.d;
-        return '<a class="gr" href="'+x.h+'"'+(x.q?' data-t="'+esc(x.q)+'"':'')+'><span class="grow"><b>'+esc(x.t)+'</b><small>'+esc(d.length>110?d.slice(0,108)+'…':d)+'</small></span>'+ico('chevron-right',20)+'</a>';
+        return '<a class="gr" href="'+x.h+'"'+(x.q?' data-t="'+esc(x.q)+'"':'')+'><span class="grow"><b>'+hl(x.t,q)+'</b><small>'+hl(d.length>110?d.slice(0,108)+'…':d,q)+'</small></span>'+ico('chevron-right',20)+'</a>';
       }).join('')+'</div>';
-    }).join('') : '<div class="card list gs-none">'+mascot('curious',48)+'<p class="muted">No match for “'+esc(inp.value.trim())+'”.</p></div>';
+    }).join('') : '<div class="gs-none"><p class="muted">No match for “'+esc(inp.value.trim())+'”.</p></div>';
     el.classList.add('has');
   }
   var tabsEl = document.getElementById('tabs'), vv = window.visualViewport;
@@ -1313,7 +1314,7 @@ function openSearch(){
       var kbOpen = document.activeElement === inp && kb > 80;
       el.style.top = '0'; el.style.height = window.innerHeight + 'px'; el.style.bottom = 'auto';
       el.style.setProperty('--vt', vv.offsetTop + 'px');
-      if(kbOpen) el.style.setProperty('--bb', (kb + 12) + 'px'); else el.style.removeProperty('--bb');
+      if(kbOpen){ el.style.setProperty('--bb', (kb + 12) + 'px'); el.style.setProperty('--kbp', kb + 'px'); } else { el.style.removeProperty('--bb'); el.style.removeProperty('--kbp'); }
     }
   }
   place(); [120,300,600].forEach(function(t){ setTimeout(place, t); });
