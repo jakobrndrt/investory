@@ -1109,10 +1109,8 @@ function viewGlossary(){
   }
   function openTerm(slug, scroll){
     var el = document.getElementById('t-'+slug); if(!el) return;
-    if(el.getAttribute('data-ready')!=='1'){ var g = findTerm(slug); if(g) el.querySelector('.tin').innerHTML = termBody(g); el.setAttribute('data-ready','1'); }
-    $$('.tacc.open').forEach(function(o){ if(o!==el){ o.classList.remove('open'); o.querySelector('.thead').setAttribute('aria-expanded','false'); } });
-    el.classList.add('open'); el.querySelector('.thead').setAttribute('aria-expanded','true');
-    setTimeout(function(){ var r = el.getBoundingClientRect(); if(scroll || r.top<8) window.scrollTo({top:window.scrollY+r.top-16, behavior:'smooth'}); }, 290);
+    if(scroll){ var r0 = el.getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY + r0.top - window.innerHeight/3)); }
+    openZoom(slug, el.querySelector('.thead') || el);
   }
   function openFilter(){
     var old = $('#sheet'); if(old) old.remove();
@@ -1149,9 +1147,7 @@ function viewGlossary(){
   app.onclick = function(e){
     var h = e.target.closest('.thead');
     if(h){
-      var el = h.parentNode;
-      if(el.classList.contains('open')){ el.classList.remove('open'); h.setAttribute('aria-expanded','false'); }
-      else openTerm(el.getAttribute('data-s'), false);
+      openZoom(h.parentNode.getAttribute('data-s'), h);
       return;
     }
     var o = e.target.closest('[data-open]');
@@ -1262,6 +1258,57 @@ function buildSide(tab, h){
 }
 
 var SIDX = null;
+function openZoom(slug, originEl){
+  var g = findTerm(slug); if(!g || document.getElementById('tz')) return;
+  var el = document.createElement('div'); el.id = 'tz'; el.className = 'tz';
+  var topic = ''; 
+  el.innerHTML = '<div class="tz-bg"></div><article class="tz-card" role="dialog" aria-label="'+esc(g[0])+'"><button class="tz-x" type="button" aria-label="Close">'+ico('close',22)+'</button><div class="tz-sc"><div class="tz-eb">Term</div><h1 class="tz-t">'+esc(g[0])+'</h1><p class="tz-p">'+esc(g[1])+'</p><div class="tin">'+termBody(g)+'</div></div></article>';
+  var o = originEl && originEl.getBoundingClientRect ? originEl.getBoundingClientRect() : null;
+  if(!o || !o.width) o = {left:window.innerWidth/2-60, right:window.innerWidth/2+60, top:window.innerHeight/2-30, bottom:window.innerHeight/2+30, width:120, height:60};
+  document.body.appendChild(el); document.body.classList.add('zooming');
+  var card = el.querySelector('.tz-card'), sc = el.querySelector('.tz-sc'), bg = el.querySelector('.tz-bg');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clipFrom(r){ var c = card.getBoundingClientRect(); return 'inset('+Math.max(0,r.top-c.top)+'px '+Math.max(0,c.right-r.right)+'px '+Math.max(0,c.bottom-r.bottom)+'px '+Math.max(0,r.left-c.left)+'px round 18px)'; }
+  var EASE = 'cubic-bezier(.2,.9,.25,1)';
+  if(!reduce){
+    card.style.transition = 'none'; card.style.clipPath = clipFrom(o); card.style.transform = 'scale(.97)'; el.classList.add('pre'); void card.offsetWidth;
+    requestAnimationFrame(function(){ el.classList.remove('pre'); card.style.transition = 'clip-path .5s '+EASE+', transform .5s '+EASE; card.style.clipPath = 'inset(0 0 0 0 round 34px)'; card.style.transform = 'none'; });
+  }
+  var closing = false;
+  function done(){ document.body.classList.remove('zooming'); el.remove(); }
+  function close(fromDrag){
+    if(closing) return; closing = true; el.classList.add('out');
+    var oe = originEl && originEl.isConnected ? originEl.getBoundingClientRect() : null;
+    if(reduce){ setTimeout(done, 200); return; }
+    if(oe && oe.width && oe.bottom>0 && oe.top<window.innerHeight && !fromDrag){
+      card.style.transition = 'clip-path .42s '+EASE+', transform .42s '+EASE; card.style.clipPath = clipFrom(oe); card.style.transform = 'scale(.97)'; setTimeout(done, 430);
+    } else {
+      card.style.transition = 'transform .38s '+EASE+', opacity .3s ease'; card.style.transform = 'translateY(' + (fromDrag? window.innerHeight : 60) + 'px) scale(.94)'; card.style.opacity = '0'; setTimeout(done, 390);
+    }
+  }
+  el.addEventListener('click', function(e){
+    if(e.target.closest('.tz-x') || e.target === el || e.target === bg){ close(); return; }
+    var op = e.target.closest('[data-open]'); if(op){ var sl = op.getAttribute('data-open'); done(); openZoom(sl, null); return; }
+    var a = e.target.closest('a[href^="#"]'); if(a){ done(); }
+  });
+  document.addEventListener('keydown', function esc2(e){ if(!document.getElementById('tz')){ document.removeEventListener('keydown', esc2); return; } if(e.key==='Escape') close(); });
+  /* swipe down to dismiss */
+  var y0 = 0, dy = 0, drag = false, t0 = 0;
+  card.addEventListener('touchstart', function(e){ if(e.touches.length!==1 || closing) return; y0 = e.touches[0].clientY; dy = 0; drag = false; t0 = Date.now(); card.style.transition = 'none'; }, {passive:true});
+  card.addEventListener('touchmove', function(e){
+    if(closing) return; var d = e.touches[0].clientY - y0;
+    if(!drag){ if(d>6 && sc.scrollTop<=0) drag = true; else return; }
+    dy = Math.max(0, d); if(e.cancelable) e.preventDefault();
+    var k = Math.min(1, dy/500); card.style.transform = 'translateY('+dy*0.9+'px) scale('+(1-k*0.08)+')'; card.style.borderRadius = (34 + k*10)+'px'; bg.style.opacity = String(1-k*0.9);
+  }, {passive:false});
+  function endDrag(){
+    if(!drag) return; drag = false;
+    var v = dy/Math.max(1, Date.now()-t0);
+    if(dy>120 || v>0.6){ close(true); }
+    else { card.style.transition = 'transform .35s '+EASE+', border-radius .35s ease'; card.style.transform = 'none'; card.style.borderRadius = ''; bg.style.opacity = ''; }
+  }
+  card.addEventListener('touchend', endDrag, {passive:true}); card.addEventListener('touchcancel', endDrag, {passive:true});
+}
 function openSearch(){
   var ex = document.getElementById('gs2'); if(ex && ex.classList.contains('out')){ ex.remove(); ex = null; } if(ex){ ex.querySelector('input').focus(); return; }
   if(!SIDX) SIDX = searchIndex();
@@ -1350,6 +1397,11 @@ function openSearch(){
   });
   show();
 }
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a.tgo'); if(!a) return;
+  var m = (a.getAttribute('href')||'').match(/^#glossary\/(.+)$/); if(!m) return;
+  e.preventDefault(); openZoom(m[1], a.closest('.today') || a);
+});
 function goSearch(){ var ex = document.getElementById('gs2'); if(ex && !ex.classList.contains('out')){ ex.querySelector('[data-x]').click(); return; } openSearch(); }
 function goSearchOld(){ window.__focusSearch = true; if((location.hash||'#home')==='#home' || !location.hash) render(true); else location.hash = '#home'; }
 document.addEventListener('click', function(e){
@@ -1373,7 +1425,7 @@ applyNav();
 function render(keep){
   var y = window.scrollY;
   var h = (location.hash||'#home').slice(1) || 'home';
-  if(keep!==true){ var sh0 = document.getElementById('sheet'); if(sh0) sh0.remove(); var gs0 = document.getElementById('gs2'); if(gs0){ gs0.remove(); document.body.classList.remove('searching'); } }
+  if(keep!==true){ var sh0 = document.getElementById('sheet'); if(sh0) sh0.remove(); var tz0 = document.getElementById('tz'); if(tz0){ tz0.remove(); document.body.classList.remove('zooming'); } var gs0 = document.getElementById('gs2'); if(gs0){ gs0.remove(); document.body.classList.remove('searching'); } }
   var pageKey = h.split('.')[0], samePage = (pageKey === window.__pk) && keep!==true;
   window.__pk = pageKey;
   var want = h==='home' ? 'home' : (h==='glossary' && !window.__open ? 'glossary' : '');
@@ -1490,7 +1542,7 @@ if(window.requestIdleCallback) requestIdleCallback(function(){ setTimeout(prewar
   }
   document.addEventListener('touchstart', function(e){
     st = 0; el = document.getElementById('app');
-    if(e.touches.length!==1 || !route() || !el || document.getElementById('gs2') || document.getElementById('msheet')) return;
+    if(e.touches.length!==1 || !route() || !el || document.getElementById('gs2') || document.getElementById('tz') || document.getElementById('msheet')) return;
     if(e.target.closest && e.target.closest('.tk, .mtabs, input, textarea, #tabs, .tbar, #gscrub')) return;
     var t = e.touches[0]; x0 = lastX = t.clientX; y0 = t.clientY; lastT = Date.now(); vel = 0; st = 1; kill();
   }, {passive:true});
