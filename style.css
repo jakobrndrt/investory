@@ -1023,3 +1023,18 @@ body.searching #tabs{display:flex!important;opacity:0;transform:translateY(22px)
 .gsrch{position:fixed;left:0;right:0;top:0;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .gs-bar{transition:bottom .28s cubic-bezier(.3,.8,.2,1)}
 .gs-body{transition:bottom .28s cubic-bezier(.3,.8,.2,1);max-height:calc(100% - var(--bb) - 66px - var(--vt,0px) - max(16px, env(safe-area-inset-top)))!important}
+
+/* v40 iOS glass controls: Safari-sized, capsule, 95% fill + blur, light rim top and bottom */
+:root{--glass:rgba(var(--cardrgb),.95);--rim:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1.5px 0 rgba(255,255,255,.6),0 0 0 .5px rgba(18,38,42,.09),0 6px 22px rgba(18,38,42,.10)}
+@media(prefers-color-scheme:dark){:root{--rim:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 -1.5px 0 rgba(255,255,255,.07),0 0 0 .5px rgba(255,255,255,.07),0 8px 24px rgba(0,0,0,.45)}}
+#tabs .seg2,#tabs .ns,.gmode,.tfb:not(.pri){background:var(--glass)!important;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:var(--rim)!important}
+#tabs{gap:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
+#tabs .seg2{height:48px;padding:4px;gap:0;border-radius:24px;box-sizing:border-box}
+#tabs .seg2::before{left:4px;top:4px;width:56px;height:40px;border-radius:20px;transform:translateX(calc(var(--p,0)*56px))}
+#tabs .seg2 a{width:56px;height:40px;border-radius:20px}
+#tabs .ns{height:48px;border-radius:24px;padding:0 18px;gap:8px}
+.gmode{padding:3px;gap:0;border-radius:22px;height:44px;box-sizing:border-box}
+.gmode button{width:50px;height:38px;border-radius:19px}
+.tfb{width:44px;height:44px;border-radius:22px}
+#botfade .bf-blur{height:calc(58px + 40px + env(safe-area-inset-bottom))}
+.gs-bar .sbox{border-radius:26px;box-shadow:var(--rim)}
