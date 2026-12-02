@@ -1017,7 +1017,7 @@ body.searching #tabs{display:flex!important;opacity:0;transform:translateY(22px)
 #tabs .seg2,#tabs .ns{background:rgba(var(--cardrgb),.5);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
 #botfade .bf-solid{display:none}
 #botfade .bf-blur{bottom:0;height:calc(84px + 40px + env(safe-area-inset-bottom));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  background:linear-gradient(to top,rgba(var(--bgrgb),.9),rgba(var(--bgrgb),0));-webkit-mask-image:linear-gradient(to top,#000 55%,transparent);mask-image:linear-gradient(to top,#000 55%,transparent)}
+  background:linear-gradient(to top,rgba(var(--bgrgb),1) 0,rgba(var(--bgrgb),.96) 28%,rgba(var(--bgrgb),0));-webkit-mask-image:linear-gradient(to top,#000 55%,transparent);mask-image:linear-gradient(to top,#000 55%,transparent)}
 
 /* v39 search overlay: full cover, bar follows keyboard smoothly */
 .gsrch{position:fixed;left:0;right:0;top:0;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
@@ -1091,3 +1091,4 @@ body.zooming #tabs{display:flex!important;opacity:0;transform:translateY(22px);p
 .thead{gap:12px}.thead .tx{flex:1;min-width:0}.thead .tt{white-space:normal;overflow-wrap:anywhere}.thead .ico{flex:none}
 .thead .tt{width:auto;max-width:100%;display:block}
 .tz.out .tz-sc{opacity:1;transition:none}
+html{background:var(--bg)}
