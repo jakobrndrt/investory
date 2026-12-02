@@ -1139,3 +1139,16 @@ body.searching,html:has(body.searching){background:var(--bg)}
 .gsrch{animation:gsin .28s ease backwards}
 .gsrch.out{padding:0;border-radius:0;background:var(--bg)}
 .gsrch{animation:gsin .16s ease backwards}
+
+/* v48 compact nav: switcher + icon-only search; search page elements share one motion */
+#tabs{justify-content:center;gap:10px}
+#tabs .ns{flex:none;width:48px;height:48px;padding:0;gap:0;border-radius:50%;justify-content:center;color:var(--ink)}
+#tabs .ns b{display:none}
+#tabs .ns .ico{width:22px;height:22px}
+.gsrch .gs-bar .sbox,.gsrch .gcancel{animation:gsup .4s cubic-bezier(.32,.72,0,1) backwards}
+@keyframes gsup{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+.gsrch .gs-bar .sbox,.gsrch .gcancel{transition:opacity .22s ease,transform .3s cubic-bezier(.32,.72,0,1)}
+.gsrch.out .gs-bar .sbox,.gsrch.out .gcancel{opacity:0;transform:translate3d(0,14px,0)}
+.gsrch.out{transition:opacity .3s ease .04s}
+.gcancel{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:var(--rim)}
+.gsrch .gs-bar .sbox{will-change:auto}
