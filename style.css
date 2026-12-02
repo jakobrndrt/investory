@@ -1001,7 +1001,7 @@ body.scrubbing #app{filter:blur(3px);transition:filter .15s}
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   background:linear-gradient(to top,rgba(var(--bgrgb),.85),rgba(var(--bgrgb),0));
   -webkit-mask-image:linear-gradient(to top,#000 35%,transparent);mask-image:linear-gradient(to top,#000 35%,transparent)}
-body.is-home #botfade,body.reading #botfade,body.searching #botfade{display:none}
+body.reading #botfade,body.searching #botfade{display:none}
 @media(min-width:900px){#botfade{display:none}}
 
 /* v38 smoother search + translucent navbar */

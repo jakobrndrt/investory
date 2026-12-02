@@ -1064,7 +1064,7 @@ function viewGlossary(){
   var T = allTerms(), AT = window.ASSET_TYPES || [];
   tf.gen = true;
   app.innerHTML = '<div class="eyebrow">Reference</div><h1>Terms</h1>'
-   + '<div class="tbar" id="tbar"><div class="fcount" id="gc"></div><div class="gmode" id="gmode" role="tablist"><button data-m="topic" role="tab" aria-label="Group by topic" title="By topic">'+ico('layout-columns',22)+'</button><button data-m="az" role="tab" aria-label="Sort A to Z" title="A to Z">'+ico('notes',22)+'</button></div><button class="tfb" id="gfb" aria-label="Filter terms" title="Filter">'+ico('sliders',22)+'</button></div>'
+   + '<div class="tbar" id="tbar"><div class="fcount" id="gc"></div><div class="gmode" id="gmode" role="tablist"><button data-m="topic" role="tab" aria-label="Group by topic" title="By topic">'+ico('layout-columns',22)+'</button><button data-m="az" role="tab" aria-label="Sort A to Z" title="A to Z">'+ico('notes',22)+'</button></div></div>'
    + '<div id="gl" class="tlist"></div>';
   var gmode = store.get('gmode','topic');
   function filtered(){ return !!(tf.sel.length || tf.ctx); }
@@ -1081,7 +1081,7 @@ function viewGlossary(){
     var names = tf.sel.map(function(k){ var a = AT.filter(function(x){ return x.k===k; })[0]; return a?a.l:''; });
     if(tf.ctx) names.unshift('In context');
     $('#gc').textContent = items.length+(items.length===1?' term':' terms')+(names.length?' · '+names.join(', '):'');
-    $('#gfb').classList.toggle('pri', filtered());
+    var gfbEl = document.getElementById('gfb'); if(gfbEl) gfbEl.classList.toggle('pri', filtered());
     var groups = [], cur = null;
     Array.prototype.forEach.call(document.querySelectorAll('#gmode button'), function(b){ var on = b.dataset.m===gmode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on?'true':'false'); });
     if(gmode==='topic' && window.TERMTOPICS){
@@ -1138,7 +1138,6 @@ function viewGlossary(){
   }
   var openSlug = window.__open; window.__open = '';
   draw();
-  $('#gfb').addEventListener('click', openFilter);
   (function(){ var tb = document.getElementById('tbar'); if(!tb) return;
     function chk(){ var t = document.getElementById('tbar'); if(!t) return; t.classList.toggle('stuck', t.getBoundingClientRect().top <= 1 && window.scrollY > 40); }
     window.addEventListener('scroll', chk, {passive:true}); chk(); })();
@@ -1325,6 +1324,7 @@ function openSearch(initial){
     barEl.style.transform = 'translate3d('+(r.left-b.left)+'px,'+(r.top-b.top)+'px,0) scale('+(r.width/b.width)+','+(r.height/b.height)+')';
   }
   var SEASE = 'cubic-bezier(.32,.72,0,1)';
+  inp.style.caretColor = 'transparent'; setTimeout(function(){ inp.style.caretColor = ''; }, 460);
   function hl(t,q){ var i = t.toLowerCase().indexOf(q); if(i<0) return esc(t); return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length)); }
   function rank(x, q){ var t = x.t.toLowerCase(); return t.indexOf(q)===0 ? 0 : t.indexOf(q)>-1 ? 1 : 2; }
   function show(){
