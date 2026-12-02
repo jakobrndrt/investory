@@ -1124,3 +1124,17 @@ body.searching,html:has(body.searching){background:var(--bg)}
 .tdesc,.tdesc+.tacc{border:0}
 .thead{padding:12px 0}
 .thead .ico{color:var(--muted);opacity:.65;margin-top:4px}
+
+/* v47 smoother search motion: translate-only morph, softer fades */
+.gsrch{animation:gsin .28s ease both}
+.gsrch.pre .sbox>*{opacity:1}
+.gsrch .sbox>*{transition:none}
+.gsrch.out{opacity:0;transition:opacity .34s ease;pointer-events:none;animation:none}
+.gsrch .gs-bar{will-change:auto}
+.gsrch .sbox{will-change:transform}
+.gsrch .gcancel{transition:opacity .3s ease .08s}
+.gsrch.out .gcancel{opacity:0;transition:opacity .15s ease}
+.gsrch .gs-body{transition:opacity .2s ease}
+.gsrch.out .gs-body{opacity:0}
+.gsrch{animation:gsin .28s ease backwards}
+.gsrch.out{padding:0;border-radius:0;background:var(--bg)}
