@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-01",
-  "term": "Smart beta (factor investing)",
-  "definition": "A rules-based fund approach that tilts a portfolio toward traits such as value, size, momentum, quality or low volatility instead of weighting by company size.",
-  "plain": "A rules-based fund that tilts towards a trait like value or size.",
-  "metaphor": "A recipe that leans on one flavour, such as spicy or sweet.",
+  "date": "2026-12-03",
+  "term": "Round-ups",
+  "definition": "A feature that rounds card or bank spending up and invests the difference.",
+  "plain": "Rounding purchases up and investing the difference.",
+  "metaphor": "Dropping the change into a jar every time you pay.",
   "field": {
-    "label": "Fitness",
-    "text": "a plan that targets one muscle group over the others."
+    "label": "Cafés",
+    "text": "tipping by rounding up the bill."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/smart-beta-factor-investing"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/round-ups"
 }

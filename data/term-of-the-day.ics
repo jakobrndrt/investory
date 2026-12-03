@@ -6,36 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261201-smart-beta-factor-investing@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:Term of the day: Smart beta (factor investing)
-DESCRIPTION:A rules-based fund that tilts towards a trait like value or size.\n\nMetaphor: A recipe that leans on one flavour\, such as spicy or sweet.\n\nhttps://jakobrndrt.github.io/investory/#glossary/smart-beta-factor-investing
-URL:https://jakobrndrt.github.io/investory/#glossary/smart-beta-factor-investing
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Smart beta (factor investing)
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:20261202-safeguarding-e-money@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261202
-DTEND;VALUE=DATE:20261203
-SUMMARY:Term of the day: Safeguarding (e-money)
-DESCRIPTION:Rules that keep payment firms’ customer money separate.\n\nMetaphor: A separate vault for customer money\, not a deposit.\n\nhttps://jakobrndrt.github.io/investory/#glossary/safeguarding-e-money
-URL:https://jakobrndrt.github.io/investory/#glossary/safeguarding-e-money
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Safeguarding (e-money)
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261203-round-ups@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261203
@@ -5477,6 +5447,36 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Zero-coupon bond
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271201-investment-grade@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:Term of the day: Investment grade
+DESCRIPTION:A bond with a relatively high rating\, though not risk-free.\n\nMetaphor: The top half of the report card.\n\nhttps://jakobrndrt.github.io/investory/#glossary/investment-grade
+URL:https://jakobrndrt.github.io/investory/#glossary/investment-grade
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Investment grade
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271202-time-weighted-return-twr@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:Term of the day: Time-weighted return (TWR)
+DESCRIPTION:The fund’s return\, ignoring when money was added or taken out.\n\nMetaphor: The car’s performance\, ignoring when passengers got in.\n\nhttps://jakobrndrt.github.io/investory/#glossary/time-weighted-return-twr
+URL:https://jakobrndrt.github.io/investory/#glossary/time-weighted-return-twr
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Time-weighted return (TWR)
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
