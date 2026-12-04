@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261203-round-ups@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261203
-DTEND;VALUE=DATE:20261204
-SUMMARY:Term of the day: Round-ups
-DESCRIPTION:Rounding purchases up and investing the difference.\n\nMetaphor: Dropping the change into a jar every time you pay.\n\nhttps://jakobrndrt.github.io/investory/#glossary/round-ups
-URL:https://jakobrndrt.github.io/investory/#glossary/round-ups
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Round-ups
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261204-cfd@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261204
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Time-weighted return (TWR)
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271203-recurring-investment-auto-invest@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+SUMMARY:Term of the day: Recurring investment (auto-invest)
+DESCRIPTION:A scheduled purchase of the same amount at regular times.\n\nMetaphor: A monthly standing order into a savings pot.\n\nhttps://jakobrndrt.github.io/investory/#glossary/recurring-investment-auto-invest
+URL:https://jakobrndrt.github.io/investory/#glossary/recurring-investment-auto-invest
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Recurring investment (auto-invest)
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

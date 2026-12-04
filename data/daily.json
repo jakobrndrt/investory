@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-03",
-  "term": "Round-ups",
-  "definition": "A feature that rounds card or bank spending up and invests the difference.",
-  "plain": "Rounding purchases up and investing the difference.",
-  "metaphor": "Dropping the change into a jar every time you pay.",
+  "date": "2026-12-04",
+  "term": "CFD",
+  "definition": "Contract for difference: a leveraged bet on price movement with no ownership of the underlying asset.",
+  "plain": "A contract that pays the price difference, often with leverage.",
+  "metaphor": "A bet on the price of something, with borrowed money.",
   "field": {
-    "label": "Cafés",
-    "text": "tipping by rounding up the bill."
+    "label": "Betting",
+    "text": "a spread bet on a price movement."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/round-ups"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/cfd"
 }
