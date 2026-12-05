@@ -1,1 +1,1 @@
-CFD: A contract that pays the price difference, often with leverage.
+Dividend: The company sends you a share of its profit in cash.

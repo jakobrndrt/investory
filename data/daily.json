@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-04",
-  "term": "CFD",
-  "definition": "Contract for difference: a leveraged bet on price movement with no ownership of the underlying asset.",
-  "plain": "A contract that pays the price difference, often with leverage.",
-  "metaphor": "A bet on the price of something, with borrowed money.",
+  "date": "2026-12-05",
+  "term": "Dividend",
+  "definition": "A cash payment from a company to its shareholders out of profits.",
+  "plain": "The company sends you a share of its profit in cash.",
+  "metaphor": "Rent from a flat you own, paid out of what the business earns.",
   "field": {
-    "label": "Betting",
-    "text": "a spread bet on a price movement."
+    "label": "Farming",
+    "text": "the harvest you take home while the orchard keeps growing."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/cfd"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/dividend"
 }

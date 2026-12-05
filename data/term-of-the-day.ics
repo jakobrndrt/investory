@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261204-cfd@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-SUMMARY:Term of the day: CFD
-DESCRIPTION:A contract that pays the price difference\, often with leverage.\n\nMetaphor: A bet on the price of something\, with borrowed money.\n\nhttps://jakobrndrt.github.io/investory/#glossary/cfd
-URL:https://jakobrndrt.github.io/investory/#glossary/cfd
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:CFD
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261205-dividend@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261205
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Recurring investment (auto-invest)
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271204-default-risk@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271205
+SUMMARY:Term of the day: Default risk
+DESCRIPTION:The risk the borrower fails to repay.\n\nMetaphor: The chance a friend does not pay you back.\n\nhttps://jakobrndrt.github.io/investory/#glossary/default-risk
+URL:https://jakobrndrt.github.io/investory/#glossary/default-risk
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Default risk
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
