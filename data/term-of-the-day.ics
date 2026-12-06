@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261205-dividend@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Term of the day: Dividend
-DESCRIPTION:The company sends you a share of its profit in cash.\n\nMetaphor: Rent from a flat you own\, paid out of what the business earns.\n\nhttps://jakobrndrt.github.io/investory/#glossary/dividend
-URL:https://jakobrndrt.github.io/investory/#glossary/dividend
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Dividend
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261206-custodian@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261206
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Default risk
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271205-structured-product@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271206
+SUMMARY:Term of the day: Structured product
+DESCRIPTION:A product built from parts\, with a payout set by a formula.\n\nMetaphor: A package made from a bond and a bet\, with a formula for the payout.\n\nhttps://jakobrndrt.github.io/investory/#glossary/structured-product
+URL:https://jakobrndrt.github.io/investory/#glossary/structured-product
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Structured product
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

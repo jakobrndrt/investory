@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-05",
-  "term": "Dividend",
-  "definition": "A cash payment from a company to its shareholders out of profits.",
-  "plain": "The company sends you a share of its profit in cash.",
-  "metaphor": "Rent from a flat you own, paid out of what the business earns.",
+  "date": "2026-12-06",
+  "term": "Custodian",
+  "definition": "A firm that holds securities on behalf of investors.",
+  "plain": "The firm that holds your investments for you.",
+  "metaphor": "The vault keeper who holds your assets for you.",
   "field": {
-    "label": "Farming",
-    "text": "the harvest you take home while the orchard keeps growing."
+    "label": "Libraries",
+    "text": "the librarian who looks after the books."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/dividend"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/custodian"
 }
