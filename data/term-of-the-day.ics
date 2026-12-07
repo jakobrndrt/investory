@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261206-custodian@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
-SUMMARY:Term of the day: Custodian
-DESCRIPTION:The firm that holds your investments for you.\n\nMetaphor: The vault keeper who holds your assets for you.\n\nhttps://jakobrndrt.github.io/investory/#glossary/custodian
-URL:https://jakobrndrt.github.io/investory/#glossary/custodian
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Custodian
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261207-extended-hours-trading@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261207
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Structured product
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271206-accumulating-acc-fund@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:Term of the day: Accumulating (Acc) fund
+DESCRIPTION:The fund keeps income and reinvests it for you.\n\nMetaphor: A snowball that keeps the snow it picks up.\n\nhttps://jakobrndrt.github.io/investory/#glossary/accumulating-acc-fund
+URL:https://jakobrndrt.github.io/investory/#glossary/accumulating-acc-fund
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Accumulating (Acc) fund
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

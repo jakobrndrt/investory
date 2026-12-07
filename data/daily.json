@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-06",
-  "term": "Custodian",
-  "definition": "A firm that holds securities on behalf of investors.",
-  "plain": "The firm that holds your investments for you.",
-  "metaphor": "The vault keeper who holds your assets for you.",
+  "date": "2026-12-07",
+  "term": "Extended-hours trading",
+  "definition": "Trading before the regular market opens or after it closes. Fewer people trade, so prices can swing more and spreads are wider.",
+  "plain": "Trading outside normal hours, usually with wider prices.",
+  "metaphor": "Shopping after the main shop is closed, when fewer people are there.",
   "field": {
-    "label": "Libraries",
-    "text": "the librarian who looks after the books."
+    "label": "Retail",
+    "text": "late-night prices at a half-empty market."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/custodian"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/extended-hours-trading"
 }
