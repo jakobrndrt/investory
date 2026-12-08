@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261207-extended-hours-trading@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:Term of the day: Extended-hours trading
-DESCRIPTION:Trading outside normal hours\, usually with wider prices.\n\nMetaphor: Shopping after the main shop is closed\, when fewer people are there.\n\nhttps://jakobrndrt.github.io/investory/#glossary/extended-hours-trading
-URL:https://jakobrndrt.github.io/investory/#glossary/extended-hours-trading
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Extended-hours trading
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261208-maturity@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261208
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Accumulating (Acc) fund
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271207-ongoing-charges-figure-ocf@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
+SUMMARY:Term of the day: Ongoing charges figure (OCF)
+DESCRIPTION:A fund’s yearly running costs\, as shown in its key information.\n\nMetaphor: The yearly running cost listed on the product label.\n\nhttps://jakobrndrt.github.io/investory/#glossary/ongoing-charges-figure-ocf
+URL:https://jakobrndrt.github.io/investory/#glossary/ongoing-charges-figure-ocf
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ongoing charges figure (OCF)
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

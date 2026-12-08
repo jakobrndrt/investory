@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-07",
-  "term": "Extended-hours trading",
-  "definition": "Trading before the regular market opens or after it closes. Fewer people trade, so prices can swing more and spreads are wider.",
-  "plain": "Trading outside normal hours, usually with wider prices.",
-  "metaphor": "Shopping after the main shop is closed, when fewer people are there.",
+  "date": "2026-12-08",
+  "term": "Maturity",
+  "definition": "The date a bond's principal is repaid.",
+  "plain": "The date a bond repays your money.",
+  "metaphor": "The due date on a library book.",
   "field": {
-    "label": "Retail",
-    "text": "late-night prices at a half-empty market."
+    "label": "Contracts",
+    "text": "the day the agreement ends and everything settles."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/extended-hours-trading"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/maturity"
 }
