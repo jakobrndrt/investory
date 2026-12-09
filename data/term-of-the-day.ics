@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261208-maturity@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261208
-DTEND;VALUE=DATE:20261209
-SUMMARY:Term of the day: Maturity
-DESCRIPTION:The date a bond repays your money.\n\nMetaphor: The due date on a library book.\n\nhttps://jakobrndrt.github.io/investory/#glossary/maturity
-URL:https://jakobrndrt.github.io/investory/#glossary/maturity
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Maturity
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261209-growth-stock@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261209
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Ongoing charges figure (OCF)
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271208-accrued-interest@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+SUMMARY:Term of the day: Accrued interest
+DESCRIPTION:Interest a bond has earned since its last payment.\n\nMetaphor: A taxi meter that keeps running between stops.\n\nhttps://jakobrndrt.github.io/investory/#glossary/accrued-interest
+URL:https://jakobrndrt.github.io/investory/#glossary/accrued-interest
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Accrued interest
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

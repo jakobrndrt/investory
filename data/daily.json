@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-08",
-  "term": "Maturity",
-  "definition": "The date a bond's principal is repaid.",
-  "plain": "The date a bond repays your money.",
-  "metaphor": "The due date on a library book.",
+  "date": "2026-12-09",
+  "term": "Growth stock",
+  "definition": "A company expected to grow earnings fast; typically has a high P/E.",
+  "plain": "A company priced high because people expect fast growth.",
+  "metaphor": "A seedling priced for the tree it might become.",
   "field": {
-    "label": "Contracts",
-    "text": "the day the agreement ends and everything settles."
+    "label": "Startups",
+    "text": "you pay today for growth that has not happened yet."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/maturity"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/growth-stock"
 }
