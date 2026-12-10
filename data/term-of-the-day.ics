@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261209-growth-stock@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261209
-DTEND;VALUE=DATE:20261210
-SUMMARY:Term of the day: Growth stock
-DESCRIPTION:A company priced high because people expect fast growth.\n\nMetaphor: A seedling priced for the tree it might become.\n\nhttps://jakobrndrt.github.io/investory/#glossary/growth-stock
-URL:https://jakobrndrt.github.io/investory/#glossary/growth-stock
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Growth stock
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261210-sfdr@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261210
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Accrued interest
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271209-index-fund@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:Term of the day: Index fund
+DESCRIPTION:A fund that simply copies a market index.\n\nMetaphor: A photocopy of a list: it does not choose\, it copies.\n\nhttps://jakobrndrt.github.io/investory/#glossary/index-fund
+URL:https://jakobrndrt.github.io/investory/#glossary/index-fund
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Index fund
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

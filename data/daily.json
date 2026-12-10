@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-09",
-  "term": "Growth stock",
-  "definition": "A company expected to grow earnings fast; typically has a high P/E.",
-  "plain": "A company priced high because people expect fast growth.",
-  "metaphor": "A seedling priced for the tree it might become.",
+  "date": "2026-12-10",
+  "term": "SFDR",
+  "definition": "An EU rule requiring funds to disclose how they treat sustainability. Article 8 promotes environmental or social traits; Article 9 has a sustainable objective. Neither is a guarantee.",
+  "plain": "An EU rule that makes funds say what they claim about sustainability.",
+  "metaphor": "A traffic-light-style label on an EU fund, where the colours do not promise a result.",
   "field": {
-    "label": "Startups",
-    "text": "you pay today for growth that has not happened yet."
+    "label": "Food law",
+    "text": "a required label that shows what a product claims, not how it tastes."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/growth-stock"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/sfdr"
 }
