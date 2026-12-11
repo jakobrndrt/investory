@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261210-sfdr@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261210
-DTEND;VALUE=DATE:20261211
-SUMMARY:Term of the day: SFDR
-DESCRIPTION:An EU rule that makes funds say what they claim about sustainability.\n\nMetaphor: A traffic-light-style label on an EU fund\, where the colours do not promise a result.\n\nhttps://jakobrndrt.github.io/investory/#glossary/sfdr
-URL:https://jakobrndrt.github.io/investory/#glossary/sfdr
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:SFDR
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261211-dividend-reinvestment-plan-drip@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261211
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Index fund
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271210-stop-order-stop-loss@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+SUMMARY:Term of the day: Stop order (stop-loss)
+DESCRIPTION:An order meant to limit a loss\, though the sale price can be worse.\n\nMetaphor: An alarm that triggers a sale when the price reaches a level.\n\nhttps://jakobrndrt.github.io/investory/#glossary/stop-order-stop-loss
+URL:https://jakobrndrt.github.io/investory/#glossary/stop-order-stop-loss
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Stop order (stop-loss)
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

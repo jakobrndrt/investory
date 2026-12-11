@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-10",
-  "term": "SFDR",
-  "definition": "An EU rule requiring funds to disclose how they treat sustainability. Article 8 promotes environmental or social traits; Article 9 has a sustainable objective. Neither is a guarantee.",
-  "plain": "An EU rule that makes funds say what they claim about sustainability.",
-  "metaphor": "A traffic-light-style label on an EU fund, where the colours do not promise a result.",
+  "date": "2026-12-11",
+  "term": "Dividend reinvestment plan (DRIP)",
+  "definition": "A setting that automatically uses dividends to buy more shares or fund units instead of paying them out as cash.",
+  "plain": "Your dividends are used to buy more shares automatically.",
+  "metaphor": "Planting the apples you picked instead of eating them.",
   "field": {
-    "label": "Food law",
-    "text": "a required label that shows what a product claims, not how it tastes."
+    "label": "Software",
+    "text": "auto-renew that spends the payout on more of the same thing."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/sfdr"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/dividend-reinvestment-plan-drip"
 }
