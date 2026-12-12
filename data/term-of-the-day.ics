@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261211-dividend-reinvestment-plan-drip@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:Term of the day: Dividend reinvestment plan (DRIP)
-DESCRIPTION:Your dividends are used to buy more shares automatically.\n\nMetaphor: Planting the apples you picked instead of eating them.\n\nhttps://jakobrndrt.github.io/investory/#glossary/dividend-reinvestment-plan-drip
-URL:https://jakobrndrt.github.io/investory/#glossary/dividend-reinvestment-plan-drip
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Dividend reinvestment plan (DRIP)
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261212-bear-market@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261212
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Stop order (stop-loss)
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271211-ecb@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:Term of the day: ECB
+DESCRIPTION:The central bank of the euro area.\n\nMetaphor: The conductor for the euro area’s money.\n\nhttps://jakobrndrt.github.io/investory/#glossary/ecb
+URL:https://jakobrndrt.github.io/investory/#glossary/ecb
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ECB
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

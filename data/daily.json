@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-11",
-  "term": "Dividend reinvestment plan (DRIP)",
-  "definition": "A setting that automatically uses dividends to buy more shares or fund units instead of paying them out as cash.",
-  "plain": "Your dividends are used to buy more shares automatically.",
-  "metaphor": "Planting the apples you picked instead of eating them.",
+  "date": "2026-12-12",
+  "term": "Bear market",
+  "definition": "A fall of 20% or more from a recent peak in a market or index.",
+  "plain": "A period when prices fall a lot, usually 20% or more.",
+  "metaphor": "A bear swiping its paws down: prices dropping for a while.",
   "field": {
-    "label": "Software",
-    "text": "auto-renew that spends the payout on more of the same thing."
+    "label": "Weather",
+    "text": "a long cold snap that people tend to remember."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/dividend-reinvestment-plan-drip"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/bear-market"
 }
