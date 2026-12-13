@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261212-bear-market@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:Term of the day: Bear market
-DESCRIPTION:A period when prices fall a lot\, usually 20% or more.\n\nMetaphor: A bear swiping its paws down: prices dropping for a while.\n\nhttps://jakobrndrt.github.io/investory/#glossary/bear-market
-URL:https://jakobrndrt.github.io/investory/#glossary/bear-market
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Bear market
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261213-tax-loss-harvesting@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261213
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:ECB
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271212-real-return@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271213
+SUMMARY:Term of the day: Real return
+DESCRIPTION:The return after inflation.\n\nMetaphor: What your money can actually buy after prices rise.\n\nhttps://jakobrndrt.github.io/investory/#glossary/real-return
+URL:https://jakobrndrt.github.io/investory/#glossary/real-return
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Real return
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

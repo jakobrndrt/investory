@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-12",
-  "term": "Bear market",
-  "definition": "A fall of 20% or more from a recent peak in a market or index.",
-  "plain": "A period when prices fall a lot, usually 20% or more.",
-  "metaphor": "A bear swiping its paws down: prices dropping for a while.",
+  "date": "2026-12-13",
+  "term": "Tax-loss harvesting",
+  "definition": "Selling an investment at a loss to offset taxable gains elsewhere. Rules vary by country, and some limit buying the same asset back soon after.",
+  "plain": "Selling at a loss to reduce the tax on gains.",
+  "metaphor": "Selling a losing fruit tree to cut your tax on the winners.",
   "field": {
-    "label": "Weather",
-    "text": "a long cold snap that people tend to remember."
+    "label": "Households",
+    "text": "using a loss to cancel a gain."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/bear-market"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/tax-loss-harvesting"
 }
