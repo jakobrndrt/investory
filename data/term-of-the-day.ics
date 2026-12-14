@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261213-tax-loss-harvesting@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261213
-DTEND;VALUE=DATE:20261214
-SUMMARY:Term of the day: Tax-loss harvesting
-DESCRIPTION:Selling at a loss to reduce the tax on gains.\n\nMetaphor: Selling a losing fruit tree to cut your tax on the winners.\n\nhttps://jakobrndrt.github.io/investory/#glossary/tax-loss-harvesting
-URL:https://jakobrndrt.github.io/investory/#glossary/tax-loss-harvesting
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Tax-loss harvesting
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261214-watchlist@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261214
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Real return
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271213-etc-etn@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:Term of the day: ETC / ETN
+DESCRIPTION:A debt note from a firm that tracks an asset’s price.\n\nMetaphor: A claim ticket for a gold bar that you do not hold yourself.\n\nhttps://jakobrndrt.github.io/investory/#glossary/etc-etn
+URL:https://jakobrndrt.github.io/investory/#glossary/etc-etn
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ETC / ETN
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

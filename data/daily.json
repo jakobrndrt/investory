@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-13",
-  "term": "Tax-loss harvesting",
-  "definition": "Selling an investment at a loss to offset taxable gains elsewhere. Rules vary by country, and some limit buying the same asset back soon after.",
-  "plain": "Selling at a loss to reduce the tax on gains.",
-  "metaphor": "Selling a losing fruit tree to cut your tax on the winners.",
+  "date": "2026-12-14",
+  "term": "Watchlist",
+  "definition": "A saved list of investments you want to follow without owning them.",
+  "plain": "A saved list of investments you want to follow.",
+  "metaphor": "A shopping wishlist for things you do not own yet.",
   "field": {
-    "label": "Households",
-    "text": "using a loss to cancel a gain."
+    "label": "Sport",
+    "text": "a list of players you are following."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/tax-loss-harvesting"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/watchlist"
 }
