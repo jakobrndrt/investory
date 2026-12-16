@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-14",
-  "term": "Watchlist",
-  "definition": "A saved list of investments you want to follow without owning them.",
-  "plain": "A saved list of investments you want to follow.",
-  "metaphor": "A shopping wishlist for things you do not own yet.",
+  "date": "2026-12-16",
+  "term": "Trading volume",
+  "definition": "The number of shares or units traded in a given period. High volume usually means it is easier to buy and sell without moving the price.",
+  "plain": "How much was traded in a period.",
+  "metaphor": "How many people are in the market today.",
   "field": {
-    "label": "Sport",
-    "text": "a list of players you are following."
+    "label": "Shops",
+    "text": "footfall on the high street."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/watchlist"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/trading-volume"
 }

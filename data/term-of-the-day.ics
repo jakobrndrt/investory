@@ -6,36 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261214-watchlist@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-SUMMARY:Term of the day: Watchlist
-DESCRIPTION:A saved list of investments you want to follow.\n\nMetaphor: A shopping wishlist for things you do not own yet.\n\nhttps://jakobrndrt.github.io/investory/#glossary/watchlist
-URL:https://jakobrndrt.github.io/investory/#glossary/watchlist
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Watchlist
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:20261215-asset-allocation@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:Term of the day: Asset allocation
-DESCRIPTION:How you split money between shares\, bonds and cash.\n\nMetaphor: Dividing a plate into proteins\, vegetables and carbs.\n\nhttps://jakobrndrt.github.io/investory/#glossary/asset-allocation
-URL:https://jakobrndrt.github.io/investory/#glossary/asset-allocation
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Asset allocation
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261216-trading-volume@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261216
@@ -5477,6 +5447,36 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:ETC / ETN
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271214-withholding-tax@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271214
+DTEND;VALUE=DATE:20271215
+SUMMARY:Term of the day: Withholding tax
+DESCRIPTION:Tax taken from a payment before it reaches you.\n\nMetaphor: The tax taken from your pay before it reaches you.\n\nhttps://jakobrndrt.github.io/investory/#glossary/withholding-tax
+URL:https://jakobrndrt.github.io/investory/#glossary/withholding-tax
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Withholding tax
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271215-etf@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:Term of the day: ETF
+DESCRIPTION:A fund that holds many investments and trades on an exchange like a share.\n\nMetaphor: A basket of groceries sold as one bag\, which you can buy or return in seconds.\n\nhttps://jakobrndrt.github.io/investory/#glossary/etf
+URL:https://jakobrndrt.github.io/investory/#glossary/etf
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ETF
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

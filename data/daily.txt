@@ -1,1 +1,1 @@
-Watchlist: A saved list of investments you want to follow.
+Trading volume: How much was traded in a period.
