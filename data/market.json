@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "items": {
     "dfr": {
       "label": "ECB deposit rate",
@@ -39,10 +39,10 @@
     },
     "spx": {
       "label": "S&P 500",
-      "value": 6907.86,
+      "value": 6974.08,
       "unit": "",
-      "ytd": 0.72,
-      "fromHigh": -11.65,
+      "ytd": 1.69,
+      "fromHigh": -10.81,
       "asOf": "2026-12-16",
       "src": "Yahoo Finance",
       "url": "https://finance.yahoo.com/quote/%5EGSPC/",
@@ -409,7 +409,7 @@
       ],
       [
         "2026-12-16",
-        0.72
+        1.69
       ]
     ]
   }

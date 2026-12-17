@@ -1,1 +1,1 @@
-Trading volume: How much was traded in a period.
+Futures: A contract to buy or sell at a set price on a future date.

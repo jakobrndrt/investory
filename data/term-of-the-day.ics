@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261216-trading-volume@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:Term of the day: Trading volume
-DESCRIPTION:How much was traded in a period.\n\nMetaphor: How many people are in the market today.\n\nhttps://jakobrndrt.github.io/investory/#glossary/trading-volume
-URL:https://jakobrndrt.github.io/investory/#glossary/trading-volume
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Trading volume
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261217-futures@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261217
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:ETF
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271216-pillar-ii-iii@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:Term of the day: Pillar II / III
+DESCRIPTION:The funded pension layers in Estonia: one semi-mandatory\, one voluntary.\n\nMetaphor: A pension built from payroll\, plus a voluntary top-up.\n\nhttps://jakobrndrt.github.io/investory/#glossary/pillar-ii-iii
+URL:https://jakobrndrt.github.io/investory/#glossary/pillar-ii-iii
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pillar II / III
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
