@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-17",
-  "term": "Futures",
-  "definition": "Contracts to buy or sell an asset at a set price on a future date.",
-  "plain": "A contract to buy or sell at a set price on a future date.",
-  "metaphor": "A deal to buy a harvest at today’s agreed price.",
+  "date": "2026-12-18",
+  "term": "Expected return",
+  "definition": "The average return an investment may produce based on assumptions, not a promise.",
+  "plain": "The average return people expect, which is not a promise.",
+  "metaphor": "The average score if you played the game many times.",
   "field": {
-    "label": "Farming",
-    "text": "agreeing a price now for next season’s crop."
+    "label": "Weather",
+    "text": "the typical temperature, not tomorrow’s forecast."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/futures"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/expected-return"
 }

@@ -1,1 +1,1 @@
-Futures: A contract to buy or sell at a set price on a future date.
+Expected return: The average return people expect, which is not a promise.

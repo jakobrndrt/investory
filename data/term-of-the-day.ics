@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261217-futures@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261217
-DTEND;VALUE=DATE:20261218
-SUMMARY:Term of the day: Futures
-DESCRIPTION:A contract to buy or sell at a set price on a future date.\n\nMetaphor: A deal to buy a harvest at today’s agreed price.\n\nhttps://jakobrndrt.github.io/investory/#glossary/futures
-URL:https://jakobrndrt.github.io/investory/#glossary/futures
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Futures
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261218-expected-return@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261218
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Pillar II / III
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271217-asset-referenced-token-art@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:Term of the day: Asset-referenced token (ART)
+DESCRIPTION:A crypto token backed by several assets under MiCA rules.\n\nMetaphor: A casino chip backed by a basket of assets.\n\nhttps://jakobrndrt.github.io/investory/#glossary/asset-referenced-token-art
+URL:https://jakobrndrt.github.io/investory/#glossary/asset-referenced-token-art
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Asset-referenced token (ART)
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
