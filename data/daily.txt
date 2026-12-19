@@ -1,1 +1,1 @@
-Expected return: The average return people expect, which is not a promise.
+Physical replication: The fund actually holds the shares of the index.

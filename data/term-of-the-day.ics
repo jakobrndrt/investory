@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261218-expected-return@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Term of the day: Expected return
-DESCRIPTION:The average return people expect\, which is not a promise.\n\nMetaphor: The average score if you played the game many times.\n\nhttps://jakobrndrt.github.io/investory/#glossary/expected-return
-URL:https://jakobrndrt.github.io/investory/#glossary/expected-return
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Expected return
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261219-physical-replication@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261219
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Asset-referenced token (ART)
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271218-expense-ratio-ter@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20271219
+SUMMARY:Term of the day: Expense ratio / TER
+DESCRIPTION:A fund’s yearly running cost as a percentage of your money.\n\nMetaphor: The yearly cost of running a shop\, shared across all customers.\n\nhttps://jakobrndrt.github.io/investory/#glossary/expense-ratio-ter
+URL:https://jakobrndrt.github.io/investory/#glossary/expense-ratio-ter
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Expense ratio / TER
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT

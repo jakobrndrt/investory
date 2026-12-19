@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-18",
-  "term": "Expected return",
-  "definition": "The average return an investment may produce based on assumptions, not a promise.",
-  "plain": "The average return people expect, which is not a promise.",
-  "metaphor": "The average score if you played the game many times.",
+  "date": "2026-12-19",
+  "term": "Physical replication",
+  "definition": "An ETF holds the actual securities of its index, either all of them (full replication) or a representative sample (sampling). The alternative is synthetic replication, which uses a swap.",
+  "plain": "The fund actually holds the shares of the index.",
+  "metaphor": "A model railway that really contains all the little trains.",
   "field": {
-    "label": "Weather",
-    "text": "the typical temperature, not tomorrow’s forecast."
+    "label": "Cooking",
+    "text": "using every ingredient in the recipe, not a substitute."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/expected-return"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/physical-replication"
 }
