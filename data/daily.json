@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-19",
-  "term": "Physical replication",
-  "definition": "An ETF holds the actual securities of its index, either all of them (full replication) or a representative sample (sampling). The alternative is synthetic replication, which uses a swap.",
-  "plain": "The fund actually holds the shares of the index.",
-  "metaphor": "A model railway that really contains all the little trains.",
+  "date": "2026-12-20",
+  "term": "Clean vs dirty price",
+  "definition": "Clean price is a bond’s quoted price without accrued interest; dirty price is clean price plus accrued interest, which is what you actually pay.",
+  "plain": "The quoted price, and the price you actually pay with accrued interest.",
+  "metaphor": "A menu price versus the bill with the service already added.",
   "field": {
-    "label": "Cooking",
-    "text": "using every ingredient in the recipe, not a substitute."
+    "label": "Shopping",
+    "text": "the sticker price versus the total at the till."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/physical-replication"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/clean-vs-dirty-price"
 }

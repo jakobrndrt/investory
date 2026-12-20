@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261219-physical-replication@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261219
-DTEND;VALUE=DATE:20261220
-SUMMARY:Term of the day: Physical replication
-DESCRIPTION:The fund actually holds the shares of the index.\n\nMetaphor: A model railway that really contains all the little trains.\n\nhttps://jakobrndrt.github.io/investory/#glossary/physical-replication
-URL:https://jakobrndrt.github.io/investory/#glossary/physical-replication
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Physical replication
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261220-clean-vs-dirty-price@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261220
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Expense ratio / TER
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271219-beta@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271219
+DTEND;VALUE=DATE:20271220
+SUMMARY:Term of the day: Beta
+DESCRIPTION:How strongly an investment moves compared with the market.\n\nMetaphor: How much a boat tilts when the wind blows\, compared with the fleet.\n\nhttps://jakobrndrt.github.io/investory/#glossary/beta
+URL:https://jakobrndrt.github.io/investory/#glossary/beta
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Beta
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
