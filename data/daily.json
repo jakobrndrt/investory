@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-20",
-  "term": "Clean vs dirty price",
-  "definition": "Clean price is a bond’s quoted price without accrued interest; dirty price is clean price plus accrued interest, which is what you actually pay.",
-  "plain": "The quoted price, and the price you actually pay with accrued interest.",
-  "metaphor": "A menu price versus the bill with the service already added.",
+  "date": "2026-12-21",
+  "term": "Leveraged ETF",
+  "definition": "An ETF that aims for a multiple (such as 2× or 3×) of an index’s daily return, using derivatives. It can lose value fast and drift from the index over time.",
+  "plain": "A fund that aims for a multiple of an index’s daily return.",
+  "metaphor": "A fund with a turbo button that multiplies each day’s move.",
   "field": {
-    "label": "Shopping",
-    "text": "the sticker price versus the total at the till."
+    "label": "Cars",
+    "text": "a turbo that boosts speed and fuel burn."
   },
-  "url": "https://jakobrndrt.github.io/investory/#glossary/clean-vs-dirty-price"
+  "url": "https://jakobrndrt.github.io/investory/#glossary/leveraged-etf"
 }

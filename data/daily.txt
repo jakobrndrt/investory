@@ -1,1 +1,1 @@
-Clean vs dirty price: The quoted price, and the price you actually pay with accrued interest.
+Leveraged ETF: A fund that aims for a multiple of an index’s daily return.

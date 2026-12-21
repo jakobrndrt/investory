@@ -6,21 +6,6 @@ X-WR-CALNAME:Investory: term of the day
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:20261220-clean-vs-dirty-price@investory
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261220
-DTEND;VALUE=DATE:20261221
-SUMMARY:Term of the day: Clean vs dirty price
-DESCRIPTION:The quoted price\, and the price you actually pay with accrued interest.\n\nMetaphor: A menu price versus the bill with the service already added.\n\nhttps://jakobrndrt.github.io/investory/#glossary/clean-vs-dirty-price
-URL:https://jakobrndrt.github.io/investory/#glossary/clean-vs-dirty-price
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Clean vs dirty price
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:20261221-leveraged-etf@investory
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261221
@@ -5477,6 +5462,21 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Beta
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20271220-home-bias@investory
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:Term of the day: Home bias
+DESCRIPTION:Holding mostly your own country’s investments.\n\nMetaphor: Supporting only your home team and ignoring the league.\n\nhttps://jakobrndrt.github.io/investory/#glossary/home-bias
+URL:https://jakobrndrt.github.io/investory/#glossary/home-bias
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Home bias
 TRIGGER:PT8H
 END:VALARM
 END:VEVENT
